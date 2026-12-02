@@ -4,7 +4,7 @@ import {
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { WorkLog } from "@/components/work-log";
-import { Credential, Label, Loop, Print, Scribble, Seal, Sparkle, Star, Tape, TornNote } from "@/components/vintage";
+import { DeckHead, DotStar, GoldStar, IdCard, Label, PhoneFrame, Print, Seal, Sparkle } from "@/components/vintage";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,7 +20,9 @@ const jsonLd = {
 const socialShort: Record<string, string> = { X: "X", Instagram: "IG", LinkedIn: "in" };
 
 const btn = "inline-block border-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors";
-const btnSolid = `${btn} border-oxblood bg-oxblood text-cream hover:border-espresso hover:bg-espresso`;
+const btnSolid = `${btn} border-cocoa bg-cocoa text-cream hover:border-espresso hover:bg-espresso`;
+const btnCream = `${btn} border-cream bg-cream text-espresso hover:bg-transparent hover:text-cream`;
+const btnGhost = `${btn} border-cream/70 text-cream hover:bg-cream hover:text-espresso`;
 const btnLine = `${btn} border-espresso text-espresso hover:bg-espresso hover:text-cream`;
 
 export default function Home() {
@@ -38,20 +40,20 @@ export default function Home() {
 
   return (
     <>
-      {/* Header: links left, name centre, socials + CTA right */}
-      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
-        <nav aria-label="Main" className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6">
-          <ul className="hidden items-center gap-1 text-xs font-bold uppercase tracking-[0.18em] text-fg-2 md:flex">
-            <li><a className="px-2 py-2 hover:text-oxblood" href="#about">About</a></li>
-            <li><a className="px-2 py-2 hover:text-oxblood" href="#work">Work</a></li>
-            <li><a className="px-2 py-2 hover:text-oxblood" href="#faq">FAQ</a></li>
+      {/* Header: tab links left, name centre, socials + CTA right */}
+      <header className="sticky top-0 z-40 border-b-2 border-espresso bg-cream/95 backdrop-blur">
+        <nav aria-label="Main" className="mx-auto grid h-14 max-w-6xl grid-cols-[1fr_auto_1fr] items-stretch gap-4 pr-4 sm:pr-6">
+          <ul className="hidden items-stretch text-xs font-bold uppercase tracking-[0.18em] text-espresso md:flex">
+            {[["About me", "#about"], ["Work", "#work"], ["Services", "#offer"], ["FAQ", "#faq"]].map(([t, h]) => (
+              <li key={h} className="flex border-r-2 border-espresso first:border-l-2"><a className="flex items-center px-5 hover:bg-espresso hover:text-cream" href={h}>{t}</a></li>
+            ))}
           </ul>
-          <a href="#top" className="col-start-1 row-start-1 justify-self-start font-marker text-3xl leading-none text-oxblood md:col-start-2 md:justify-self-center">{site.handle}</a>
+          <a href="#top" className="col-start-1 row-start-1 self-center justify-self-start pl-4 font-script text-4xl leading-none text-cocoa sm:pl-6 md:col-start-2 md:justify-self-center md:pl-0">{site.handle}</a>
           <div className="col-start-3 row-start-1 flex items-center justify-end gap-2">
             <ul className="hidden gap-1 sm:flex">
               {site.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="grid size-8 place-items-center text-xs font-extrabold text-espresso hover:text-oxblood">
+                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="grid size-8 place-items-center text-xs font-extrabold text-espresso hover:text-cocoa">
                     {socialShort[l.label] ?? l.label}
                   </a>
                 </li>
@@ -63,41 +65,30 @@ export default function Home() {
       </header>
 
       <main id="main">
-        {/* 1. Split hero */}
-        <section id="top" className="relative overflow-hidden bg-cream">
-          <div aria-hidden="true" className="grain absolute inset-y-0 right-0 hidden w-[38%] bg-parchment lg:block" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pt-16 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
-            <div>
-              <Label className="text-oxblood">{site.role}</Label>
-              <h1 className="mt-5 inline-flex flex-col items-start">
-                <span className="relative z-10 -mb-3 -rotate-2 bg-espresso px-4 pt-1 pb-2 font-sans text-[clamp(1.8rem,4.5vw,3rem)] font-extrabold lowercase leading-none tracking-tight text-cream shadow-md">meet</span>
-                <span className="font-serif text-[clamp(5.5rem,14vw,10rem)] uppercase leading-[0.85] text-oxblood">Abril</span>
-                <span className="sr-only"> Molins Sandner, {site.role}</span>
-              </h1>
-              <Scribble className="-mt-1 block w-[min(80vw,26rem)] text-oxblood" />
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-fg-2">{site.intro}</p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a href="#contact" className={btnSolid}>Work with me</a>
-                <a href="#work" className={btnLine}>See my work</a>
-              </div>
-            </div>
-            <div className="relative justify-self-center pt-40 lg:pt-32">
-              {handsPhoto && <Credential name={site.name} handle={site.handle} role={site.role} photo={handsPhoto} className="rotate-3" />}
-              <Star className="absolute bottom-6 -left-10 size-16 -rotate-12" />
-              <Sparkle className="absolute top-44 -right-6 size-8 text-oxblood" />
+        {/* 1. ID-card hero on dark grid paper */}
+        <section id="top" className="grid-paper relative overflow-hidden bg-brown">
+          <div className="mx-auto max-w-4xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20">
+            {handsPhoto && <IdCard name={site.name} role={site.role} location={site.location} photo={handsPhoto} />}
+            <p className="mx-auto mt-14 max-w-2xl text-center text-lg leading-relaxed text-cream/90">{site.intro}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <a href="#contact" className={btnCream}>Work with me</a>
+              <a href="#work" className={btnGhost}>See my work</a>
             </div>
           </div>
         </section>
 
-        {/* 2. Hook band */}
-        <section aria-label="In short" className="border-y border-line bg-raised">
-          <p className="mx-auto max-w-3xl px-6 py-8 text-center font-serif text-xl leading-snug text-espresso sm:text-2xl">
-            <span className="relative inline-block px-2">
-              <span className="relative z-10 italic text-oxblood">Hi, I’m abruX.</span>
-              <Loop className="absolute -inset-x-2 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+1rem)] text-oxblood/60" />
-            </span>{" "}
-            Ex-pro VALORANT player, now an esports coordinator, broadcast observer and translator in Ontario, Canada.
-          </p>
+        {/* 2. Hook band: lace-framed note on stripes */}
+        <section aria-label="In short" className="stripes px-5 py-16">
+          <div className="lace relative mx-auto max-w-3xl">
+            <div className="bg-raised px-6 py-9 text-center sm:px-12">
+              <p className="font-serif text-2xl leading-snug text-espresso sm:text-3xl">
+                <span className="font-script text-[1.4em] text-cocoa">Hi, I’m abruX.</span>{" "}
+                Ex-pro VALORANT player, now an esports coordinator, broadcast observer and translator in Ontario, Canada.
+              </p>
+            </div>
+            <Sparkle className="absolute -top-8 -right-6 size-8 text-cocoa" />
+            <Sparkle className="absolute -bottom-7 -left-5 size-6 text-cocoa" />
+          </div>
         </section>
 
         {/* 3. About */}
@@ -106,18 +97,18 @@ export default function Home() {
             <div className="relative mx-auto grid w-full max-w-md grid-cols-2 items-start gap-5">
               {portraitPhoto && <Print photo={portraitPhoto} caption="hi!" className="-rotate-3" />}
               {jerseyPhoto && <Print photo={jerseyPhoto} caption="game day" className="mt-14 rotate-3" />}
-              <Star className="absolute -top-8 left-[40%] size-14 -rotate-12" />
+              <GoldStar className="absolute -top-8 left-[42%] size-12 -rotate-12" />
             </div>
             <div>
-              <h2 id="about-h" className="font-serif text-5xl leading-none sm:text-6xl">About me</h2>
-              <Label className="mt-3 block text-oxblood">Argentine-German, in Canada since 2025</Label>
+              <DeckHead id="about-h" script="me" serif="About" />
+              <Label className="mt-3 block text-cocoa">Argentine-German, in Canada since 2025</Label>
               <div className="mt-6 grid gap-4 text-lg leading-relaxed text-fg-2">
                 {about.map((p) => <p key={p}>{p}</p>)}
               </div>
-              <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:grid-cols-4">
+              <ul className="stripes mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-y-2 border-latte px-5 py-5 sm:grid-cols-4">
                 {stats.map((s) => (
                   <li key={s.label}>
-                    <span className="block font-display text-4xl leading-none text-oxblood">{s.value}</span>
+                    <span className="block font-serif text-4xl italic leading-none text-cocoa">{s.value}</span>
                     <span className="mt-1 block font-serif text-base italic leading-tight text-fg-2">{s.label}</span>
                   </li>
                 ))}
@@ -141,7 +132,7 @@ export default function Home() {
 
         {/* 5. Photo panel + accordion */}
         <section id="offer" aria-labelledby="offer-h" className="grid lg:grid-cols-2">
-          <div className="relative grid min-h-[36rem] place-items-center overflow-hidden bg-brown p-8">
+          <div className="stripes relative grid min-h-[36rem] place-items-center overflow-hidden p-8">
             {[
               [eventPhotos[4], "top-6 left-[6%] -rotate-6"],
               [eventPhotos[6], "top-8 right-[6%] rotate-3"],
@@ -150,16 +141,17 @@ export default function Home() {
             ].map(([p, pos]) => p && typeof p !== "string" && (
               <div key={p.src} className={`absolute w-[38%] max-w-48 ${pos}`}><Print photo={p} imgClass="aspect-square" /></div>
             ))}
-            <div className="relative z-10 max-w-xs bg-cream px-8 py-10 text-center shadow-[0_20px_40px_-18px_rgb(0_0_0/0.7)]">
-              <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-2" />
-              <h2 id="offer-h" className="font-serif text-4xl leading-tight">What I do</h2>
-              <p className="mt-2 font-marker text-2xl text-oxblood">& how I can help</p>
+            <div className="lace relative z-10 max-w-xs">
+              <div className="bg-raised px-8 py-9 text-center">
+                <h2 id="offer-h" className="leading-none"><span className="block font-script text-6xl text-cocoa">What I do</span></h2>
+                <p className="mt-3 font-serif text-xl uppercase tracking-wide text-espresso">& how I can help</p>
+              </div>
             </div>
           </div>
           <div className="bg-cream">
             {accordion.map((a, i) => (
               <details key={a.title} className="group border-b border-line" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center gap-4 px-8 py-6 font-serif text-2xl hover:text-oxblood [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-8 py-6 font-serif text-2xl hover:text-cocoa [&::-webkit-details-marker]:hidden">
                   <Plus aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-45" strokeWidth={1.5} />
                   {a.title}
                 </summary>
@@ -174,18 +166,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Highlights: five cards with a photo on top */}
-        <section aria-labelledby="highlights-h" className="grain bg-parchment">
+        {/* 6. Highlights: phone-frame photos with a note under each */}
+        <section aria-labelledby="highlights-h" className="grain relative overflow-hidden bg-parchment">
+          <DotStar className="absolute top-14 right-[7%] hidden size-16 rotate-12 md:block" />
           <div className="mx-auto max-w-6xl px-6 py-24 text-center">
-            <h2 id="highlights-h" className="font-serif text-5xl">Highlights</h2>
-            <p className="mt-2 font-marker text-2xl text-oxblood">a few I’m proud of</p>
-            <ul className="mt-24 flex flex-wrap justify-center gap-x-8 gap-y-24">
-              {highlights.map((h) => (
-                <li key={h.title} className="relative w-full bg-raised px-6 sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] pt-32 pb-8 shadow-[0_16px_30px_-18px_rgb(38_12_15/0.5)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={h.photo.src} alt={h.photo.alt} className="absolute -top-16 left-1/2 aspect-square w-44 -translate-x-1/2 border-4 border-raised object-cover shadow-md" />
-                  <h3 className="font-serif text-2xl leading-tight">{h.title}</h3>
-                  <p className="mt-3 leading-relaxed text-fg-2">{h.text}</p>
+            <DeckHead id="highlights-h" script="Highlights" serif="" scriptFirst />
+            <p className="mt-5 font-serif text-xl uppercase tracking-wide text-fg-2">a few I’m proud of</p>
+            <ul className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-14">
+              {highlights.map((h, i) => (
+                <li key={h.title} className="flex w-full flex-col items-center sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]">
+                  <PhoneFrame photo={h.photo} className={`w-40 ${i % 2 ? "rotate-2" : "-rotate-2"}`} />
+                  <h3 className="mt-6 font-serif text-2xl leading-tight">{h.title}</h3>
+                  <p className="mt-2 max-w-xs leading-relaxed text-fg-2">{h.text}</p>
                 </li>
               ))}
             </ul>
@@ -194,9 +186,9 @@ export default function Home() {
 
         {/* 7. Work log */}
         <section id="work" aria-labelledby="work-h" className="grain relative overflow-hidden">
-          <Star className="absolute top-16 right-[8%] hidden size-12 rotate-12 md:block" />
+          <GoldStar className="absolute top-16 right-[8%] hidden size-12 rotate-12 md:block" />
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <h2 id="work-h" className="font-display text-5xl uppercase leading-none tracking-wide sm:text-6xl">Work log</h2>
+            <DeckHead id="work-h" script="log" serif="Work" />
             <p className="mt-3 text-fg-2">Every role, newest first. Tap Photos to see pictures from the job.</p>
             <div className="mt-8">
               <WorkLog credits={credits} categories={workCategories} />
@@ -208,8 +200,8 @@ export default function Home() {
         <section id="skills" aria-labelledby="skills-h" className="bg-raised">
           <div className="mx-auto grid max-w-6xl items-start gap-12 px-6 py-24 lg:grid-cols-[0.9fr_2fr]">
             <div>
-              <Label className="text-oxblood">Education</Label>
-              <h2 id="skills-h" className="mt-3 font-serif text-4xl leading-tight">{edu.program}</h2>
+              <DeckHead id="skills-h" serif="Education" script="& skills" className="!text-[clamp(2.6rem,5vw,3.6rem)]" />
+              <h3 className="mt-6 font-serif text-3xl leading-tight text-cocoa">{edu.program}</h3>
               <p className="mt-2 font-serif text-lg italic text-fg-2">{edu.credential}, {edu.school} · {edu.years}, {edu.note}</p>
               <Seal className="mt-6 size-16 -rotate-6" />
             </div>
@@ -218,9 +210,9 @@ export default function Home() {
                 <li key={group.title} className="text-center">
                   {photo && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full object-cover" />
+                    <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full border-[6px] border-cream object-cover shadow-[0_14px_24px_-14px_rgb(58_36_24/0.6)]" />
                   )}
-                  <Label className="mt-4 block text-oxblood">{group.title}</Label>
+                  <Label className="mt-4 block text-cocoa">{group.title}</Label>
                   <p className="mt-2 text-sm leading-relaxed text-fg-2">{group.items.join(" · ")}</p>
                 </li>
               ))}
@@ -229,13 +221,13 @@ export default function Home() {
         </section>
 
         {/* 9. CTA */}
-        <section aria-labelledby="cta-h" className="grain relative overflow-hidden">
-          <Star className="absolute top-14 left-[12%] hidden size-14 -rotate-12 md:block" />
-          <Sparkle className="absolute right-[14%] bottom-16 hidden size-8 text-oxblood md:block" />
+        <section aria-labelledby="cta-h" className="stripes relative overflow-hidden">
+          <GoldStar className="absolute top-14 left-[12%] hidden size-14 -rotate-12 md:block" />
+          <Sparkle className="absolute right-[14%] bottom-16 hidden size-8 text-cocoa md:block" />
           <div className="mx-auto max-w-3xl px-6 py-24 text-center">
-            <p className="font-sans text-sm font-bold text-espresso">Running a team, an event or a broadcast?</p>
-            <h2 id="cta-h" className="mt-2 font-serif text-5xl leading-tight">Let’s work together.</h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-fg-2">Or need something translated into Spanish or Portuguese? Tell me what you have in mind.</p>
+            <p className="inline-block bg-cream px-3 py-1 font-sans text-sm font-bold text-espresso">Running a team, an event or a broadcast?</p>
+            <h2 id="cta-h" className="mt-4 font-serif text-[clamp(3.4rem,9vw,6rem)] leading-[0.9] text-cocoa">Let’s work <span className="font-script text-[1.1em] text-espresso">together.</span></h2>
+            <p className="mx-auto mt-6 max-w-xl bg-cream/85 px-3 py-2 leading-relaxed text-fg-2">Or need something translated into Spanish or Portuguese? Tell me what you have in mind.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#contact" className={btnSolid}>Send a message</a>
               {site.links.filter((l) => l.label !== "X").map((l) => (
@@ -247,16 +239,15 @@ export default function Home() {
 
         {/* 10. Social photo row */}
         <section aria-label="Photos" className="grain">
-          <div className="mx-auto max-w-6xl px-6 pb-16">
+          <div className="mx-auto max-w-6xl px-6 pt-16 pb-16">
             <div className="flex items-center gap-4">
-              <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="font-marker text-2xl text-oxblood hover:underline">@abruxmo</a>
+              <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="font-script text-4xl text-cocoa hover:underline">@abruxmo</a>
               <span aria-hidden="true" className="h-px flex-1 bg-line" />
             </div>
             <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-5">
               {socialRow.map((p, i) => (
                 <li key={p.src} className={i > 2 ? "hidden sm:block" : ""}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.src} alt={p.alt} className="aspect-square w-full object-cover object-top" />
+                  <PhoneFrame photo={p} imgClass="object-top" />
                 </li>
               ))}
             </ul>
@@ -267,19 +258,21 @@ export default function Home() {
         <section id="contact" aria-labelledby="contact-h" className="grain bg-parchment">
           <div className="mx-auto max-w-3xl px-6 py-20">
             <div className="text-center">
-              <p className="text-sm font-bold text-espresso">Say hi</p>
-              <h2 id="contact-h" className="mt-1 font-serif text-4xl">Send me a message</h2>
+              <p className="font-script text-5xl leading-none text-cocoa">Say hi</p>
+              <h2 id="contact-h" className="mt-1 font-serif text-4xl uppercase tracking-wide">Send me a message</h2>
               <p className="mt-3 text-fg-2">Tell me about your team, event or project.</p>
             </div>
-            <TornNote className="relative mt-10" inner="px-6 py-10 sm:px-10">
-              <ContactForm />
-            </TornNote>
+            <div className="lace relative mt-10">
+              <div className="bg-raised px-6 py-10 text-espresso sm:px-10">
+                <ContactForm />
+              </div>
+            </div>
           </div>
         </section>
         {/* 12. FAQ (last) */}
-        <section id="faq" aria-labelledby="faq-h" className="on-dark damask bg-oxblood">
+        <section id="faq" aria-labelledby="faq-h" className="on-dark grid-paper bg-brown">
           <div className="mx-auto max-w-5xl px-6 py-20">
-            <h2 id="faq-h" className="text-center font-serif text-5xl">FAQ</h2>
+            <DeckHead id="faq-h" serif="FAQ" script="& answers" tone="light" className="text-center" />
             <div className="mt-12 grid gap-x-12 sm:grid-cols-2">
               {faqs.map((f) => (
                 <details key={f.q} className="group border-b border-line">
