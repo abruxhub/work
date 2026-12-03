@@ -228,7 +228,7 @@ export function Credential({ name, handle, role, photo, className = "" }: { name
         </div>
         <div className="mt-3 aspect-[4/5] overflow-hidden rounded-lg bg-espresso">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-top" />
+          <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-[50%_65%]" />
         </div>
         <p className="mt-3 font-marker text-4xl leading-none text-cocoa">{handle}</p>
         <p className="mt-1 font-sans text-sm font-bold uppercase">{name}</p>
@@ -298,7 +298,6 @@ const BARCODE = "bg-[repeating-linear-gradient(90deg,#3a2418_0_2px,transparent_2
 
 /* The hero: a cream portfolio ID card clipped to dark grid paper. The name is the page's h1. */
 export function IdCard({ name, role, location, photo, className = "" }: { name: string; role: string; location: string; photo: Photo; className?: string }) {
-  const [first, ...rest] = name.split(" ");
   return (
     <div className={`relative ${className}`}>
       <BinderClip className="absolute -top-14 left-1/2 z-20 w-16 -translate-x-1/2 sm:-top-16 sm:w-20" />
@@ -310,9 +309,8 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
               <span className="block pl-8 font-serif text-[clamp(2.4rem,7vw,4.6rem)] uppercase leading-[0.9] tracking-tight sm:pl-10">
                 Esports<br />Portfolio
               </span>
-              <span className="mt-4 block font-script text-[clamp(2.8rem,7.5vw,4.4rem)] leading-[0.95] text-cocoa">
-                {first}
-                <span className="block pl-6 text-[0.72em]">{rest.join(" ")}</span>
+              <span className="mt-4 block font-script text-[clamp(1.7rem,3.8vw,2.5rem)] font-semibold leading-tight text-cocoa sm:whitespace-nowrap">
+                {name}
               </span>
             </h1>
             <p className="mt-4 font-mono text-xs uppercase leading-relaxed tracking-[0.18em] text-fg-2 sm:text-sm">
@@ -323,7 +321,7 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
           <div className="relative order-1 mx-auto w-full max-w-56 sm:order-2 sm:max-w-none">
             <div className="aspect-[4/5] overflow-hidden border-[3px] border-espresso bg-espresso">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-top" />
+              <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-[50%_65%]" />
             </div>
             <DotStar className="absolute bottom-6 -left-10 size-20 -rotate-12 drop-shadow-sm sm:-left-14 sm:size-24" />
             <span aria-hidden="true" className={`mt-3 block h-10 ${BARCODE}`} />
@@ -338,7 +336,7 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
 export function DeckHead({ script, serif, scriptFirst = false, id, className = "", tone = "dark" }: { script: string; serif: string; scriptFirst?: boolean; id?: string; className?: string; tone?: "dark" | "light" }) {
   const sc = tone === "light" ? "text-gold" : "text-cocoa";
   const sf = tone === "light" ? "text-cream" : "text-espresso";
-  const s = <span key="s" className={`font-script text-[1.35em] leading-none ${sc}`}>{script}</span>;
+  const s = <span key="s" className={`font-script text-[1.1em] font-semibold leading-none ${sc}`}>{script}</span>;
   const f = <span key="f" className={`font-serif ${sf}`}>{serif}</span>;
   return (
     <h2 id={id} className={`text-[clamp(2.8rem,6.5vw,4.6rem)] leading-[0.95] ${className}`}>
