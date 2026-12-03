@@ -116,7 +116,8 @@ export const credits: Credit[] = [
     points: ["Creator event for the launch of Bungie’s Marathon", "Admin for Rubius, TheGrefg and IlloJuan, and kept score"],
     photos: [{ src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard graphic for Marathon" }],
   },
-  { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead" },
+  { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead",
+    photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
   { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
   { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
   { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
@@ -221,7 +222,7 @@ export const highlights = [
   { photo: { src: "/work/nace-3.webp", alt: "Production desk at the NACE VALORANT Grand Finals" }, title: "NACE VALORANT Grand Finals", text: "POV observer and production assistant at one of the biggest North American collegiate LANs." },
   { photo: { src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard for Marathon" }, title: "Tau Ceti Cup for Bungie’s Marathon", text: "Referee and admin for the Spanish creator team: Rubius, TheGrefg and IlloJuan." },
   { photo: { src: "/work/relic.webp", alt: "Relic Arena key art" }, title: "Relic Arena", text: "Translated the whole game into Spanish and Portuguese. Out now on Steam." },
-  { photo: { src: "/photos/headset.webp", alt: "Abril at a desk wearing a headset" }, title: "Pro VALORANT career", text: "Played professionally for Ebro (2023), Leviatán (2025) and No Sweat Blossom before moving behind the desk." },
+  { photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead in the St. Clair Esports Nexus" }, title: "LAN Of The Dead", text: "Planned a free Halloween LAN from pitch to event day: won the budget, ran the marketing and led 28 staff and volunteers." },
 ] as const;
 
 // FAQ. Answers only state things already on this page.
