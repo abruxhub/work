@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import {
-  about, brands, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, workCategories,
+  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, workCategories,
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { WorkLog } from "@/components/work-log";
@@ -40,26 +40,29 @@ export default function Home() {
 
   return (
     <>
-      {/* Header: tab links left, name centre, socials + CTA right */}
-      <header className="sticky top-0 z-40 border-b-2 border-espresso bg-cream/95 backdrop-blur">
-        <nav aria-label="Main" className="mx-auto grid h-14 max-w-6xl grid-cols-[1fr_auto_1fr] items-stretch gap-4 pr-4 sm:pr-6">
-          <ul className="hidden items-stretch text-xs font-bold uppercase tracking-[0.18em] text-espresso md:flex">
-            {[["About me", "#about"], ["Work", "#work"], ["Services", "#offer"], ["FAQ", "#faq"]].map(([t, h]) => (
-              <li key={h} className="flex border-r-2 border-espresso first:border-l-2"><a className="flex items-center px-5 hover:bg-espresso hover:text-cream" href={h}>{t}</a></li>
-            ))}
-          </ul>
-          <a href="#top" className="col-start-1 row-start-1 self-center justify-self-start pl-4 font-script text-4xl leading-none text-cocoa sm:pl-6 md:col-start-2 md:justify-self-center md:pl-0">{site.handle}</a>
-          <div className="col-start-3 row-start-1 flex items-center justify-end gap-2">
-            <ul className="hidden gap-1 sm:flex">
+      {/* Header: name left, links and CTA right, on cream */}
+      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-espresso backdrop-blur">
+        <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
+          <a href="#top" className="font-serif text-3xl leading-none tracking-tight">
+            abru<span className="italic text-cocoa">X</span>
+          </a>
+          <div className="flex items-center gap-6">
+            <ul className="hidden items-center gap-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-espresso/80 md:flex">
+              {[["About", "#about"], ["Work", "#work"], ["Services", "#offer"], ["FAQ", "#faq"]].map(([t, h]) => (
+                <li key={h}><a className="py-2 transition-colors hover:text-cocoa" href={h}>{t}</a></li>
+              ))}
+            </ul>
+            <span aria-hidden="true" className="hidden h-5 w-px bg-espresso/25 md:block" />
+            <ul className="hidden items-center gap-3 sm:flex">
               {site.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="grid size-8 place-items-center text-xs font-extrabold text-espresso hover:text-cocoa">
+                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="text-[0.72rem] font-bold text-espresso/80 transition-colors hover:text-cocoa">
                     {socialShort[l.label] ?? l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="border-2 border-espresso px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] whitespace-nowrap transition-colors hover:bg-espresso hover:text-cream">Work with me</a>
+            <a href="#contact" className="rounded-full bg-espresso px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.16em] whitespace-nowrap text-cream transition-colors hover:bg-cocoa">Work with me</a>
           </div>
         </nav>
       </header>
@@ -68,7 +71,7 @@ export default function Home() {
         {/* 1. ID-card hero on dark grid paper */}
         <section id="top" className="grid-paper relative overflow-hidden bg-brown">
           <div className="mx-auto max-w-4xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20">
-            {handsPhoto && <IdCard name={site.name} role={site.role} location={site.location} photo={handsPhoto} />}
+            <IdCard name={site.name} role={site.role} location={site.location} photo={heroPhoto} />
             <p className="mx-auto mt-14 max-w-2xl text-center text-lg leading-relaxed text-cream/90">{site.intro}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#contact" className={btnCream}>Work with me</a>
@@ -82,7 +85,7 @@ export default function Home() {
           <div className="lace relative mx-auto max-w-3xl">
             <div className="bg-raised px-6 py-9 text-center sm:px-12">
               <p className="font-serif text-2xl leading-snug text-espresso sm:text-3xl">
-                <span className="font-script text-[1.4em] text-cocoa">Hi, I’m abruX.</span>{" "}
+                <span className="font-script text-[1.15em] font-semibold text-cocoa">Hi, I’m abruX.</span>{" "}
                 Ex-pro VALORANT player, now an esports coordinator, broadcast observer and translator in Ontario, Canada.
               </p>
             </div>
@@ -143,7 +146,7 @@ export default function Home() {
             ))}
             <div className="lace relative z-10 max-w-xs">
               <div className="bg-raised px-8 py-9 text-center">
-                <h2 id="offer-h" className="leading-none"><span className="block font-script text-6xl text-cocoa">What I do</span></h2>
+                <h2 id="offer-h" className="leading-none"><span className="block font-script text-5xl font-semibold text-cocoa">What I do</span></h2>
                 <p className="mt-3 font-serif text-xl uppercase tracking-wide text-espresso">& how I can help</p>
               </div>
             </div>
@@ -226,7 +229,7 @@ export default function Home() {
           <Sparkle className="absolute right-[14%] bottom-16 hidden size-8 text-cocoa md:block" />
           <div className="mx-auto max-w-3xl px-6 py-24 text-center">
             <p className="inline-block bg-cream px-3 py-1 font-sans text-sm font-bold text-espresso">Running a team, an event or a broadcast?</p>
-            <h2 id="cta-h" className="mt-4 font-serif text-[clamp(3.4rem,9vw,6rem)] leading-[0.9] text-cocoa">Let’s work <span className="font-script text-[1.1em] text-espresso">together.</span></h2>
+            <h2 id="cta-h" className="mt-4 font-serif text-[clamp(3.4rem,9vw,6rem)] leading-[0.9] text-cocoa">Let’s work <span className="font-script text-[0.95em] font-semibold text-espresso">together.</span></h2>
             <p className="mx-auto mt-6 max-w-xl bg-cream/85 px-3 py-2 leading-relaxed text-fg-2">Or need something translated into Spanish or Portuguese? Tell me what you have in mind.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#contact" className={btnSolid}>Send a message</a>

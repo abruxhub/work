@@ -197,6 +197,9 @@ export const stats = [
 // Drop photos into /public/photos and list them here. They show in the film strips
 // and in frames around the page.
 export type Photo = { src: string; alt: string };
+
+// Main photo on the ID card at the top of the page.
+export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a St. Clair Saints jersey holding the Argentina flag" };
 export const photos: Photo[] = [
   { src: "/photos/badge-saints.webp", alt: "Abril in a green St. Clair Saints jersey, hands framing the face" },
   { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" },
