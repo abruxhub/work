@@ -53,7 +53,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
                     <p className="text-sm text-fg-2">{c.role}</p>
                     {pics.length > 0 && (
                       <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : id)}
-                        className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-oxblood underline-offset-4 hover:underline">
+                        className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-cocoa underline-offset-4 hover:underline">
                         <Camera aria-hidden="true" className="size-3.5" strokeWidth={2} />
                         {isOpen ? "Hide photos" : `Photos · ${pics.length}`}
                       </button>
@@ -61,7 +61,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
                   </div>
                   <span className="text-sm text-fg-2"><span className="text-fg-3 md:hidden">Org: </span>{c.org}</span>
                   <span className="text-sm text-fg-2"><span className="text-fg-3 md:hidden">Game: </span>{c.game}</span>
-                  <span className="mt-1 md:mt-0"><span className="inline-block rounded-full border border-oxblood/40 bg-raised px-3 py-0.5 text-xs font-bold text-oxblood">{c.tag}</span></span>
+                  <span className="mt-1 md:mt-0"><span className="inline-block rounded-full border border-cocoa/40 bg-raised px-3 py-0.5 text-xs font-bold text-cocoa">{c.tag}</span></span>
                 </div>
                 {isOpen && (
                   <ul className="grid grid-cols-2 gap-3 px-3 pb-5 sm:grid-cols-4">

@@ -88,7 +88,7 @@ export type Credit = {
 // Categories with no credits are hidden. "marketing" is empty until marketing work is added.
 export const credits: Credit[] = [
   {
-    category: "management", year: "2026", title: "St. Clair College Esports", role: "Esports coordinator, varsity and academy teams", date: "Aug 2026", sort: 202608, org: "St. Clair College Saints", game: "Varsity & academy", tag: "Coordinator",
+    category: "management", year: "2026", title: "St. Clair College Esports", role: "Esports coordinator, varsity and academy teams (part-time)", date: "Sep 2026", sort: 202609, org: "St. Clair College Saints", game: "Varsity & academy", tag: "Coordinator",
     points: ["Manage the Saints varsity and academy rosters", "Run match days, including the VALORANT playoffs", "Support college events and bootcamps"],
     photos: [{ src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" }],
   },
@@ -116,6 +116,12 @@ export const credits: Credit[] = [
     points: ["Creator event for the launch of Bungie’s Marathon", "Admin for Rubius, TheGrefg and IlloJuan, and kept score"],
     photos: [{ src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard graphic for Marathon" }],
   },
+  { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead",
+    photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
+  { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
+  { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
+  { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
+  { category: "event organizer", year: "2024", title: "BA Gaming", role: "Referee and assistant, League of Legends and CS2", date: "Dec 2024", sort: 202412, org: "FiReSPORTS", game: "LoL & CS2", tag: "Referee" },
   { category: "event organizer", year: "2026", title: "Last Chance", role: "Online coordination, team manager contact", date: "Nov 2026", sort: 202611, org: "Last Chance", game: "Online event", tag: "Tournament ops" },
   { category: "event organizer", year: "2026", title: "Fragadelphia Windsor", role: "Event staff", date: "Jul 2026", sort: 202607, org: "Fragadelphia", game: "LAN event", tag: "Event staff" },
   { category: "event organizer", year: "2026", title: "The Summoning", role: "Event staff", date: "Jul 2026", sort: 202607, org: "The Summoning", game: "LAN event", tag: "Event staff" },
@@ -127,7 +133,7 @@ export const credits: Credit[] = [
     ],
   },
   {
-    category: "event organizer", year: "2024", title: "AGS with ShindeN", role: "Event staff (UADE industry placement)", date: "Oct 2024", sort: 202410, org: "ShindeN", game: "Expo booth", tag: "Event staff",
+    category: "event organizer", year: "2024", title: "AGS with ShindeN", role: "Arena manager, PC section at the ShindeN booth (internship)", date: "Oct 2024", sort: 202410, org: "ShindeN", game: "Argentina Game Show", tag: "Arena manager",
     photos: [
       { src: "/work/ags-1.webp", alt: "Event team photo at the ShindeN booth" },
       { src: "/work/ags-2.webp", alt: "Abril at the ShindeN booth" },
@@ -135,7 +141,7 @@ export const credits: Credit[] = [
     ],
   },
   {
-    category: "more", year: "2026", title: "Relic Arena localization", role: "Full game translation into Spanish and Portuguese", date: "May 2026", sort: 202605, org: "Relic Arena", game: "Relic Arena", tag: "Translator",
+    category: "more", year: "2026", title: "Relic Arena localization", role: "Localization specialist (freelance): full game into Spanish and Portuguese", date: "May 2026", sort: 202605, org: "Double Edge Games", game: "Relic Arena", tag: "Localization",
     points: ["Out now on Steam"],
     photos: [{ src: "/work/relic.webp", alt: "Relic Arena key art" }],
   },
@@ -159,6 +165,11 @@ export const brands = [
   "No Sweat Blossom",
   "VCT Game Changers LATAM",
   "Bungie",
+  "Double Edge Games",
+  "Blue Otter Esports",
+  "Rapson Production Group",
+  "LAN Of The Dead",
+  "FiReSPORTS",
   "ShindeN",
   "Relic Arena",
 ] as const;
@@ -203,7 +214,7 @@ export const cutouts = {
   flag: { src: "/cutouts/flag.webp", alt: "Abril in a Saints jersey with the Argentina flag" },
 } satisfies Record<string, Photo>;
 
-// Three highlight cards (in the layout's "kind words" slot). From Abril's own LinkedIn posts.
+// Six highlight cards. From Abril's own LinkedIn posts and work log.
 // When real quotes from colleagues come in, they can go here as testimonials instead.
 export const highlights = [
   { photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" }, title: "St. Clair College Esports", text: "Coordinator for the Saints varsity and academy teams, and replay operator on League of Legends broadcasts." },
@@ -211,6 +222,7 @@ export const highlights = [
   { photo: { src: "/work/nace-3.webp", alt: "Production desk at the NACE VALORANT Grand Finals" }, title: "NACE VALORANT Grand Finals", text: "POV observer and production assistant at one of the biggest North American collegiate LANs." },
   { photo: { src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard for Marathon" }, title: "Tau Ceti Cup for Bungie’s Marathon", text: "Referee and admin for the Spanish creator team: Rubius, TheGrefg and IlloJuan." },
   { photo: { src: "/work/relic.webp", alt: "Relic Arena key art" }, title: "Relic Arena", text: "Translated the whole game into Spanish and Portuguese. Out now on Steam." },
+  { photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead in the St. Clair Esports Nexus" }, title: "LAN Of The Dead", text: "Planned a free Halloween LAN from pitch to event day: won the budget, ran the marketing and led 28 staff and volunteers." },
 ] as const;
 
 // FAQ. Answers only state things already on this page.
