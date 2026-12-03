@@ -203,7 +203,7 @@ export const cutouts = {
   flag: { src: "/cutouts/flag.webp", alt: "Abril in a Saints jersey with the Argentina flag" },
 } satisfies Record<string, Photo>;
 
-// Three highlight cards (in the layout's "kind words" slot). From Abril's own LinkedIn posts.
+// Six highlight cards. From Abril's own LinkedIn posts and work log.
 // When real quotes from colleagues come in, they can go here as testimonials instead.
 export const highlights = [
   { photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" }, title: "St. Clair College Esports", text: "Coordinator for the Saints varsity and academy teams, and replay operator on League of Legends broadcasts." },
@@ -211,6 +211,7 @@ export const highlights = [
   { photo: { src: "/work/nace-3.webp", alt: "Production desk at the NACE VALORANT Grand Finals" }, title: "NACE VALORANT Grand Finals", text: "POV observer and production assistant at one of the biggest North American collegiate LANs." },
   { photo: { src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard for Marathon" }, title: "Tau Ceti Cup for Bungie’s Marathon", text: "Referee and admin for the Spanish creator team: Rubius, TheGrefg and IlloJuan." },
   { photo: { src: "/work/relic.webp", alt: "Relic Arena key art" }, title: "Relic Arena", text: "Translated the whole game into Spanish and Portuguese. Out now on Steam." },
+  { photo: { src: "/photos/headset.webp", alt: "Abril at a desk wearing a headset" }, title: "Pro VALORANT career", text: "Played professionally for Ebro (2023), Leviatán (2025) and No Sweat Blossom before moving behind the desk." },
 ] as const;
 
 // FAQ. Answers only state things already on this page.
