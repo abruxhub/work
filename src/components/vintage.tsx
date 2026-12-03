@@ -334,17 +334,6 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
   );
 }
 
-/* Phone-shaped photo frame, like the reels in a creator deck. */
-export function PhoneFrame({ photo, className = "", imgClass = "object-center" }: { photo: Photo; className?: string; imgClass?: string }) {
-  return (
-    <div className={`relative aspect-[9/17] overflow-hidden rounded-[1.4rem] border-[5px] border-espresso bg-espresso shadow-[0_18px_28px_-14px_rgb(58_36_24/0.6)] ${className}`}>
-      <span aria-hidden="true" className="absolute top-1.5 left-1/2 z-10 h-2.5 w-10 -translate-x-1/2 rounded-full bg-espresso" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo.src} alt={photo.alt} className={`size-full rounded-[1rem] object-cover ${imgClass}`} />
-    </div>
-  );
-}
-
 /* Deck-style heading: an elegant serif word next to a flowing script word, e.g. "About me". */
 export function DeckHead({ script, serif, scriptFirst = false, id, className = "", tone = "dark" }: { script: string; serif: string; scriptFirst?: boolean; id?: string; className?: string; tone?: "dark" | "light" }) {
   const sc = tone === "light" ? "text-gold" : "text-cocoa";

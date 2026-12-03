@@ -4,7 +4,7 @@ import {
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { WorkLog } from "@/components/work-log";
-import { DeckHead, DotStar, GoldStar, IdCard, Label, PhoneFrame, Print, Seal, Sparkle } from "@/components/vintage";
+import { DeckHead, DotStar, GoldStar, IdCard, Label, Print, Seal, Sparkle } from "@/components/vintage";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -175,7 +175,7 @@ export default function Home() {
             <ul className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-14">
               {highlights.map((h, i) => (
                 <li key={h.title} className="flex w-full flex-col items-center sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]">
-                  <PhoneFrame photo={h.photo} className={`w-40 ${i % 2 ? "rotate-2" : "-rotate-2"}`} />
+                  <Print photo={h.photo} className={`w-52 ${i % 2 ? "rotate-2" : "-rotate-2"}`} imgClass="aspect-[4/5]" />
                   <h3 className="mt-6 font-serif text-2xl leading-tight">{h.title}</h3>
                   <p className="mt-2 max-w-xs leading-relaxed text-fg-2">{h.text}</p>
                 </li>
@@ -247,7 +247,7 @@ export default function Home() {
             <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-5">
               {socialRow.map((p, i) => (
                 <li key={p.src} className={i > 2 ? "hidden sm:block" : ""}>
-                  <PhoneFrame photo={p} imgClass="object-top" />
+                  <Print photo={p} className={i % 2 ? "rotate-2" : "-rotate-2"} imgClass="aspect-[4/5] object-top" />
                 </li>
               ))}
             </ul>
