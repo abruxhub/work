@@ -228,7 +228,7 @@ export function Credential({ name, handle, role, photo, className = "" }: { name
         </div>
         <div className="mt-3 aspect-[4/5] overflow-hidden rounded-lg bg-espresso">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-[50%_65%]" />
+          <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full scale-[1.2] object-cover object-[50%_45%] [transform-origin:55%_35%]" />
         </div>
         <p className="mt-3 font-marker text-4xl leading-none text-cocoa">{handle}</p>
         <p className="mt-1 font-sans text-sm font-bold uppercase">{name}</p>
@@ -321,7 +321,7 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
           <div className="relative order-1 mx-auto w-full max-w-56 sm:order-2 sm:max-w-none">
             <div className="aspect-[4/5] overflow-hidden border-[3px] border-espresso bg-espresso">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-[50%_65%]" />
+              <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full scale-[1.2] object-cover object-[50%_45%] [transform-origin:55%_35%]" />
             </div>
             <DotStar className="absolute bottom-6 -left-10 size-20 -rotate-12 drop-shadow-sm sm:-left-14 sm:size-24" />
             <span aria-hidden="true" className={`mt-3 block h-10 ${BARCODE}`} />

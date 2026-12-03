@@ -40,29 +40,29 @@ export default function Home() {
 
   return (
     <>
-      {/* Header: name left, links and CTA right, on dark brown so it runs into the hero */}
-      <header className="sticky top-0 z-40 border-b border-cream/15 bg-espresso/95 text-cream backdrop-blur">
+      {/* Header: name left, links and CTA right, on cream */}
+      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-espresso backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
           <a href="#top" className="font-serif text-3xl leading-none tracking-tight">
-            abru<span className="italic text-gold">X</span>
+            abru<span className="italic text-cocoa">X</span>
           </a>
           <div className="flex items-center gap-6">
-            <ul className="hidden items-center gap-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-cream/80 md:flex">
+            <ul className="hidden items-center gap-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-espresso/80 md:flex">
               {[["About", "#about"], ["Work", "#work"], ["Services", "#offer"], ["FAQ", "#faq"]].map(([t, h]) => (
-                <li key={h}><a className="py-2 transition-colors hover:text-gold" href={h}>{t}</a></li>
+                <li key={h}><a className="py-2 transition-colors hover:text-cocoa" href={h}>{t}</a></li>
               ))}
             </ul>
-            <span aria-hidden="true" className="hidden h-5 w-px bg-cream/25 md:block" />
+            <span aria-hidden="true" className="hidden h-5 w-px bg-espresso/25 md:block" />
             <ul className="hidden items-center gap-3 sm:flex">
               {site.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="text-[0.72rem] font-bold text-cream/80 transition-colors hover:text-gold">
+                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="text-[0.72rem] font-bold text-espresso/80 transition-colors hover:text-cocoa">
                     {socialShort[l.label] ?? l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="rounded-full bg-cream px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.16em] whitespace-nowrap text-espresso transition-colors hover:bg-gold">Work with me</a>
+            <a href="#contact" className="rounded-full bg-espresso px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.16em] whitespace-nowrap text-cream transition-colors hover:bg-cocoa">Work with me</a>
           </div>
         </nav>
       </header>
