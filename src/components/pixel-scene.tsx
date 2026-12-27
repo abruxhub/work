@@ -29,7 +29,7 @@ function paint(w: number, h: number): Scene {
   const base = new Uint8Array(w * h);
   const horizon = Math.round(h * 0.68);
   const s = Math.max(0.5, Math.min(1.5, w / 320));
-  const sv = Math.max(0.75, Math.min(1.15, s));
+  const sv = Math.max(0.7, Math.min(0.85, s));
   const sun = { x: Math.round(w * 0.56), y: horizon - 20, r: Math.round(12 * sv) };
   const set = (x: number, y: number, c: number) => { if (x >= 0 && x < w && y >= 0 && y < h) base[y * w + x] = c; };
   const tone = (x: number, y: number, v: number) => set(x, y, dither(x, y, v));
@@ -154,8 +154,8 @@ function frame(scene: Scene, image: ImageData, t: number) {
     }
   }
   // Flamingos wading, dipping their heads now and then
-  for (let i = 0; i < (w > 200 ? 6 : 3); i++) {
-    const x = Math.round(w * (w > 200 ? 0.36 : 0.3) + (i * 8 + hash(i + 40) * 5) * Math.max(1, Math.min(1.4, w / 320)));
+  for (let i = 0; i < (w > 260 ? 6 : 3); i++) {
+    const x = Math.round(w * (w > 260 ? 0.36 : 0.3) + (i * 8 + hash(i + 40) * 5) * Math.max(1, Math.min(1.4, w / 320)));
     const y = horizon + 3 + Math.round(hash(i + 50) * 9);
     const pose = FLAMINGO[Math.sin(t * 0.5 + i * 2.1) > 0.35 ? 1 : 0];
     sprite(i % 3 ? pose : flip(pose), x, y, 7);
@@ -165,7 +165,7 @@ function frame(scene: Scene, image: ImageData, t: number) {
   const herd = (x: number, rows: readonly string[]) => sprite(rows, x, ground(x + 6) - rows.length + 3, 0);
   herd(Math.round(w * 0.17), Math.sin(t * 0.35) > 0.2 ? GRAZING : GUANACO);
   herd(Math.round(w * 0.17) - 14, YOUNG);
-  if (w > 200) {
+  if (w > 260) {
     herd(Math.round(w * 0.055), flip(GUANACO));
     herd(Math.round(w * 0.255), Math.sin(t * 0.28 + 2.5) > 0.5 ? GRAZING : GUANACO);
   }
@@ -183,7 +183,7 @@ function frame(scene: Scene, image: ImageData, t: number) {
 
 export function PixelScene() {
   return (
-    <PixelCanvas paint={paint} frame={frame} className="h-[21rem] w-full sm:h-[33rem]"
+    <PixelCanvas paint={paint} frame={frame} className="h-52 w-full sm:h-80"
       label="Pixel art sunset in northern Argentina: guanacos on the bank, flamingos in a lagoon, an adobe chapel, cardón cacti and the striped hills of Jujuy, with condors above and the snowy Andes behind" />
   );
 }

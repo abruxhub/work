@@ -36,7 +36,7 @@ export function PixelCanvas<S>({ paint, frame, label, className }: {
       ctx.putImageData(image, 0, 0);
     };
     const build = () => {
-      const cell = canvas.clientWidth < 640 ? 3 : 4;
+      const cell = canvas.clientWidth < 640 ? 2 : 3;
       const w = Math.ceil(canvas.clientWidth / cell), h = Math.round(canvas.clientHeight / cell);
       if (!w || !h || (image && image.width === w && image.height === h)) return;
       canvas.width = w;

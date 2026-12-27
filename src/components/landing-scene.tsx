@@ -17,8 +17,8 @@ type Scene = { w: number; h: number; s: number; horizon: number; bank: (x: numbe
 
 function paint(w: number, h: number): Scene {
   const base = new Uint8Array(w * h).fill(CLEAR);
-  const s = Math.max(0.55, Math.min(1.3, w / 330));
-  const horizon = Math.round(h * 0.7);
+  const s = Math.max(0.6, Math.min(0.95, w / 520));
+  const horizon = Math.round(h * 0.76);
   const set = (x: number, y: number, c: number) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < w && y >= 0 && y < h) base[y * w + x] = c; };
   const tone = (x: number, y: number, v: number) => set(x, y, dither(x, y, v));
 
@@ -53,7 +53,7 @@ function paint(w: number, h: number): Scene {
   for (let y = pole[1]; y < horizon - hills(poleX) + 2; y++) set(poleX, y, 1);
 
   // Banks: slabs of earth with a grassy top and a ragged foot
-  const reach = [w * (w < 200 ? 0.36 : 0.3), w * (w < 200 ? 0.34 : 0.29)];
+  const reach = [w * (w < 260 ? 0.3 : 0.2), w * (w < 260 ? 0.3 : 0.21)];
   const near = (x: number) => Math.max(1 - x / reach[0], 1 - (w - x) / reach[1]);
   const bank = (x: number) => Math.round(horizon + 7 * s - 7 * s * Math.min(1, Math.max(0, near(x)) * 1.6) + hash(Math.floor(x / 3) + 70) * 1.5);
   for (let x = 0; x < w; x++) {
@@ -68,7 +68,7 @@ function paint(w: number, h: number): Scene {
     }
   }
   // Coirón grass and small flowers
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 34; i++) {
     const x = Math.round(i % 2 ? hash(i + 3) * reach[0] * 0.96 : w - hash(i + 3) * reach[1] * 0.96);
     const tall = 3 + Math.floor(hash(i + 90) * 4);
     for (let k = 1; k <= tall; k++) { set(x, bank(x) - k, 3); if (k < tall) { set(x - Math.ceil(k / 2), bank(x) - k, 2); set(x + Math.ceil(k / 2), bank(x) - k, 4); } }
@@ -123,7 +123,7 @@ function frame({ w, h, s, horizon, bank, pole, base }: Scene, image: ImageData, 
     const x0 = Math.round(cx * w + Math.sin(t * 0.05 + n * 2) * w * 0.02), y0 = Math.round(horizon * cy) + r;
     const puffs = [[-1.5, 0.55, 0.6], [-0.6, 0.35, 0.85], [0.4, 0, 1], [1.3, 0.5, 0.65]];
     for (let x = -r * 2.4 | 0; x < r * 2.4; x++) for (let y = -r; y < r * 0.8; y++) {
-      if (!puffs.some(([px, py, pr]) => Math.hypot(x - px * r, y - py * r) < pr * r) || (n % 2 && w < 200)) continue;
+      if (!puffs.some(([px, py, pr]) => Math.hypot(x - px * r, y - py * r) < pr * r) || (w < 260 ? n > 0 : w < 360 && n === 2)) continue;
       const px = x0 + x, py = y0 + y;
       if (px >= 0 && px < w && py >= 0 && py < h && g[py * w + px] === CLEAR) g[py * w + px] = y > r * 0.55 ? 7 : WHITE;
     }
@@ -141,20 +141,20 @@ function frame({ w, h, s, horizon, bank, pole, base }: Scene, image: ImageData, 
     set(pole[0] + 1 + x, pole[1] + y + wave, middle ? SUN : y < 3 || y > 6 ? BLUE : WHITE);
   }
   // Flamingos wading
-  for (let i = 0; i < (w > 200 ? 4 : 0); i++) {
+  for (let i = 0; i < (w > 260 ? 4 : 0); i++) {
     const x = Math.round(w * 0.65 + i * 9 * s), y = horizon - 4 + Math.round(hash(i + 50) * 6);
     const pose = FLAMINGO[Math.sin(t * 0.5 + i * 2.1) > 0.35 ? 1 : 0];
     sprite(i % 2 ? pose : flip(pose), x, y, 3);
   }
   // Guanacos: two on the left bank with a young one, and one on the right
   const stand = (x: number, rows: readonly string[]) => sprite(rows, Math.round(x), bank(Math.round(x) + 6) - rows.length + 2, 1);
-  if (w > 200) {
-    stand(w * 0.235, Math.sin(t * 0.35) > 0.2 ? GRAZING : GUANACO);
-    stand(w * 0.235 - 13, YOUNG);
+  if (w > 260) {
+    stand(w * 0.145, Math.sin(t * 0.35) > 0.2 ? GRAZING : GUANACO);
+    stand(w * 0.145 - 13, YOUNG);
     stand(w - 98 * s, flip(Math.sin(t * 0.28 + 2.5) > 0.5 ? GRAZING : GUANACO));
   } else stand(w - 40 * s, flip(GUANACO));
   // Two condors, where there is room beside the text
-  for (let i = 0; i < (w > 200 ? 2 : 0); i++) {
+  for (let i = 0; i < (w > 260 ? 2 : 0); i++) {
     const a = t * 0.16 + i * 2.6;
     sprite(CONDOR[Math.sin(t * 0.7 + i * 3) > 0.93 ? 1 : 0], Math.round(w * (i ? 0.735 : 0.24) + Math.cos(a) * w * 0.025), Math.round(horizon * (i ? 0.62 : 0.66) + Math.sin(a) * 3), 1);
   }
