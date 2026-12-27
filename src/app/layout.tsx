@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "@fontsource/anton/latin-400.css";
-import "@fontsource/dancing-script/latin-500.css";
 import "@fontsource/dancing-script/latin-600.css";
-import "@fontsource/caveat-brush/latin-400.css";
 import "./globals.css";
 import { site } from "@/content/site";
 

@@ -18,6 +18,9 @@ export const site = {
   ],
 } as const;
 
+// Spotify playlist in the corner player: the id from its share link. Set to null to hide the player.
+export const playlist: string | null = "2upkmtsgMDRRjGrDcbBxDu";
+
 export const skillGroups = [
   { title: "esports ops", items: ["Team and roster management", "Scheduling and match days", "Scrims and bootcamps", "Player and staff communication"] },
   { title: "production", items: ["In-game observer (POV)", "Replay operator", "Production assistant", "Broadcast workflow"] },
@@ -218,14 +221,15 @@ export const cutouts = {
 } satisfies Record<string, Photo>;
 
 // Six highlight cards. From Abril's own LinkedIn posts and work log.
+// Photos show wide (16:9); `crop` picks which part stays in view.
 // When real quotes from colleagues come in, they can go here as testimonials instead.
 export const highlights = [
-  { photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" }, title: "St. Clair College Esports", text: "Coordinator for the Saints varsity and academy teams, and replay operator on League of Legends broadcasts." },
-  { photo: { src: "/work/creator-2.webp", alt: "Abril observing at a PC during the Creator Cup" }, title: "Creator Cup VALORANT", text: "POV observer for the 1000 Dreams Fund charity Creator Cup." },
-  { photo: { src: "/work/nace-3.webp", alt: "Production desk at the NACE VALORANT Grand Finals" }, title: "NACE VALORANT Grand Finals", text: "POV observer and production assistant at one of the biggest North American collegiate LANs." },
-  { photo: { src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard for Marathon" }, title: "Tau Ceti Cup for Bungie’s Marathon", text: "Referee and admin for the Spanish creator team: Rubius, TheGrefg and IlloJuan." },
-  { photo: { src: "/work/relic.webp", alt: "Relic Arena key art" }, title: "Relic Arena", text: "Translated the whole game into Spanish and Portuguese. Out now on Steam." },
-  { photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead in the St. Clair Esports Nexus" }, title: "LAN Of The Dead", text: "Planned a free Halloween LAN from pitch to event day: won the budget, ran the marketing and led 28 staff and volunteers." },
+  { photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" }, crop: "object-[50%_16%]", title: "St. Clair College Esports", text: "Coordinator for the Saints varsity and academy teams, and replay operator on League of Legends broadcasts." },
+  { photo: { src: "/work/creator-2.webp", alt: "Abril observing at a PC during the Creator Cup" }, crop: "object-[50%_42%]", title: "Creator Cup VALORANT", text: "POV observer for the 1000 Dreams Fund charity Creator Cup." },
+  { photo: { src: "/work/nace-3.webp", alt: "Production desk at the NACE VALORANT Grand Finals" }, crop: "object-[50%_42%]", title: "NACE VALORANT Grand Finals", text: "POV observer and production assistant at one of the biggest North American collegiate LANs." },
+  { photo: { src: "/work/tauceti-2.webp", alt: "Tau Ceti Cup scoreboard for Marathon" }, crop: "object-center", title: "Tau Ceti Cup for Bungie’s Marathon", text: "Referee and admin for the Spanish creator team: Rubius, TheGrefg and IlloJuan." },
+  { photo: { src: "/work/relic.webp", alt: "Relic Arena key art" }, crop: "object-top", title: "Relic Arena", text: "Translated the whole game into Spanish and Portuguese. Out now on Steam." },
+  { photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead in the St. Clair Esports Nexus" }, crop: "object-[50%_65%]", title: "LAN Of The Dead", text: "Planned a free Halloween LAN from pitch to event day: won the budget, ran the marketing and led 28 staff and volunteers." },
 ] as const;
 
 // FAQ. Answers only state things already on this page.
