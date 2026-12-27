@@ -43,8 +43,8 @@ export default function Home() {
   const filmPhotos = [handsPhoto, eventPhotos[3], headsetPhoto, eventPhotos[5], portraitPhoto, eventPhotos[2], jerseyPhoto, eventPhotos[0], eventPhotos[6]].filter(Boolean);
   const ig = site.links.find((l) => l.label === "Instagram");
   const edu = education[0];
-  const newest = [...credits].sort((a, b) => b.sort - a.sort).find((c) => c.photos)!;
-  const latest = { title: newest.title, date: newest.date, photo: newest.photos![0] };
+  const lan = credits.find((c) => c.title === "LAN Of The Dead");
+  const event = lan?.photos && { title: lan.title, date: lan.date, photo: lan.photos[0] };
 
   return (
     <>
@@ -75,7 +75,7 @@ export default function Home() {
 
       <main id="main" className="overflow-x-clip">
         {/* 1. Opening screen */}
-        <Hero name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroPhoto} slides={highlights} latest={latest} playlist={playlist} />
+        <Hero name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroPhoto} slides={highlights} event={event} playlist={playlist} />
 
         {/* 2. About */}
         <section id="about" aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">

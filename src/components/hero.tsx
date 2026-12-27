@@ -80,8 +80,8 @@ const shortcuts = [
 ] as const;
 
 /* The opening screen: the name in the middle, and small things to press on both sides. */
-export function Hero({ name, role, worked, photo, slides, latest, playlist }: {
-  name: string; role: string; worked: readonly string[]; photo: Photo; slides: readonly Slide[]; latest: { title: string; date: string; photo: Photo }; playlist: string | null;
+export function Hero({ name, role, worked, photo, slides, event, playlist }: {
+  name: string; role: string; worked: readonly string[]; photo: Photo; slides: readonly Slide[]; event?: { title: string; date: string; photo: Photo }; playlist: string | null;
 }) {
   const root = useRef<HTMLElement>(null);
   const [first, middle, last] = name.split(" ");
@@ -130,16 +130,16 @@ export function Hero({ name, role, worked, photo, slides, latest, playlist }: {
               <span className="flex items-center gap-1 text-sm font-semibold">Write to me <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-1" /></span>
             </a>
           </Widget>
-          <Widget order={5} depth={-30}>
+          {event && <Widget order={5} depth={-30}>
             <a href="#work" className={`${card} group h-[8.5rem]`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={latest.photo.src} alt="" className="size-full object-cover transition-[scale] duration-500 group-hover:scale-105" />
+              <img src={event.photo.src} alt="" className="size-full object-cover transition-[scale] duration-500 group-hover:scale-105" />
               <span className={`${onPhoto} px-4 pt-10 pb-3`}>
-                <span className="block text-xs text-tan">{latest.date}</span>
-                <span className="block leading-tight font-bold">{latest.title}</span>
+                <span className="block text-xs text-tan">{event.date}</span>
+                <span className="block leading-tight font-bold">{event.title}</span>
               </span>
             </a>
-          </Widget>
+          </Widget>}
         </div>
 
         <div className="grid grid-cols-2 gap-3 xl:col-start-3 xl:row-start-1">

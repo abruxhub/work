@@ -57,7 +57,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
                     <button type="button" aria-label={`See bigger: ${p.alt}`} className="block w-full cursor-pointer overflow-hidden rounded-lg"
                       onClick={() => { setPhoto(p); box.current?.showModal(); }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform hover:scale-110" />
+                      <img src={p.src} alt="" loading="lazy" className={`aspect-[4/3] w-full ${p.whole ? "bg-espresso object-contain" : "object-cover"} transition-transform hover:scale-110`} />
                     </button>
                   </li>
                 ))}

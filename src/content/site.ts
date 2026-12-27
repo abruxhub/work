@@ -85,7 +85,8 @@ export type Credit = {
   role: string;
   category: WorkCategory;
   points?: string[];
-  photos?: { src: string; alt: string }[];
+  /** `whole` shows all of the picture in the small version too, for graphics that must not be cropped. */
+  photos?: { src: string; alt: string; whole?: boolean }[];
 };
 
 // Categories with no credits are hidden. "marketing" is empty until marketing work is added.
@@ -121,10 +122,19 @@ export const credits: Credit[] = [
   },
   { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead",
     photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
-  { category: "broadcast", year: "2026", title: "Canadian Esports Nationals", role: "Production assistant", date: "Dec 2026", sort: 202612, org: "St. Clair College Esports", game: "Collegiate nationals", tag: "Production",
-    points: ["Main contact between the teams and the broadcast crew", "Coordinated match start times and production requests", "96 teams from 39 colleges and universities"] },
-  { category: "event organizer", year: "2026", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2026", sort: 202612, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
-    points: ["School championship hosted at St. Clair College", "61 teams and over 115 students from 16 schools"] },
+  { category: "broadcast", year: "2026", title: "Canadian Esports Nationals", role: "Production assistant", date: "Nov 2026", sort: 202611, org: "St. Clair College Esports", game: "Collegiate nationals", tag: "Production",
+    points: ["Main contact between the teams and the broadcast crew", "Coordinated match start times and production requests", "96 teams from 39 colleges and universities"],
+    photos: [
+      { src: "/work/nationals-2.webp", alt: "Canadian Esports Nationals thank-you graphic with the logos of the competing schools", whole: true },
+      { src: "/work/nationals-1.webp", alt: "St. Clair Saints teams, 2026 national champions" },
+    ] },
+  { category: "event organizer", year: "2025", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2025", sort: 202512, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
+    points: ["School championship hosted at St. Clair College", "61 teams and over 115 students from 16 schools"],
+    // lkdsb-1 shows school students: keep it in the work log only.
+    photos: [
+      { src: "/work/lkdsb-2.webp", alt: "Event staff on the competition stage at the LKDSB championship" },
+      { src: "/work/lkdsb-1.webp", alt: "Students and staff outside the St. Clair Esports Nexus at the LKDSB championship" },
+    ] },
   { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, replay operator, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
   { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
   { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
