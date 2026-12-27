@@ -5,6 +5,7 @@ import {
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
+import { Intro } from "@/components/intro";
 import { WorkLog } from "@/components/work-log";
 import { IdCard, Print, Sparkle } from "@/components/pieces";
 
@@ -44,6 +45,7 @@ export default function Home() {
 
   return (
     <>
+      <Intro />
       {/* Header: name left, links and CTA right, on cream */}
       <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-espresso backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
