@@ -6,7 +6,6 @@ import {
 import { ContactForm } from "@/components/contact-form";
 import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
 import { Intro } from "@/components/intro";
-import { LocalTime } from "@/components/local-time";
 import { PlaylistPlayer } from "@/components/playlist-player";
 import { PixelScene } from "@/components/pixel-scene";
 import { WorkLog } from "@/components/work-log";
@@ -292,7 +291,7 @@ export default function Home() {
       {/* Footer: carries on from the FAQ's brown into a pixel sunset */}
       <footer className="on-dark bg-brown">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 pt-6 pb-4 sm:px-6">
-          <p className="font-medium">{site.location} · <LocalTime /></p>
+          <p className="font-medium">{site.location}</p>
           <ul className="flex gap-6">
             {site.links.map((l) => (
               <li key={l.href}><a href={l.href} rel="me noopener" target="_blank" className="py-2 font-medium transition-colors hover:text-latte">{l.label}</a></li>
