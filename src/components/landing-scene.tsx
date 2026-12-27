@@ -156,7 +156,7 @@ function frame({ w, h, s, horizon, bank, pole, base }: Scene, image: ImageData, 
   // Two condors, where there is room beside the text
   for (let i = 0; i < (w > 200 ? 2 : 0); i++) {
     const a = t * 0.16 + i * 2.6;
-    sprite(CONDOR[Math.sin(t * 0.7 + i * 3) > 0.93 ? 1 : 0], Math.round(w * (i ? 0.735 : 0.17) + Math.cos(a) * w * 0.025), Math.round(horizon * (i ? 0.62 : 0.3) + Math.sin(a) * 3), 1);
+    sprite(CONDOR[Math.sin(t * 0.7 + i * 3) > 0.93 ? 1 : 0], Math.round(w * (i ? 0.735 : 0.24) + Math.cos(a) * w * 0.025), Math.round(horizon * (i ? 0.62 : 0.66) + Math.sin(a) * 3), 1);
   }
 
   for (let i = 0; i < g.length; i++) {
