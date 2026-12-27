@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Music, X } from "lucide-react";
-import { MUSIC_PLAYING, QUIET } from "@/lib/music";
 
 type Playback = { data: { isPaused: boolean; position: number } };
 type Controller = {
@@ -18,6 +17,8 @@ declare global {
   interface Window { onSpotifyIframeApiReady?: (api: SpotifyApi) => void }
 }
 
+/* Attribute for buttons whose click must not start the music. */
+const QUIET = "data-quiet";
 const API_TIMEOUT = 8000;
 let api: Promise<SpotifyApi> | undefined;
 
@@ -82,10 +83,8 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
         c.addListener("playback_update", ({ data }) => {
           const playing = !data.isPaused && data.position > 0;
           setState(playing ? "playing" : "paused");
-          if (!playing) return;
           // It is really playing. From here on, pausing is up to the visitor.
-          stopWaiting();
-          window.dispatchEvent(new Event(MUSIC_PLAYING));
+          if (playing) stopWaiting();
         });
       });
     }).catch(() => {
@@ -107,15 +106,6 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
       box.replaceChildren();
     };
   }, [open, playlist]);
-
-  // "Enter without music" on the opening screen closes the player.
-  useEffect(() => {
-    const onQuiet = (e: Event) => {
-      if (e.target instanceof Element && e.target.closest(`[${QUIET}="close"]`)) setOpen(false);
-    };
-    document.addEventListener("click", onQuiet);
-    return () => document.removeEventListener("click", onQuiet);
-  }, []);
 
   return (
     <aside aria-label="Music" className="fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:flex-col sm:items-end sm:bottom-5">

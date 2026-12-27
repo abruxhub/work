@@ -155,20 +155,13 @@ export const credits: Credit[] = [
 
 // The only introduction on the page. site.intro is for search results and link previews.
 export const about =
-  "I'm Abril. I'm Argentine and German, and I moved to Canada in 2025 to study Esports Administration and Entrepreneurship at St. Clair College. I now coordinate its varsity and academy teams, work on event production and broadcasts, and translate games into Spanish and Portuguese. Before that I played VALORANT professionally, which taught me what teams actually need from the people around them.";
+  "I'm Abril, Argentine and German, in Canada since 2025. I coordinate St. Clair College's varsity and academy teams, work on broadcasts and translate games. Before that, I played VALORANT professionally.";
 
-/** Cut-out for the About collage. */
-export const aboutPhoto: Photo = { src: "/cutouts/headset.webp", alt: "Abril wearing a headset, blowing a kiss" };
-
-// What comes out of the gaming bag in About. Short facts from this page until abril writes their own lines.
-export type BagItem = { id: "headset" | "mouse" | "jersey" | "flag" | "pass"; name: string; text: string; photo?: Photo };
-export const bag: BagItem[] = [
-  { id: "headset", name: "Headset", text: "On for broadcasts, observing and producing.", photo: { src: "/photos/headset.webp", alt: "Abril at a desk wearing a headset" } },
-  { id: "mouse", name: "Mouse", text: "Played VALORANT professionally with Ebro, Leviatán and No Sweat Blossom." },
-  { id: "jersey", name: "Saints jersey", text: "St. Clair College. I coordinate the varsity and academy teams.", photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" } },
-  { id: "flag", name: "Argentina flag", text: "Argentine and German, in Canada since 2025.", photo: { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" } },
-  { id: "pass", name: "Event pass", text: "LANs, tournaments and summer camps. They’re all in the work log.", photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" } },
-];
+/** Cut-outs with pixel edges, for the collages. */
+export const heroCutout: Photo = { src: "/cutouts/pixel-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
+export const workCutout: Photo = { src: "/cutouts/pixel-saints.webp", alt: "Abril in a St. Clair Saints jersey, hands framing the face" };
+export const contactCutout: Photo = { src: "/cutouts/pixel-portrait.webp", alt: "Abril with arms crossed, smiling" };
+export const aboutPhoto: Photo = { src: "/cutouts/pixel-headset.webp", alt: "Abril wearing a headset, blowing a kiss" };
 
 // Names from Abril's real work. Logos can replace the text later (add `logo: "/brands/x.png"`).
 export const brands = [
@@ -214,7 +207,6 @@ export const stats = [
 export type Photo = { src: string; alt: string };
 
 // Main photo on the ID card at the top of the page.
-export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a St. Clair Saints jersey holding the Argentina flag" };
 export const photos: Photo[] = [
   { src: "/photos/badge-saints.webp", alt: "Abril in a green St. Clair Saints jersey, hands framing the face" },
   { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" },

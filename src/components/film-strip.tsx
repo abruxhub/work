@@ -68,14 +68,14 @@ export function FilmStrip({ photos }: { photos: Photo[] }) {
   }, []);
 
   return (
-    <div ref={ref} tabIndex={0} role="group" aria-label="Film strip of photos" className="film mt-6 overflow-x-auto bg-espresso select-none">
-      <div className="w-max py-3">
+    <div ref={ref} tabIndex={0} role="group" aria-label="Film strip of photos" className="film mt-3 overflow-x-auto bg-espresso select-none">
+      <div className="w-max py-2">
         <div aria-hidden="true" className="film-holes" />
-        <ul className="flex py-3">
+        <ul className="flex py-2">
           {[0, 1].flatMap((copy) => photos.map((p) => (
             <li key={`${copy}-${p.src}`} aria-hidden={copy > 0 || undefined} className="pr-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={copy ? "" : p.alt} draggable={false} className="aspect-[4/5] h-64 rounded-md object-cover object-top sm:h-80" />
+              <img src={p.src} alt={copy ? "" : p.alt} draggable={false} className="aspect-[4/5] h-44 rounded-md object-cover object-top sm:h-56" />
             </li>
           )))}
         </ul>

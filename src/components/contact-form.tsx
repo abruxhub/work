@@ -7,7 +7,7 @@ import type { ContactState } from "@/lib/contact";
 const initial: ContactState = { status: "idle" };
 
 const field =
-  "w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-lg text-fg placeholder:text-fg-3 transition-colors hover:border-fg-3 focus:border-accent focus:outline-none aria-[invalid=true]:border-cocoa";
+  "w-full rounded-xl border border-line bg-cream/60 px-4 py-2.5 text-base text-fg placeholder:text-fg-3 transition-colors hover:border-fg-3 focus:border-accent focus:outline-none aria-[invalid=true]:border-cocoa";
 
 function Err({ id, msgs }: { id: string; msgs?: string[] }) {
   if (!msgs?.length) return null;
@@ -31,8 +31,8 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="grid gap-7">
-      <div className="grid gap-7 sm:grid-cols-2">
+    <form action={action} noValidate className="grid gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block font-semibold leading-none">Name</label>
           <input id="name" name="name" autoComplete="name" required className={field}
@@ -58,7 +58,7 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="message" className="mb-2 block font-semibold leading-none">Message</label>
-        <textarea id="message" name="message" rows={5} required className={field}
+        <textarea id="message" name="message" rows={3} required className={field}
           aria-invalid={!!fe.message} aria-describedby={fe.message ? "message-err" : undefined} />
         <Err id="message-err" msgs={fe.message} />
       </div>
