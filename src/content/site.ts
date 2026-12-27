@@ -123,6 +123,8 @@ export const credits: Credit[] = [
     photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
   { category: "broadcast", year: "2026", title: "Canadian Esports Nationals", role: "Production assistant", date: "Dec 2026", sort: 202612, org: "St. Clair College Esports", game: "Collegiate nationals", tag: "Production",
     points: ["Main contact between the teams and the broadcast crew", "Coordinated match start times and production requests", "96 teams from 39 colleges and universities"] },
+  { category: "event organizer", year: "2026", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2026", sort: 202612, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
+    points: ["School championship hosted at St. Clair College", "61 teams and over 115 students from 16 schools"] },
   { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, replay operator, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
   { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
   { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
