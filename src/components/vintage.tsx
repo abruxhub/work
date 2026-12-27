@@ -184,7 +184,7 @@ export function Cutout({ photo, className = "", priority = false }: { photo: Pho
 /* A taped print: photo with a cream border, a strip of tape and an optional marker caption. */
 export function Print({ photo, caption, className = "", imgClass = "aspect-[4/5]" }: { photo: Photo; caption?: string; className?: string; imgClass?: string }) {
   return (
-    <figure className={`relative bg-raised p-2.5 pb-3 shadow-[0_16px_28px_-14px_rgb(58_36_24/0.55)] ${className}`}>
+    <figure data-land className={`print-photo relative bg-raised p-2.5 pb-3 shadow-[0_16px_28px_-14px_rgb(58_36_24/0.55)] ${className}`}>
       <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.src} alt={photo.alt} className={`w-full object-cover ${imgClass}`} />
@@ -304,7 +304,7 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
       <div className="relative -rotate-2 rounded-[1.6rem] bg-cream p-5 text-espresso shadow-[0_30px_50px_-24px_rgb(0_0_0/0.8)] outline-2 outline-offset-[6px] outline-cream/70 sm:p-9 sm:outline-offset-[10px]">
         <div className="grid items-center gap-6 sm:grid-cols-[1.25fr_1fr] sm:gap-8">
           <div className="relative order-2 sm:order-1">
-            <GoldStar className="absolute -top-5 -left-2 size-9 -rotate-12 sm:-left-5 sm:size-11" />
+            <GoldStar className="twinkle absolute -top-5 -left-2 size-9 -rotate-12 sm:-left-5 sm:size-11" />
             <h1>
               <span className="block pl-8 font-serif text-[clamp(2.4rem,7vw,4.6rem)] uppercase leading-[0.9] tracking-tight sm:pl-10">
                 Esports<br />Portfolio
@@ -316,7 +316,7 @@ export function IdCard({ name, role, location, photo, className = "" }: { name: 
             <p className="mt-4 font-mono text-xs uppercase leading-relaxed tracking-[0.18em] text-fg-2 sm:text-sm">
               {role}<br />{location}
             </p>
-            <GoldStar className="absolute right-0 bottom-16 hidden size-10 rotate-12 sm:block" />
+            <GoldStar className="twinkle absolute right-0 bottom-16 hidden size-10 rotate-12 [animation-delay:1.6s] sm:block" />
           </div>
           <div className="relative order-1 mx-auto w-full max-w-56 sm:order-2 sm:max-w-none">
             <div className="aspect-[4/5] overflow-hidden border-[3px] border-espresso bg-espresso">

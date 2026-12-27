@@ -111,6 +111,63 @@ p { text-wrap: pretty; }
 .marquee { animation: marquee 60s linear infinite; }
 .marquee-reverse { animation-direction: reverse; }
 
+/* Photo prints. Tailwind's rotate-* sets the `rotate` property, so `transform` is free for movement. */
+.draggable { touch-action: auto; }
+.drag-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .drag-hint { display: block; }
+  .draggable { cursor: grab; }
+  .draggable.dragging { cursor: grabbing; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ID card: drops from above and swings from its clip until it settles. */
+  .card-hang {
+    perspective: 1100px;
+    transform-origin: 50% -3.5rem;
+    animation: card-hang 2.6s both;
+  }
+  .card-tilt { transition: transform 0.35s ease-out; }
+
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+  .land-wait { opacity: 0; }
+  .landing { animation: photo-land 0.6s var(--land-delay, 0ms) both; }
+
+  .print-photo, .draggable { transition: rotate 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .print-photo:hover {
+      rotate: 0deg;
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 26px 36px -16px rgb(58 36 24 / 0.6);
+    }
+    .draggable:hover { rotate: 0deg; }
+  }
+}
+
+@keyframes card-hang {
+  0% { transform: translateY(-130%) rotate(5deg); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  20% { transform: translateY(0) rotate(5deg); animation-timing-function: ease-in-out; }
+  36% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
+  52% { transform: rotate(2.6deg); animation-timing-function: ease-in-out; }
+  68% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
+  84% { transform: rotate(0.6deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+
+@keyframes twinkle {
+  0%, 60%, 100% { scale: 1; filter: none; }
+  75% { scale: 1.22; filter: brightness(1.35); }
+}
+
+@keyframes photo-land {
+  0% { opacity: 0; transform: translateY(-46px) scale(1.22) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  60% { opacity: 1; transform: scale(0.97) rotate(-1.5deg); animation-timing-function: ease-out; }
+  100% { opacity: 1; transform: none; }
+}
+
+@media print { .land-wait { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee { animation: none; }

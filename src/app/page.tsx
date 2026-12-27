@@ -3,6 +3,7 @@ import {
   about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, workCategories,
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
+import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
 import { WorkLog } from "@/components/work-log";
 import { DeckHead, DotStar, GoldStar, IdCard, Label, Print, Seal, Sparkle } from "@/components/vintage";
 
@@ -71,7 +72,9 @@ export default function Home() {
         {/* 1. ID-card hero on dark grid paper */}
         <section id="top" className="grid-paper relative overflow-hidden bg-brown">
           <div className="mx-auto max-w-4xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20">
-            <IdCard name={site.name} role={site.role} location={site.location} photo={heroPhoto} />
+            <HangingCard>
+              <IdCard name={site.name} role={site.role} location={site.location} photo={heroPhoto} />
+            </HangingCard>
             <p className="mx-auto mt-14 max-w-2xl text-center text-lg leading-relaxed text-cream/90">{site.intro}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#contact" className={btnCream}>Work with me</a>
@@ -135,19 +138,20 @@ export default function Home() {
 
         {/* 5. Photo panel + accordion */}
         <section id="offer" aria-labelledby="offer-h" className="grid lg:grid-cols-2">
-          <div className="stripes relative grid min-h-[36rem] place-items-center overflow-hidden p-8">
+          <div data-drag-area className="stripes relative isolate grid min-h-[36rem] place-items-center overflow-hidden p-8">
             {[
               [eventPhotos[4], "top-6 left-[6%] -rotate-6"],
               [eventPhotos[6], "top-8 right-[6%] rotate-3"],
               [eventPhotos[7], "bottom-8 left-[8%] rotate-2"],
               [eventPhotos[1], "bottom-6 right-[6%] -rotate-3"],
             ].map(([p, pos]) => p && typeof p !== "string" && (
-              <div key={p.src} className={`absolute w-[38%] max-w-48 ${pos}`}><Print photo={p} imgClass="aspect-square" /></div>
+              <Draggable key={p.src} className={`absolute w-[38%] max-w-48 ${pos}`}><Print photo={p} imgClass="aspect-square" /></Draggable>
             ))}
             <div className="lace relative z-10 max-w-xs">
               <div className="bg-raised px-8 py-9 text-center">
                 <h2 id="offer-h" className="leading-none"><span className="block font-script text-5xl font-semibold text-cocoa">What I do</span></h2>
                 <p className="mt-3 font-serif text-xl uppercase tracking-wide text-espresso">& how I can help</p>
+                <p className="drag-hint mt-3 font-marker text-lg leading-none text-cocoa">psst, you can move the photos</p>
               </div>
             </div>
           </div>
@@ -241,7 +245,7 @@ export default function Home() {
         </section>
 
         {/* 10. Social photo row */}
-        <section aria-label="Photos" className="grain">
+        <section aria-label="Photos" className="grain overflow-hidden">
           <div className="mx-auto max-w-6xl px-6 pt-16 pb-16">
             <div className="flex items-center gap-4">
               <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="font-script text-4xl text-cocoa hover:underline">@abruxmo</a>
@@ -290,6 +294,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <PhotoLanding />
 
       <footer className="on-dark bg-espresso">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-8 text-sm text-fg-3">
