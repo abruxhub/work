@@ -1,5 +1,9 @@
 /* Pixel drawings shared by the sunset (one colour, "#") and the stickers (one letter per colour, see gear.tsx). */
 export const GUANACO = ["...........#.#.", "...........###.", "...........####", "...........##..", "...........##..", "...........##..", "..########.##..", ".############..", ".############..", ".###########...", ".##.......##...", ".#.#.....#.#...", ".#.#.....#.#...", ".#.#.....#.#...", ".#.#.....#.#..."];
+export const GRAZING = ["..########......", ".###########....", ".############...", ".###########.#..", ".##.......##.#..", ".#.#.....#.#..#.", ".#.#.....#.#.###", ".#.#.....#.#.##.", ".#.#.....#.#...."];
+export const YOUNG = [".......#.#", ".......###", ".......##.", ".#####.#..", "########..", ".######...", ".#...#....", ".#...#....", ".#...#...."];
+export const CONDOR = [["##.........##", ".####...####.", "...#######...", "......#......"], ["...#.....#...", "..###...###..", ".###########.", "......#......"]];
+export const FLAMINGO = [["...##.", "...#.#", "...#..", ".###..", "####..", ".##...", "..#...", "..#...", "..#..."], ["......", "......", ".####.", "####.#", ".##..#", "..#..#", "..#.##", "..#...", "..#..."]];
 
 export const STICKERS = {
   guanaco: [
@@ -17,5 +21,9 @@ export const STICKERS = {
   gamepad: [
     "................", "................", "...DDD....DDD...", "..DBBBDDDDBBBD..", ".DBBBBBBBBBBBBD.", ".DBBWBBBBBBYBBD.", "DBBWWWBBBBYBYBBD", "DBBBWBBCCBBYBBBD",
     "DBBBBBBBBBBBBBBD", "DBBBBDDDDDDBBBBD", "DBBBD......DBBBD", "DBBD........DBBD", ".DD..........DD.", "................", "................", "................",
+  ],
+  letter: [
+    "................", "................", "................", "DDDDDDDDDDDDDDDD", "DWWWWWWWWWWWWWWD", "DBWWWWWWWWWWWWBD", "DWBWWWWWWWWWWBWD", "DWWBWWWWWWWWBWWD",
+    "DWWWBWWWWWWBWWWD", "DWWWWBWYYWBWWWWD", "DWWWWWYYYYWWWWWD", "DWWWWWWYYWWWWWWD", "DWWWWWWWWWWWWWWD", "DDDDDDDDDDDDDDDD", "................", "................",
   ],
 } as const;

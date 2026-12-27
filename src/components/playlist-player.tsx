@@ -42,6 +42,8 @@ const silentKeys = ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"];
    until the visitor clicks, taps or presses a key, so the first of those starts it. Closing it stops the music. */
 export function PlaylistPlayer({ playlist }: { playlist: string }) {
   const [open, setOpen] = useState(true);
+  // Hidden at first: the bar in the opening screen starts the music. It shows once music plays, or Spotify fails.
+  const [shown, setShown] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<Controller>(undefined);
   const Icon = open ? X : Music;
@@ -82,7 +84,9 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
           const playing = !data.isPaused && data.position > 0;
           music.set(playing ? "playing" : "paused");
           // It is really playing. From here on, pausing is up to the visitor.
-          if (playing) stopWaiting();
+          if (!playing) return;
+          setShown(true);
+          stopWaiting();
         });
       });
     }).catch(() => {
@@ -90,6 +94,7 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
       // Spotify's script is blocked or slow: show the plain player, which has its own play button.
       stopWaiting();
       music.set("failed");
+      setShown(true);
       const frame = document.createElement("iframe");
       frame.src = `https://open.spotify.com/embed/playlist/${playlist}?theme=0`;
       frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
@@ -114,7 +119,7 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
   }, []);
 
   return (
-    <aside aria-label="Music" className="fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5">
+    <aside aria-label="Music" inert={!shown} className={`${shown ? "" : "opacity-0"} transition-opacity duration-500 fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5`}>
       {open && (
         <div id="playlist" role="group" aria-label="abruX’s playlist on Spotify" className="h-20 w-[min(calc(100vw-6rem),22rem)]">
           <div ref={host} className="size-full overflow-hidden rounded-xl bg-espresso shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&_iframe]:block [&_iframe]:size-full" />

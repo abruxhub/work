@@ -5,6 +5,7 @@
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
   --font-serif: "Instrument Serif", Georgia, serif;
+  --font-pixel: "Jersey 10", var(--font-sans);
   --font-pinyon: "Pinyon Script", cursive;
 
   --color-cocoa: #6b4430;
@@ -56,20 +57,24 @@ body {
   line-height: 0.96;
 }
 
-/* Opening screen: warm light and wide rings, like a target with its centre past the corner. */
-.hero { background: linear-gradient(160deg, var(--color-raised), var(--color-cream) 45%, var(--color-tan)); }
-.hero-rings {
-  position: absolute;
-  z-index: -1;
-  right: -26rem;
-  bottom: -34rem;
-  width: 84rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #b8895a 0 24%, #c39a6d 24.2% 40%, #d2b28a 40.2% 57%, #dfc8a5 57.2% 77%, #ead9bc 77.2% 99.6%, transparent);
-  opacity: 0.75;
-  translate: calc(var(--mx, 0) * 40px) calc(var(--my, 0) * 40px);
+/* Opening screen: pale paper with a faint grid, behind the pixel landscape. */
+.hero {
+  background:
+    linear-gradient(rgb(138 90 60 / 0.07) 1px, transparent 1px) 0 0 / 100% 16px,
+    linear-gradient(90deg, rgb(138 90 60 / 0.07) 1px, transparent 1px) 0 0 / 16px 100%,
+    linear-gradient(var(--color-raised), var(--color-cream));
 }
+/* Corners cut in pixel steps. */
+.pixel-box {
+  --s: 4px;
+  clip-path: polygon(
+    0 calc(2 * var(--s)), var(--s) calc(2 * var(--s)), var(--s) var(--s), calc(2 * var(--s)) var(--s), calc(2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) 0, calc(100% - 2 * var(--s)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)),
+    100% calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) 100%,
+    calc(2 * var(--s)) 100%, calc(2 * var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - 2 * var(--s)), 0 calc(100% - 2 * var(--s))
+  );
+}
+.pixel-box:focus-visible { outline: 3px solid var(--color-wine); outline-offset: -9px; }
 .widget { translate: calc(var(--mx, 0) * var(--depth)) calc(var(--my, 0) * var(--depth)); }
 
 :focus-visible {
@@ -172,7 +177,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   /* Opening screen: the name and the cards pop in one after the other. */
   .hero-in { animation: hero-in 0.7s calc(var(--intro) + 0.25s + var(--order) * 90ms) cubic-bezier(0.2, 1.2, 0.4, 1) both; }
-  .widget, .hero-rings { transition: translate 0.5s ease-out; }
+  .widget { transition: translate 0.5s ease-out; }
 
   .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
@@ -214,7 +219,7 @@ p { text-wrap: pretty; }
 .stamp-letter { display: inline-block; }
 
 /* Vinyl record in the opening screen (hero.tsx) */
-.record { --d: 7rem; }
+.record { --d: 3.25rem; }
 .record-disc {
   display: grid;
   place-items: center;
@@ -223,7 +228,7 @@ p { text-wrap: pretty; }
   border-radius: 50%;
   background:
     conic-gradient(rgb(255 255 255 / 0.16), transparent 12% 38%, rgb(255 255 255 / 0.16) 50%, transparent 62% 88%, rgb(255 255 255 / 0.16)),
-    repeating-radial-gradient(#1f130c 0 1.5px, #33211a 1.5px 3px);
+    repeating-radial-gradient(#1f130c 0 1.5px, #3d281f 1.5px 3px);
   box-shadow: 0 0 0 1px rgb(244 234 214 / 0.35), 0 10px 22px -8px rgb(0 0 0 / 0.7);
 }
 .record-label {
@@ -234,20 +239,8 @@ p { text-wrap: pretty; }
   border-radius: 50%;
   background: var(--color-cream);
   color: var(--color-wine);
-  font-size: 1.4rem;
+  font-size: 0.8rem;
 }
-.record-arm {
-  position: absolute;
-  top: -0.75rem;
-  right: -0.6rem;
-  width: 1.9rem;
-  transform: rotate(-16deg);
-  transform-origin: 67% 13%;
-  transition: transform 0.6s ease;
-  pointer-events: none;
-}
-.record[data-state="playing"] .record-arm { transform: rotate(12deg); }
-
 /* Film strip (film-strip.tsx) */
 .film { scrollbar-width: none; cursor: grab; }
 .film::-webkit-scrollbar { display: none; }
@@ -257,9 +250,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .record-disc { animation: record-spin 4.5s linear infinite paused; }
   .record[data-state="playing"] .record-disc { animation-play-state: running; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .record-arm { transition: none; }
 }
 @keyframes record-spin { to { transform: rotate(360deg); } }
 
