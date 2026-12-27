@@ -128,7 +128,7 @@ export const credits: Credit[] = [
       { src: "/work/nationals-2.webp", alt: "Canadian Esports Nationals thank-you graphic with the logos of the competing schools", whole: true },
       { src: "/work/nationals-1.webp", alt: "St. Clair Saints teams, 2026 national champions" },
     ] },
-  { category: "event organizer", year: "2025", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2025", sort: 202512, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
+  { category: "event organizer", year: "2026", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2026", sort: 202612, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
     points: ["School championship hosted at St. Clair College", "61 teams and over 115 students from 16 schools"],
     // lkdsb-1 shows school students: keep it in the work log only.
     photos: [
