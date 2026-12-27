@@ -3,6 +3,7 @@
 /* Cream and brown. */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-script: "Dancing Script", "Brush Script MT", cursive;
 
   --color-cocoa: #6b4430;
@@ -182,7 +183,9 @@ p { text-wrap: pretty; }
   .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
   .land-wait { opacity: 0; }
-  .landing { animation: photo-land 0.6s var(--land-delay, 0ms) both; }
+  [data-stamp].landing { animation: none; }
+  .landing .stamp-letter { animation: intro-letter 0.3s calc(var(--land-delay, 0ms) + var(--n) * 45ms) cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .landing:not([data-stamp]) { animation: photo-land 0.6s var(--land-delay, 0ms) both; }
 
   .print-photo, .draggable { transition: rotate 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
   @media (hover: hover) and (pointer: fine) {
@@ -234,4 +237,153 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee { animation: none; }
+}
+
+.stamp-letter { display: inline-block; }
+
+/* Vinyl record behind the Spotify player (playlist-player.tsx) */
+.record {
+  --d: 6.5rem;
+  position: absolute;
+  z-index: -1;
+  right: 1.25rem;
+  bottom: 100%;
+  width: calc(var(--d) + 1.5rem);
+  height: var(--d);
+  transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1), visibility 0.7s;
+}
+.record[data-state="off"] { visibility: hidden; transform: translateY(100%); }
+.record[data-state="paused"] { transform: translateY(58%); }
+.record[data-state="playing"] { transform: translateY(26%); }
+.record-disc {
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background:
+    conic-gradient(rgb(255 255 255 / 0.16), transparent 12% 38%, rgb(255 255 255 / 0.16) 50%, transparent 62% 88%, rgb(255 255 255 / 0.16)),
+    repeating-radial-gradient(#1f130c 0 1.5px, #33211a 1.5px 3px);
+  box-shadow: 0 0 0 1px rgb(244 234 214 / 0.35), 0 10px 22px -8px rgb(0 0 0 / 0.7);
+}
+.record-label {
+  display: grid;
+  place-items: center;
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-wine);
+  font-size: 1.4rem;
+}
+.record-arm {
+  position: absolute;
+  top: -0.25rem;
+  right: 0;
+  width: 1.75rem;
+  transform: rotate(-16deg);
+  transform-origin: 67% 13%;
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.record[data-state="playing"] .record-arm { transform: rotate(12deg); }
+@media (min-width: 40rem) { .record { --d: 8.5rem; } .record-arm { width: 2.25rem; } }
+
+/* Gaming bag (gaming-bag.tsx). Each item rests at --x/--y, in % of the stage, and starts inside the bag. */
+.bag-stage { container-type: size; }
+.bag-thing {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  rotate: var(--r);
+  transform: translate(-50%, -50%);
+  transition: transform 0.6s calc(var(--i) * 70ms) cubic-bezier(0.3, 1.45, 0.5, 1), opacity 0.2s calc(var(--i) * 70ms), visibility 0.6s;
+}
+.bag-stage[data-open="false"] .bag-thing {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(calc(-50% + (50 - var(--x)) * 1cqw), calc(-50% + (74 - var(--y)) * 1cqh)) scale(0.2);
+}
+.bag-thing > svg { transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bag-thing:hover > svg, .bag-thing[aria-pressed="true"] > svg { scale: 1.16; }
+.bag-lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.4s ease; }
+.bag-stage[data-open="true"] .bag-lid { transform: translateY(-6%) scaleY(-0.55); }
+
+/* Film strip (film-strip.tsx) */
+.film { scrollbar-width: none; cursor: grab; }
+.film::-webkit-scrollbar { display: none; }
+.film.dragging { cursor: grabbing; }
+.film-holes { height: 0.75rem; background: repeating-linear-gradient(90deg, transparent 0 0.75rem, var(--color-cream) 0.75rem 1.75rem) 0 0 / 1.75rem 100%; border-radius: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .record-disc { animation: record-spin 4.5s linear infinite paused; }
+  .record[data-state="playing"] .record-disc { animation-play-state: running; }
+  .bag-stage[data-open="false"] .bag-body { animation: bag-wiggle 3.6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record, .record-arm, .bag-thing, .bag-thing > svg, .bag-lid { transition: none; }
+}
+@keyframes record-spin { to { transform: rotate(360deg); } }
+@keyframes bag-wiggle {
+  0%, 72%, 100% { transform: none; }
+  76%, 84% { transform: rotate(-4deg) translateY(-3px); }
+  80%, 88% { transform: rotate(4deg) translateY(-3px); }
+  93% { transform: rotate(-1.5deg); }
+}
+
+/* VALORANT-style crosshair as the mouse cursor: pale with a dark edge so it shows on every colour.
+   Over things that can be clicked it opens up, turns orange and gets a dot. Text fields keep the text cursor. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --aim: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 fill=%22none%22%3E%3Cpath d=%22M16 13V3M16 19V29M13 16H3M19 16H29%22 stroke=%22%232a1910%22 stroke-width=%224%22/%3E%3Cpath d=%22M16 12V4M16 20V28M12 16H4M20 16H28%22 stroke=%22%23fff6e2%22 stroke-width=%222%22/%3E%3C/svg%3E") 16 16;
+    --aim-hit: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 fill=%22none%22%3E%3Cpath d=%22M16 11V1M16 21V31M11 16H1M21 16H31%22 stroke=%22%232a1910%22 stroke-width=%224%22/%3E%3Cpath d=%22M16 10V2M16 22V30M10 16H2M22 16H30%22 stroke=%22%23ff9a4d%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.6%22 fill=%22%232a1910%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%221.6%22 fill=%22%23ff9a4d%22/%3E%3C/svg%3E") 16 16;
+    cursor: var(--aim), crosshair;
+  }
+  a, button, summary, label, .cursor-pointer { cursor: var(--aim-hit), pointer; }
+}
+.kick { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; animation: kick-out 0.28s ease-out both; }
+.kick i {
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: 3px;
+  height: 9px;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 1px rgb(42 25 16 / 0.7);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--turn)) translateY(-7px);
+}
+@keyframes kick-out { from { transform: scale(0.8); } to { transform: scale(2.1); opacity: 0; } }
+
+/* About collage (about-collage.tsx) */
+.collage-title {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 9.5vw, 8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--color-brown);
+}
+.collage-cap { font-family: "Pinyon Script", cursive; font-size: 1.3em; line-height: 0.6; letter-spacing: 0; margin-right: 0.02em; }
+.cutout { filter: drop-shadow(0 14px 14px rgb(58 36 24 / 0.35)); }
+.cutout img { filter: sepia(0.35) contrast(1.05); }
+/* Printed dots, only where the photo is */
+.cutout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgb(58 36 24 / 0.55) 0.7px, transparent 1.1px) 0 0 / 3.5px 3.5px;
+  mask: var(--cut) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+.bead {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(145deg, #fffaf0, #dccbb0);
+  box-shadow: 0 2px 3px rgb(58 36 24 / 0.4), inset 0 -1px 2px rgb(58 36 24 / 0.2);
+  font-weight: 800;
+  font-size: 0.95rem;
 }

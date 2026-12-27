@@ -1,14 +1,17 @@
 import { Plus } from "lucide-react";
 import {
-  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories,
+  about, aboutPhoto, bag, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories,
 } from "@/content/site";
+import { AboutCollage } from "@/components/about-collage";
 import { ContactForm } from "@/components/contact-form";
-import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
+import { Draggable, Entrances, HangingCard } from "@/components/motion";
+import { FilmStrip } from "@/components/film-strip";
+import { GamingBag } from "@/components/gaming-bag";
 import { Intro } from "@/components/intro";
 import { PlaylistPlayer } from "@/components/playlist-player";
 import { PixelScene } from "@/components/pixel-scene";
 import { WorkLog } from "@/components/work-log";
-import { IdCard, Print, Sparkle } from "@/components/pieces";
+import { IdCard, Print, Sparkle, Stamped } from "@/components/pieces";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,7 +29,6 @@ const socialShort: Record<string, string> = { X: "X", Instagram: "IG", LinkedIn:
 const btn = "inline-block rounded-full px-6 py-3 text-base font-semibold transition-colors";
 const btnCream = `${btn} bg-cream text-espresso hover:bg-tan`;
 const btnGhost = `${btn} border border-cream/50 text-cream hover:border-cream hover:bg-cream hover:text-espresso`;
-const btnSolid = `${btn} bg-espresso text-cream hover:bg-cocoa`;
 const stackTone = ["bg-raised", "bg-tan", "bg-latte"];
 const h2 = "display text-[clamp(2rem,4vw,3rem)]";
 
@@ -39,7 +41,7 @@ export default function Home() {
       .map((g) => ({ title: g.title === "games" ? "Games" : "Languages", body: "", items: g.items as readonly string[] })),
   ];
   const skillCards = [0, 1, 2].map((i) => ({ group: skillGroups[i], photo: eventPhotos[i] }));
-  const socialRow = [handsPhoto, eventPhotos[3], headsetPhoto, eventPhotos[5], portraitPhoto].filter(Boolean);
+  const filmPhotos = [handsPhoto, eventPhotos[3], headsetPhoto, eventPhotos[5], portraitPhoto, eventPhotos[2], jerseyPhoto, eventPhotos[0], eventPhotos[6]].filter(Boolean);
   const ig = site.links.find((l) => l.label === "Instagram");
   const edu = education[0];
 
@@ -86,25 +88,8 @@ export default function Home() {
 
         {/* 2. About */}
         <section id="about" aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="grid grid-cols-2 items-start gap-4">
-              {portraitPhoto && <Print photo={portraitPhoto} />}
-              {jerseyPhoto && <Print photo={jerseyPhoto} className="mt-14" />}
-            </div>
-            <div>
-              <h2 id="about-h" className={h2}>About me</h2>
-              <p className="mt-6 text-lg leading-relaxed text-fg-2">{about}</p>
-              <a href="#contact" className={`${btnSolid} mt-8`}>Get in touch</a>
-            </div>
-          </div>
-          <ul className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            {stats.map((s) => (
-              <li key={s.label} className="border-t-2 border-espresso pt-4">
-                <span className="display block text-4xl sm:text-5xl">{s.value}</span>
-                <span className="mt-2 block leading-snug text-fg-2">{s.label}</span>
-              </li>
-            ))}
-          </ul>
+          <AboutCollage text={about} photo={aboutPhoto} stats={stats} links={site.links} />
+          <GamingBag items={bag} />
         </section>
 
         {/* 3. Marquee: companies and brands */}
@@ -131,7 +116,7 @@ export default function Home() {
               <Draggable key={p.src} className={`absolute w-[38%] max-w-52 ${pos}`}><Print photo={p} framed imgClass="aspect-square" /></Draggable>
             ))}
             <div className="pointer-events-none relative z-10 text-center">
-              <h2 id="offer-h" className={h2}>What I do</h2>
+              <h2 id="offer-h" className={h2}><Stamped>What I do</Stamped></h2>
               <p className="mt-2 text-xl font-medium">and how I can help</p>
             </div>
           </div>
@@ -175,7 +160,7 @@ export default function Home() {
         {/* 6. Work log */}
         <section id="work" aria-labelledby="work-h" className="bg-raised">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
-            <h2 id="work-h" className={h2}>Work log</h2>
+            <h2 id="work-h" className={h2}><Stamped>Work log</Stamped></h2>
             <p className="mt-4 text-lg text-fg-2">Every role, newest first.</p>
             <div className="mt-10">
               <WorkLog credits={credits} categories={workCategories} />
@@ -187,7 +172,7 @@ export default function Home() {
         <section id="skills" aria-labelledby="skills-h">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
             <div className="grid items-end gap-8 lg:grid-cols-2">
-              <h2 id="skills-h" className={h2}>Education<br />and skills</h2>
+              <h2 id="skills-h" className={h2}><Stamped>Education and skills</Stamped></h2>
               <div>
                 <h3 className="text-2xl font-bold leading-tight tracking-tight">{edu.program}</h3>
                 <p className="mt-2 text-lg text-fg-2">{edu.credential}, {edu.school} · {edu.years}, {edu.note}</p>
@@ -209,7 +194,7 @@ export default function Home() {
         <section aria-labelledby="cta-h" className="bg-cocoa text-cream">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
             <p className="text-lg font-medium text-tan">Running a team, an event or a broadcast?</p>
-            <h2 id="cta-h" className="display mt-4 text-[clamp(2.4rem,6vw,4.5rem)]">Let’s work together.</h2>
+            <h2 id="cta-h" className="mt-4 font-serif text-[clamp(3rem,7vw,5rem)] leading-none tracking-[-0.03em]">Let’s work <em>together.</em></h2>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
               <p className="max-w-md text-lg leading-relaxed text-cream/90">Or need something translated into Spanish or Portuguese? Tell me what you have in mind.</p>
               <div className="flex flex-wrap gap-3">
@@ -222,25 +207,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. Social photo row */}
+        {/* 9. Film strip */}
         <section aria-label="Photos" className="overflow-hidden">
           <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-6">
             <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="text-2xl font-bold tracking-tight hover:text-wine">@abruxmo</a>
-            <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">
-              {socialRow.map((p, i) => (
-                <li key={p.src} className={i > 2 ? "hidden sm:block" : ""}>
-                  <Print photo={p} imgClass="aspect-[4/5] object-top" />
-                </li>
-              ))}
-            </ul>
           </div>
+          <FilmStrip photos={filmPhotos} />
         </section>
 
         {/* 10. Contact */}
         <section id="contact" aria-labelledby="contact-h">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.3fr]">
             <div>
-              <h2 id="contact-h" className={h2}>Say hi</h2>
+              <h2 id="contact-h" className={h2}><Stamped>Say hi</Stamped></h2>
               <p className="mt-4 max-w-sm text-lg text-fg-2">Tell me about your team, event or project.</p>
             </div>
             <div className="relative rounded-[2rem] bg-raised p-6 sm:p-10">
@@ -252,7 +231,7 @@ export default function Home() {
         {/* 11. FAQ (last) */}
         <section id="faq" aria-labelledby="faq-h" className="on-dark bg-brown">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
-            <h2 id="faq-h" className={h2}>FAQ</h2>
+            <h2 id="faq-h" className={h2}><Stamped>FAQ</Stamped></h2>
             <div>
               {faqs.map((f) => (
                 <details key={f.q} className="group border-b border-line">
@@ -267,7 +246,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <PhotoLanding />
+      <Entrances />
 
       {/* Footer: carries on from the FAQ's brown into a pixel sunset */}
       <footer className="on-dark bg-brown">

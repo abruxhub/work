@@ -157,6 +157,19 @@ export const credits: Credit[] = [
 export const about =
   "I'm Abril. I'm Argentine and German, and I moved to Canada in 2025 to study Esports Administration and Entrepreneurship at St. Clair College. I now coordinate its varsity and academy teams, work on event production and broadcasts, and translate games into Spanish and Portuguese. Before that I played VALORANT professionally, which taught me what teams actually need from the people around them.";
 
+/** Cut-out for the About collage. */
+export const aboutPhoto: Photo = { src: "/cutouts/headset.webp", alt: "Abril wearing a headset, blowing a kiss" };
+
+// What comes out of the gaming bag in About. Short facts from this page until abril writes their own lines.
+export type BagItem = { id: "headset" | "mouse" | "jersey" | "flag" | "pass"; name: string; text: string; photo?: Photo };
+export const bag: BagItem[] = [
+  { id: "headset", name: "Headset", text: "On for broadcasts, observing and producing.", photo: { src: "/photos/headset.webp", alt: "Abril at a desk wearing a headset" } },
+  { id: "mouse", name: "Mouse", text: "Played VALORANT professionally with Ebro, Leviatán and No Sweat Blossom." },
+  { id: "jersey", name: "Saints jersey", text: "St. Clair College. I coordinate the varsity and academy teams.", photo: { src: "/photos/jersey.webp", alt: "Abril in a St. Clair Saints jersey" } },
+  { id: "flag", name: "Argentina flag", text: "Argentine and German, in Canada since 2025.", photo: { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" } },
+  { id: "pass", name: "Event pass", text: "LANs, tournaments and summer camps. They’re all in the work log.", photo: { src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" } },
+];
+
 // Names from Abril's real work. Logos can replace the text later (add `logo: "/brands/x.png"`).
 export const brands = [
   "St. Clair Saints",
@@ -191,9 +204,9 @@ export const eventPhotos: Photo[] = [
 // Public numbers as of Nov 2026. Update when they change.
 export const stats = [
   { icon: "users", value: "1.6K", label: "followers on X" },
-  { icon: "languages", value: "3", label: "languages, ES · EN · PT" },
-  { icon: "clipboard", value: `${credits.length}`, label: "credits on this page" },
-  { icon: "gamepad", value: "2", label: "games, played and broadcast" },
+  { icon: "languages", value: "3", label: "languages" },
+  { icon: "clipboard", value: `${credits.length}`, label: "jobs in the work log" },
+  { icon: "gamepad", value: "2", label: "games" },
 ] as const;
 
 // Drop photos into /public/photos and list them here. They show in the film strips

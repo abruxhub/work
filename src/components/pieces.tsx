@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Photo } from "@/content/site";
 
 export function Sparkle({ className = "" }: { className?: string }) {
@@ -15,6 +16,27 @@ export function Print({ photo, framed = false, className = "", imgClass = "aspec
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.src} alt={photo.alt} className={`w-full object-cover ${framed ? "rounded-[0.65rem]" : ""} ${imgClass}`} />
     </figure>
+  );
+}
+
+/* Heading text whose letters are stamped in one by one, like the opening. Screen readers get the plain text. */
+export function Stamped({ children }: { children: string }) {
+  const words = children.split(" ");
+  const before = words.map((_, i) => words.slice(0, i).join("").length); // letters before each word
+  return (
+    <>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true" data-stamp>
+        {words.map((w, i) => (
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <span className="inline-block whitespace-nowrap">
+              {[...w].map((l, j) => <span key={j} className="stamp-letter" style={{ "--n": before[i] + j } as React.CSSProperties}>{l}</span>)}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
   );
 }
 
