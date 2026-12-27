@@ -153,10 +153,9 @@ export const credits: Credit[] = [
   { category: "more", year: "2023", title: "Ebro", role: "Professional VALORANT player", date: "2023", sort: 202300, org: "Ebro", game: "VALORANT", tag: "Player" },
 ];
 
-export const about = [
-  "I'm Argentine and German, and I moved to Canada in 2025 to study Esports Administration and Entrepreneurship at St. Clair College. I joined the events team in my first term and became esports coordinator at the start of my second year.",
-  "Playing at a pro level taught me what teams actually need from the people around them. I care about the scene growing, in Canada and in Latin America, and I like being the one who makes the day run on time.",
-] as const;
+// The only introduction on the page. site.intro is for search results and link previews.
+export const about =
+  "I'm Abril. I'm Argentine and German, and I moved to Canada in 2025 to study Esports Administration and Entrepreneurship at St. Clair College. I now coordinate its varsity and academy teams, work on event production and broadcasts, and translate games into Spanish and Portuguese. Before that I played VALORANT professionally, which taught me what teams actually need from the people around them.";
 
 // Names from Abril's real work. Logos can replace the text later (add `logo: "/brands/x.png"`).
 export const brands = [

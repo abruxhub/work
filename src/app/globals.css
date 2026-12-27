@@ -91,6 +91,18 @@ p { text-wrap: pretty; }
     background: var(--color-cream);
     animation: intro-lift 0.75s var(--intro) cubic-bezier(0.7, 0, 0.2, 1) both;
   }
+  /* Waiting for a click, so the music may start. Set by intro.tsx. */
+  [data-gate] .intro, [data-gate] .card-hang { animation-play-state: paused; }
+  .intro-enter {
+    position: absolute;
+    inset: auto 1.25rem 12vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: intro-letter 0.4s 1.9s both;
+  }
+  [data-gate] .intro-enter { display: flex; }
   .intro-word {
     position: relative;
     width: 3.16em;
@@ -186,12 +198,6 @@ p { text-wrap: pretty; }
 /* Scroll-linked movement. Browsers without scroll timelines show the finished state. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: cover 0% cover 50%) {
-    .lit-text { view-timeline: --lit block; }
-    .lit {
-      animation: light-up linear both;
-      animation-timeline: --lit;
-      animation-range: cover calc(18% + var(--at) * 30%) cover calc(24% + var(--at) * 30%);
-    }
     .slide-in-x {
       animation: slide-in-x linear both;
       animation-timeline: view();
@@ -200,7 +206,6 @@ p { text-wrap: pretty; }
   }
 }
 
-@keyframes light-up { from { opacity: 0.18; } to { opacity: 1; } }
 @keyframes slide-in-x { from { transform: translateX(45%); } to { transform: none; } }
 
 @keyframes card-hang {
