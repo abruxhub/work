@@ -4,6 +4,9 @@
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-pinyon: "Pinyon Script", cursive;
+
   --color-cocoa: #6b4430;
   --color-wine: #8a5a3c;
   --color-brown: #4a2c1d;
@@ -171,15 +174,7 @@ p { text-wrap: pretty; }
   .hero-in { animation: hero-in 0.7s calc(var(--intro) + 0.25s + var(--order) * 90ms) cubic-bezier(0.2, 1.2, 0.4, 1) both; }
   .widget, .hero-rings { transition: translate 0.5s ease-out; }
 
-  /* About: each word lights up as it is scrolled to, where the browser can tie animations to scrolling. */
-  @supports (animation-timeline: view()) {
-    .reveal { view-timeline: --reveal; }
-    .reveal-word {
-      animation: reveal-word linear both;
-      animation-timeline: --reveal;
-      animation-range: cover calc(12% + var(--p) * 33%) cover calc(20% + var(--p) * 33%);
-    }
-  }
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
   .land-wait { opacity: 0; }
   [data-stamp].landing { animation: none; }
@@ -198,7 +193,10 @@ p { text-wrap: pretty; }
 }
 
 @keyframes hero-in { from { opacity: 0; transform: translateY(40px) scale(0.9); } }
-@keyframes reveal-word { from { opacity: 0.2; } }
+@keyframes twinkle {
+  0%, 60%, 100% { scale: 1; filter: none; }
+  75% { scale: 1.22; filter: brightness(1.35); }
+}
 
 @keyframes photo-land {
   0% { opacity: 0; transform: translateY(-46px) scale(1.22) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
@@ -289,6 +287,31 @@ p { text-wrap: pretty; }
 }
 @keyframes kick-out { from { transform: scale(0.8); } to { transform: scale(2.1); opacity: 0; } }
 
+/* Collage pieces (pieces.tsx) */
+@layer components {
+  .collage-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.9rem, 5.5vw, 4.25rem);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    color: inherit;
+  }
+}
+.collage-cap { font-family: var(--font-pinyon); font-size: 1.3em; line-height: 0.6; letter-spacing: 0; margin-right: 0.02em; }
+.cutout { filter: drop-shadow(0 14px 14px rgb(58 36 24 / 0.35)); }
+.bead {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(145deg, #fffaf0, #dccbb0);
+  box-shadow: 0 2px 3px rgb(58 36 24 / 0.4), inset 0 -1px 2px rgb(58 36 24 / 0.2);
+  color: var(--color-espresso);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
 /* Highlight cards: the photo leans in under the mouse */
 .highlight img { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .highlight:hover img { scale: 1.06; }
@@ -298,3 +321,18 @@ p { text-wrap: pretty; }
 .photo-box::backdrop { background: rgb(42 25 16 / 0.85); }
 .photo-box img { display: block; max-width: 100%; max-height: 86vh; border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { .highlight img { transition: none; } }
+
+/* A strip of washi tape holding a photo */
+.tape::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.55rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.35rem;
+  translate: -50% 0;
+  rotate: var(--tape, -4deg);
+  background: repeating-linear-gradient(45deg, rgb(184 137 90 / 0.85) 0 6px, rgb(201 168 130 / 0.85) 6px 12px);
+  box-shadow: 0 1px 2px rgb(58 36 24 / 0.3);
+}

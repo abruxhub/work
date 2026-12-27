@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
 import { Gear } from "@/components/gear";
+import { Beads, Cutout } from "@/components/pieces";
 import { MUSIC_TOGGLE, QUIET, music } from "@/lib/music";
 import type { Photo } from "@/content/site";
 
@@ -36,7 +37,7 @@ function Slides({ slides }: { slides: readonly Slide[] }) {
       ))}
       <span aria-hidden="true" className={`${onPhoto} px-4 pt-16 pb-4`}>
         <span className="block text-xs font-medium text-tan">Highlights</span>
-        <span className="mt-0.5 block min-h-[2.5em] leading-tight font-bold">{slides[at].title}</span>
+        <span className="mt-0.5 block min-h-[2em] font-serif text-xl leading-none">{slides[at].title}</span>
         <span className="mt-3 flex gap-1.5">{slides.map((s, i) => <i key={s.title} className={`size-1.5 rounded-full ${i === at ? "bg-cream" : "bg-cream/40"}`} />)}</span>
       </span>
     </a>
@@ -58,7 +59,7 @@ function Record({ playlist }: { playlist: string }) {
           <circle cx="20" cy="10" r="7" fill="var(--color-cream)" stroke="var(--color-wine)" strokeWidth="2" />
         </svg>
       </span>
-      <span className="block text-center leading-tight font-bold">{playing ? "Now playing" : "Play my playlist"}</span>
+      <span className="block text-center font-serif text-xl leading-none">{playing ? "Now playing" : "Play my playlist"}</span>
       <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-espresso text-cream transition-colors group-hover:bg-cocoa"><Icon className="size-4 fill-current" /></span>
     </>
   );
@@ -79,12 +80,11 @@ const shortcuts = [
   { id: "guanaco", label: "Sunset", href: "#sunset" },
 ] as const;
 
-/* The opening screen: the name in the middle, and small things to press on both sides. */
+/* The opening screen: the name in the middle in the collage style, and small things to press on both sides. */
 export function Hero({ name, role, worked, photo, slides, event, playlist }: {
   name: string; role: string; worked: readonly string[]; photo: Photo; slides: readonly Slide[]; event?: { title: string; date: string; photo: Photo }; playlist: string | null;
 }) {
   const root = useRef<HTMLElement>(null);
-  const [first, middle, last] = name.split(" ");
 
   useEffect(() => {
     const el = root.current;
@@ -102,10 +102,14 @@ export function Hero({ name, role, worked, photo, slides, event, playlist }: {
       <div aria-hidden="true" className="hero-rings" />
       <div className="mx-auto grid max-w-[88rem] items-center gap-x-8 gap-y-10 px-5 pt-14 pb-16 sm:px-6 md:grid-cols-2 xl:min-h-[calc(100svh-4rem)] xl:grid-cols-[19rem_1fr_19rem] xl:py-10">
         <div className="hero-in text-center md:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1" style={{ "--order": 0 } as React.CSSProperties}>
-          <h1 className="display text-[clamp(3.1rem,13.5vw,5.75rem)] xl:text-[clamp(4.5rem,6.3vw,5.75rem)]">
-            <span className="block">{first} {middle}</span> <span className="block">{last}</span>
+          <h1 aria-label={name} className="collage-title text-[clamp(4rem,17vw,7.5rem)] xl:text-[clamp(6rem,8.6vw,7.75rem)]">
+            {/* The script S is hard to read, so the last name keeps a serif one */}
+            {name.split(" ").map((w, i) => (
+              <span key={w} aria-hidden="true" className={i === 2 ? "block" : "inline-block pr-[0.12em]"}><span className={w[0] === "S" ? "" : "collage-cap"}>{w[0]}</span>{w.slice(1)}</span>
+            ))}
           </h1>
-          <p className="mt-5 text-xl font-medium text-fg-2 sm:text-2xl">{role}</p>
+          <Beads word="ABRUX" className="mt-6 justify-center" />
+          <p className="mt-4 text-xl font-medium text-fg-2 sm:text-2xl">{role}</p>
           <p className="mx-auto mt-3 max-w-md text-fg-2">Worked with <b className="font-semibold text-fg">{worked.join(", ")}</b> and <a href="#work" className="font-semibold text-wine underline underline-offset-4 hover:text-espresso">more</a></p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 font-semibold text-cream transition-colors hover:bg-cocoa">See my work <ArrowDown aria-hidden="true" className="size-4" /></a>
@@ -115,18 +119,17 @@ export function Hero({ name, role, worked, photo, slides, event, playlist }: {
 
         <div className="grid grid-cols-2 gap-3 xl:col-start-1 xl:row-start-1">
           <Widget order={1} depth={-22} className="col-span-2">
-            <a href="#about" className={`${card} group h-[19rem]`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt={photo.alt} fetchPriority="high" className="size-full object-cover object-[50%_12%] transition-[scale] duration-500 group-hover:scale-105" />
+            <a href="#about" className={`${card} group h-[19rem] bg-latte`}>
+              <Cutout photo={photo} eager className="mx-auto max-w-80 transition-[scale] duration-500 group-hover:scale-105" />
               <span className={`${onPhoto} px-5 pt-16 pb-4`}>
-                <span className="block text-2xl font-bold tracking-tight">Hi, I’m abruX</span>
+                <span className="block font-serif text-3xl leading-none">Hi, I’m abruX</span>
                 <span className="mt-0.5 flex items-center gap-1 text-sm">About me <ArrowDown aria-hidden="true" className="size-3.5" /></span>
               </span>
             </a>
           </Widget>
           <Widget order={3} depth={-12}>
             <a href="#contact" className={`${card} group flex! h-[8.5rem] flex-col justify-between bg-latte p-4`}>
-              <span className="leading-snug font-bold">Planning an event or a broadcast?</span>
+              <span className="font-serif text-xl leading-none">Planning an event or a broadcast?</span>
               <span className="flex items-center gap-1 text-sm font-semibold">Write to me <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-1" /></span>
             </a>
           </Widget>
@@ -136,7 +139,7 @@ export function Hero({ name, role, worked, photo, slides, event, playlist }: {
               <img src={event.photo.src} alt="" className="size-full object-cover transition-[scale] duration-500 group-hover:scale-105" />
               <span className={`${onPhoto} px-4 pt-10 pb-3`}>
                 <span className="block text-xs text-tan">{event.date}</span>
-                <span className="block leading-tight font-bold">{event.title}</span>
+                <span className="block font-serif text-xl leading-none">{event.title}</span>
               </span>
             </a>
           </Widget>}
