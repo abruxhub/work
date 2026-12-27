@@ -3,8 +3,6 @@
 /* Cream and brown. */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-pinyon: "Pinyon Script", cursive;
 
   --color-cocoa: #6b4430;
   --color-wine: #8a5a3c;
@@ -55,12 +53,21 @@ body {
   line-height: 0.96;
 }
 
-/* Warm light falling across the dark hero. */
-.hero-glow {
-  background-image:
-    radial-gradient(90% 75% at 0% 0%, rgb(201 168 130 / 0.75), rgb(138 90 60 / 0.55) 38%, transparent 75%),
-    radial-gradient(60% 50% at 100% 100%, rgb(107 68 48 / 0.7), transparent 80%);
+/* Opening screen: warm light and wide rings, like a target with its centre past the corner. */
+.hero { background: linear-gradient(160deg, var(--color-raised), var(--color-cream) 45%, var(--color-tan)); }
+.hero-rings {
+  position: absolute;
+  z-index: -1;
+  right: -26rem;
+  bottom: -34rem;
+  width: 84rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #b8895a 0 24%, #c39a6d 24.2% 40%, #d2b28a 40.2% 57%, #dfc8a5 57.2% 77%, #ead9bc 77.2% 99.6%, transparent);
+  opacity: 0.75;
+  translate: calc(var(--mx, 0) * 40px) calc(var(--my, 0) * 40px);
 }
+.widget { translate: calc(var(--mx, 0) * var(--depth)) calc(var(--my, 0) * var(--depth)); }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -78,7 +85,7 @@ p { text-wrap: pretty; }
 .marquee { animation: marquee 60s linear infinite; }
 
 /* Opening. Positions are in em and match the widths of the letters in Archivo at .display settings. */
-:root { --intro: 2.5s; } /* when the curtain lifts and the ID card drops; LIFT_AT in intro.tsx */
+:root { --intro: 2.5s; } /* when the curtain lifts and the opening screen pops in; LIFT_AT in intro.tsx */
 .intro { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -160,15 +167,19 @@ p { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ID card: drops from above and swings from its lanyard until it settles. */
-  .card-hang {
-    perspective: 1100px;
-    transform-origin: 50% -7rem;
-    animation: card-hang 2.6s var(--intro) both;
-  }
-  .card-tilt { transition: transform 0.35s ease-out; }
+  /* Opening screen: the name and the cards pop in one after the other. */
+  .hero-in { animation: hero-in 0.7s calc(var(--intro) + 0.25s + var(--order) * 90ms) cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+  .widget, .hero-rings { transition: translate 0.5s ease-out; }
 
-  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+  /* About: each word lights up as it is scrolled to, where the browser can tie animations to scrolling. */
+  @supports (animation-timeline: view()) {
+    .reveal { view-timeline: --reveal; }
+    .reveal-word {
+      animation: reveal-word linear both;
+      animation-timeline: --reveal;
+      animation-range: cover calc(12% + var(--p) * 33%) cover calc(20% + var(--p) * 33%);
+    }
+  }
 
   .land-wait { opacity: 0; }
   [data-stamp].landing { animation: none; }
@@ -186,22 +197,8 @@ p { text-wrap: pretty; }
   }
 }
 
-
-
-@keyframes card-hang {
-  0% { transform: translateY(-130%) rotate(5deg); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
-  20% { transform: translateY(0) rotate(5deg); animation-timing-function: ease-in-out; }
-  36% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  52% { transform: rotate(2.6deg); animation-timing-function: ease-in-out; }
-  68% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  84% { transform: rotate(0.6deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
-}
-
-@keyframes twinkle {
-  0%, 60%, 100% { scale: 1; filter: none; }
-  75% { scale: 1.22; filter: brightness(1.35); }
-}
+@keyframes hero-in { from { opacity: 0; transform: translateY(40px) scale(0.9); } }
+@keyframes reveal-word { from { opacity: 0.2; } }
 
 @keyframes photo-land {
   0% { opacity: 0; transform: translateY(-46px) scale(1.22) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
@@ -218,20 +215,8 @@ p { text-wrap: pretty; }
 
 .stamp-letter { display: inline-block; }
 
-/* Vinyl record behind the Spotify player (playlist-player.tsx) */
-.record {
-  --d: 6.5rem;
-  position: absolute;
-  z-index: -1;
-  right: 1.25rem;
-  bottom: 100%;
-  width: calc(var(--d) + 1.5rem);
-  height: var(--d);
-  transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1), visibility 0.7s;
-}
-.record[data-state="off"] { visibility: hidden; transform: translateY(100%); }
-.record[data-state="paused"] { transform: translateY(58%); }
-.record[data-state="playing"] { transform: translateY(26%); }
+/* Vinyl record in the opening screen (hero.tsx) */
+.record { --d: 7rem; }
 .record-disc {
   display: grid;
   place-items: center;
@@ -255,16 +240,15 @@ p { text-wrap: pretty; }
 }
 .record-arm {
   position: absolute;
-  top: -0.25rem;
-  right: 0;
-  width: 1.75rem;
+  top: -0.75rem;
+  right: -0.6rem;
+  width: 1.9rem;
   transform: rotate(-16deg);
   transform-origin: 67% 13%;
   transition: transform 0.6s ease;
   pointer-events: none;
 }
 .record[data-state="playing"] .record-arm { transform: rotate(12deg); }
-@media (min-width: 40rem) { .record { --d: 8.5rem; } .record-arm { width: 2.25rem; } }
 
 /* Film strip (film-strip.tsx) */
 .film { scrollbar-width: none; cursor: grab; }
@@ -277,7 +261,7 @@ p { text-wrap: pretty; }
   .record[data-state="playing"] .record-disc { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .record, .record-arm { transition: none; }
+  .record-arm { transition: none; }
 }
 @keyframes record-spin { to { transform: rotate(360deg); } }
 
@@ -305,31 +289,6 @@ p { text-wrap: pretty; }
 }
 @keyframes kick-out { from { transform: scale(0.8); } to { transform: scale(2.1); opacity: 0; } }
 
-/* Collage pieces (pieces.tsx) */
-@layer components {
-  .collage-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.9rem, 5.5vw, 4.25rem);
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-    color: inherit;
-  }
-}
-.collage-cap { font-family: var(--font-pinyon); font-size: 1.3em; line-height: 0.6; letter-spacing: 0; margin-right: 0.02em; }
-.cutout { filter: drop-shadow(0 14px 14px rgb(58 36 24 / 0.35)); }
-.bead {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.4rem;
-  background: linear-gradient(145deg, #fffaf0, #dccbb0);
-  box-shadow: 0 2px 3px rgb(58 36 24 / 0.4), inset 0 -1px 2px rgb(58 36 24 / 0.2);
-  color: var(--color-espresso);
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-
 /* Highlight cards: the photo leans in under the mouse */
 .highlight img { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .highlight:hover img { scale: 1.06; }
@@ -339,18 +298,3 @@ p { text-wrap: pretty; }
 .photo-box::backdrop { background: rgb(42 25 16 / 0.85); }
 .photo-box img { display: block; max-width: 100%; max-height: 86vh; border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { .highlight img { transition: none; } }
-
-/* A strip of washi tape holding a photo */
-.tape::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: -0.55rem;
-  left: 50%;
-  width: 5.5rem;
-  height: 1.35rem;
-  translate: -50% 0;
-  rotate: var(--tape, -4deg);
-  background: repeating-linear-gradient(45deg, rgb(184 137 90 / 0.85) 0 6px, rgb(201 168 130 / 0.85) 6px 12px);
-  box-shadow: 0 1px 2px rgb(58 36 24 / 0.3);
-}

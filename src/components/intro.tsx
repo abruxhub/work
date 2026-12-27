@@ -15,8 +15,8 @@ export function Intro() {
   const root = useRef<HTMLDivElement>(null);
 
   const jumpTo = (ms: number) => {
-    const hang = document.querySelector(".card-hang");
-    [...(root.current?.getAnimations({ subtree: true }) ?? []), ...(hang?.getAnimations() ?? [])].forEach((a) => {
+    const waiting = [...document.querySelectorAll(".hero-in")].flatMap((el) => el.getAnimations());
+    [...(root.current?.getAnimations({ subtree: true }) ?? []), ...waiting].forEach((a) => {
       if (Number(a.currentTime ?? 0) < ms) a.currentTime = ms;
     });
   };

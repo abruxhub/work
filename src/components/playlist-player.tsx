@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Music, X } from "lucide-react";
+import { MUSIC_TOGGLE, QUIET, music } from "@/lib/music";
 
 type Playback = { data: { isPaused: boolean; position: number } };
 type Controller = {
@@ -17,8 +18,6 @@ declare global {
   interface Window { onSpotifyIframeApiReady?: (api: SpotifyApi) => void }
 }
 
-/* Attribute for buttons whose click must not start the music. */
-const QUIET = "data-quiet";
 const API_TIMEOUT = 8000;
 let api: Promise<SpotifyApi> | undefined;
 
@@ -43,7 +42,6 @@ const silentKeys = ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"];
    until the visitor clicks, taps or presses a key, so the first of those starts it. Closing it stops the music. */
 export function PlaylistPlayer({ playlist }: { playlist: string }) {
   const [open, setOpen] = useState(true);
-  const [state, setState] = useState<"off" | "paused" | "playing">("off"); // off: no record until Spotify is ready
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<Controller>(undefined);
   const Icon = open ? X : Music;
@@ -77,12 +75,12 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
         c.addListener("ready", () => {
           ready = true;
           player.current = c;
-          setState("paused");
+          music.set("paused");
           c.play();
         });
         c.addListener("playback_update", ({ data }) => {
           const playing = !data.isPaused && data.position > 0;
-          setState(playing ? "playing" : "paused");
+          music.set(playing ? "playing" : "paused");
           // It is really playing. From here on, pausing is up to the visitor.
           if (playing) stopWaiting();
         });
@@ -91,6 +89,7 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
       if (gone) return;
       // Spotify's script is blocked or slow: show the plain player, which has its own play button.
       stopWaiting();
+      music.set("failed");
       const frame = document.createElement("iframe");
       frame.src = `https://open.spotify.com/embed/playlist/${playlist}?theme=0`;
       frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
@@ -102,27 +101,22 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
       stopWaiting();
       controller?.destroy();
       player.current = undefined;
-      setState("off");
+      music.set("off");
       box.replaceChildren();
     };
   }, [open, playlist]);
 
+  // The record in the opening screen: play, pause, or bring the player back, which then plays by itself.
+  useEffect(() => {
+    const onToggle = () => { setOpen(true); player.current?.togglePlay(); };
+    window.addEventListener(MUSIC_TOGGLE, onToggle);
+    return () => window.removeEventListener(MUSIC_TOGGLE, onToggle);
+  }, []);
+
   return (
-    <aside aria-label="Music" className="fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:flex-col sm:items-end sm:bottom-5">
+    <aside aria-label="Music" className="fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5">
       {open && (
-        <div id="playlist" role="group" aria-label="abruX’s playlist on Spotify" className="relative isolate h-20 w-[min(calc(100vw-6rem),22rem)] sm:h-[152px] sm:w-[22rem]">
-          {/* The record comes out from behind Spotify's player and spins while a song plays */}
-          <div data-state={state} className="record">
-            <button type="button" tabIndex={state === "off" ? -1 : 0} onClick={() => player.current?.togglePlay()} {...{ [QUIET]: "" }}
-              aria-label={state === "playing" ? "Pause the music" : "Play the music"} className="block cursor-pointer rounded-full">
-              <span aria-hidden="true" className="record-disc"><span className="record-label display">X</span></span>
-            </button>
-            <svg viewBox="0 0 30 74" aria-hidden="true" className="record-arm">
-              <path d="M20 11v36l-9 17" fill="none" stroke="var(--color-tan)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="m13.5 59-5 9.5" stroke="var(--color-gold)" strokeWidth="6" strokeLinecap="round" />
-              <circle cx="20" cy="10" r="7.5" fill="var(--color-cream)" stroke="var(--color-gold)" strokeWidth="1.5" />
-            </svg>
-          </div>
+        <div id="playlist" role="group" aria-label="abruX’s playlist on Spotify" className="h-20 w-[min(calc(100vw-6rem),22rem)]">
           <div ref={host} className="size-full overflow-hidden rounded-xl bg-espresso shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&_iframe]:block [&_iframe]:size-full" />
         </div>
       )}

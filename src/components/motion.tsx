@@ -4,36 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Hangs its child from the top: it drops in, swings and settles (CSS), then leans toward the mouse. */
-export function HangingCard({ children }: { children: React.ReactNode }) {
-  const area = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const a = area.current, c = card.current;
-    if (!a || !c || reducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const move = (e: PointerEvent) => {
-      const r = a.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-      const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      c.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-    };
-    const leave = () => { c.style.transform = ""; };
-    a.addEventListener("pointermove", move);
-    a.addEventListener("pointerleave", leave);
-    return () => {
-      a.removeEventListener("pointermove", move);
-      a.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
-  return (
-    <div ref={area} className="card-hang">
-      <div ref={card} className="card-tilt">{children}</div>
-    </div>
-  );
-}
-
 /* Plays the entrance of every [data-land] photo and [data-stamp] heading below the fold, the first time it is
    scrolled to. They are only hidden from here, so without JavaScript they simply show. */
 export function Entrances() {

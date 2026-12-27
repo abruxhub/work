@@ -36,7 +36,7 @@ export const education = [
     place: "Windsor, Ontario",
     program: "Esports Administration and Entrepreneurship",
     credential: "Diploma",
-    years: "2025 – now",
+    years: "2025 – 2027",
     note: "in progress",
     detail: "Running teams, events and esports businesses. Joined the college events team in my first term and became esports coordinator in my second year.",
   },
@@ -121,7 +121,9 @@ export const credits: Credit[] = [
   },
   { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead",
     photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
-  { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
+  { category: "broadcast", year: "2026", title: "Canadian Esports Nationals", role: "Production assistant", date: "Dec 2026", sort: 202612, org: "St. Clair College Esports", game: "Collegiate nationals", tag: "Production",
+    points: ["Main contact between the teams and the broadcast crew", "Coordinated match start times and production requests", "96 teams from 39 colleges and universities"] },
+  { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, replay operator, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
   { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
   { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
   { category: "event organizer", year: "2024", title: "BA Gaming", role: "Referee and assistant, League of Legends and CS2", date: "Dec 2024", sort: 202412, org: "FiReSPORTS", game: "LoL & CS2", tag: "Referee" },
@@ -157,16 +159,22 @@ export const credits: Credit[] = [
 export const about =
   "I'm Abril, Argentine and German, in Canada since 2025. I coordinate St. Clair College's varsity and academy teams, work on broadcasts and translate games. Before that, I played VALORANT professionally.";
 
-/** Cut-outs with pixel edges, for the collages. */
-export const heroCutout: Photo = { src: "/cutouts/pixel-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
-export const workCutout: Photo = { src: "/cutouts/pixel-saints.webp", alt: "Abril in a St. Clair Saints jersey, hands framing the face" };
-export const contactCutout: Photo = { src: "/cutouts/pixel-portrait.webp", alt: "Abril with arms crossed, smiling" };
-export const aboutPhoto: Photo = { src: "/cutouts/pixel-headset.webp", alt: "Abril wearing a headset, blowing a kiss" };
+/** Small photos inside that sentence. Each goes after the first word that starts with its key. */
+export const aboutPhotos: Record<string, Photo> = {
+  "Abril": { src: "/photos/headset.webp", alt: "Abril at a desk wearing a headset" },
+  "teams": { src: "/work/july-1.webp", alt: "Group photo in the St. Clair Saints esports arena" },
+  "broadcasts": { src: "/work/nace-3.webp", alt: "Broadcast production desk at the NACE finals" },
+  "games": { src: "/work/relic.webp", alt: "Relic Arena key art" },
+};
+
+/** The big photo in the opening screen. */
+export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
 
 // Names from Abril's real work. Logos can replace the text later (add `logo: "/brands/x.png"`).
 export const brands = [
   "St. Clair Saints",
   "NACE",
+  "Canadian Esports Nationals",
   "Last Chance",
   "Fragadelphia",
   "The Summoning",
@@ -206,7 +214,6 @@ export const stats = [
 // and in frames around the page.
 export type Photo = { src: string; alt: string };
 
-// Main photo on the ID card at the top of the page.
 export const photos: Photo[] = [
   { src: "/photos/badge-saints.webp", alt: "Abril in a green St. Clair Saints jersey, hands framing the face" },
   { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" },
@@ -240,7 +247,7 @@ export const highlights = [
 export const faqs = [
   { q: "What kind of work do you do?", a: "Esports team coordination, event production, in-game observing and replays, and Spanish and Portuguese localization." },
   { q: "Which games do you know best?", a: "VALORANT, which I played professionally, and League of Legends, where I work as a replay operator." },
-  { q: "Which languages do you work in?", a: "Spanish, English and Portuguese, all fluently." },
+  { q: "Which languages do you work in?", a: "Spanish and English fluently, and Portuguese at a competent level." },
   { q: "Where are you based?", a: "Ontario, Canada. I also work on online events and projects for Latin America." },
   { q: "Do you translate games?", a: "Yes. I translated Relic Arena into Spanish and Portuguese, and I can do esports and game copy too." },
   { q: "How do I get in touch?", a: "Use the form at the bottom of this page, or message me on X, Instagram or LinkedIn." },
