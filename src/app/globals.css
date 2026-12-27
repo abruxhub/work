@@ -3,11 +3,7 @@
 /* Cream and brown. */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-script: "Dancing Script", "Brush Script MT", cursive;
-  --font-display: "Anton", "Archivo Variable", Impact, sans-serif;
-  --font-marker: "Caveat Brush", "Marker Felt", cursive;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
   --color-cocoa: #6b4430;
   --color-wine: #8a5a3c;
@@ -50,49 +46,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Faint damask lattice for the dark pages. */
-.damask {
+/* Big wide headings. Archivo's width axis does the work. */
+.display {
+  font-weight: 750;
+  font-stretch: 115%;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+/* Warm light falling across the dark hero. */
+.hero-glow {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23efe6d4' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M28 4c4 8 12 12 24 24-12 12-20 16-24 24-4-8-12-12-24-24C16 16 24 12 28 4Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Paper grain for cream pages. */
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .08 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Dark grid paper, behind the ID card and the FAQ. */
-.grid-paper {
-  background-image:
-    linear-gradient(rgb(244 234 214 / 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(244 234 214 / 0.16) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-}
-
-/* Wide cream and tan stripes, like a scrapbook page. */
-.stripes {
-  background-image: repeating-linear-gradient(90deg, var(--color-cream) 0 34px, var(--color-tan) 34px 68px);
-}
-
-/* Scalloped lace frame. Put it on a wrapper; the child is the paper. */
-.lace {
-  border: 16px solid transparent;
-  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23c9a882'%3E%3Crect x='4' y='4' width='40' height='40'/%3E%3Ccircle cx='4' cy='4' r='4'/%3E%3Ccircle cx='4' cy='44' r='4'/%3E%3Ccircle cx='4' cy='4' r='4'/%3E%3Ccircle cx='44' cy='4' r='4'/%3E%3Ccircle cx='12' cy='4' r='4'/%3E%3Ccircle cx='12' cy='44' r='4'/%3E%3Ccircle cx='4' cy='12' r='4'/%3E%3Ccircle cx='44' cy='12' r='4'/%3E%3Ccircle cx='20' cy='4' r='4'/%3E%3Ccircle cx='20' cy='44' r='4'/%3E%3Ccircle cx='4' cy='20' r='4'/%3E%3Ccircle cx='44' cy='20' r='4'/%3E%3Ccircle cx='28' cy='4' r='4'/%3E%3Ccircle cx='28' cy='44' r='4'/%3E%3Ccircle cx='4' cy='28' r='4'/%3E%3Ccircle cx='44' cy='28' r='4'/%3E%3Ccircle cx='36' cy='4' r='4'/%3E%3Ccircle cx='36' cy='44' r='4'/%3E%3Ccircle cx='4' cy='36' r='4'/%3E%3Ccircle cx='44' cy='36' r='4'/%3E%3Ccircle cx='44' cy='4' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3Ccircle cx='4' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3Cg fill='%23faf4e8'%3E%3Ccircle cx='4' cy='11' r='1.7'/%3E%3Ccircle cx='4' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='4' r='1.7'/%3E%3Ccircle cx='37' cy='4' r='1.7'/%3E%3Ccircle cx='12' cy='11' r='1.7'/%3E%3Ccircle cx='12' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='12' r='1.7'/%3E%3Ccircle cx='37' cy='12' r='1.7'/%3E%3Ccircle cx='20' cy='11' r='1.7'/%3E%3Ccircle cx='20' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='20' r='1.7'/%3E%3Ccircle cx='37' cy='20' r='1.7'/%3E%3Ccircle cx='28' cy='11' r='1.7'/%3E%3Ccircle cx='28' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='28' r='1.7'/%3E%3Ccircle cx='37' cy='28' r='1.7'/%3E%3Ccircle cx='36' cy='11' r='1.7'/%3E%3Ccircle cx='36' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='36' r='1.7'/%3E%3Ccircle cx='37' cy='36' r='1.7'/%3E%3Ccircle cx='44' cy='11' r='1.7'/%3E%3Ccircle cx='44' cy='37' r='1.7'/%3E%3Ccircle cx='11' cy='44' r='1.7'/%3E%3Ccircle cx='37' cy='44' r='1.7'/%3E%3C/g%3E%3Crect x='15' y='15' width='18' height='18' fill='none' stroke='%238a5a3c' stroke-width='1' stroke-dasharray='2 2'/%3E%3C/svg%3E") 16 round;
-  filter: drop-shadow(0 14px 18px rgb(58 36 24 / 0.25));
-}
-
-/* Torn top and bottom edges for paper notes. */
-.torn {
-  clip-path: polygon(0 3%, 6% 0, 13% 2.5%, 21% .5%, 30% 3%, 38% 0, 47% 2%, 55% .5%, 63% 3%, 72% 0, 80% 2.5%, 88% .5%, 95% 2.5%, 100% 0, 100% 97%, 94% 100%, 86% 97.5%, 78% 99.5%, 69% 97%, 61% 100%, 52% 98%, 44% 99.5%, 36% 97%, 27% 100%, 19% 97.5%, 11% 99.5%, 4% 97.5%, 0 100%);
-}
-
-/* Gilded frame. */
-.gilt {
-  border: 7px solid transparent;
-  background: linear-gradient(var(--color-espresso), var(--color-espresso)) padding-box,
-    linear-gradient(135deg, #b8895a, #8a5a3c 30%, #d9b382 50%, #6b4430 72%, #a0703f) border-box;
-  box-shadow: 0 0 0 2px #3a2418, 0 18px 36px -16px rgb(0 0 0 / 0.6);
+    radial-gradient(90% 75% at 0% 0%, rgb(201 168 130 / 0.75), rgb(138 90 60 / 0.55) 38%, transparent 75%),
+    radial-gradient(60% 50% at 100% 100%, rgb(107 68 48 / 0.7), transparent 80%);
 }
 
 :focus-visible {
@@ -106,25 +72,21 @@ p { text-wrap: pretty; }
 
 [id] { scroll-margin-block-start: 72px; }
 
-/* Film strip drift. Two copies of the frames, so moving by half loops cleanly. */
+/* Brand strip drift. Two copies of the names, so moving by half loops cleanly. */
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 60s linear infinite; }
-.marquee-reverse { animation-direction: reverse; }
 
 /* Photo prints. Tailwind's rotate-* sets the `rotate` property, so `transform` is free for movement. */
-.draggable { touch-action: auto; }
-.drag-hint { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .drag-hint { display: block; }
   .draggable { cursor: grab; }
   .draggable.dragging { cursor: grabbing; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ID card: drops from above and swings from its clip until it settles. */
+  /* ID card: drops from above and swings from its lanyard until it settles. */
   .card-hang {
     perspective: 1100px;
-    transform-origin: 50% -3.5rem;
+    transform-origin: 50% -7rem;
     animation: card-hang 2.6s both;
   }
   .card-tilt { transition: transform 0.35s ease-out; }
@@ -144,6 +106,26 @@ p { text-wrap: pretty; }
     .draggable:hover { rotate: 0deg; }
   }
 }
+
+/* Scroll-linked movement. Browsers without scroll timelines show the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 50%) {
+    .lit-text { view-timeline: --lit block; }
+    .lit {
+      animation: light-up linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(18% + var(--at) * 30%) cover calc(24% + var(--at) * 30%);
+    }
+    .slide-in-x {
+      animation: slide-in-x linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 45%;
+    }
+  }
+}
+
+@keyframes light-up { from { opacity: 0.18; } to { opacity: 1; } }
+@keyframes slide-in-x { from { transform: translateX(45%); } to { transform: none; } }
 
 @keyframes card-hang {
   0% { transform: translateY(-130%) rotate(5deg); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }

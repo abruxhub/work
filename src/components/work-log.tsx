@@ -36,7 +36,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
       </div>
 
       <div className="mt-8">
-        <div aria-hidden="true" className="hidden grid-cols-[6rem_1.6fr_1.2fr_1fr_8rem] gap-4 border-b border-line px-3 pb-3 text-xs font-bold uppercase tracking-[0.16em] text-fg-3 md:grid">
+        <div aria-hidden="true" className="hidden grid-cols-[6rem_1.6fr_1.2fr_1fr_8rem] gap-4 border-b border-line px-3 pb-3 text-sm font-semibold text-fg-2 md:grid">
           <span>Date</span><span>Event</span><span>Organization</span><span>Game</span><span>Role</span>
         </div>
         <ul>
@@ -61,14 +61,14 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
                   </div>
                   <span className="text-sm text-fg-2"><span className="text-fg-3 md:hidden">Org: </span>{c.org}</span>
                   <span className="text-sm text-fg-2"><span className="text-fg-3 md:hidden">Game: </span>{c.game}</span>
-                  <span className="mt-1 md:mt-0"><span className="inline-block rounded-full border border-cocoa/40 bg-raised px-3 py-0.5 text-xs font-bold text-cocoa">{c.tag}</span></span>
+                  <span className="mt-1 md:mt-0"><span className="inline-block rounded-full bg-parchment px-3 py-0.5 text-xs font-bold text-cocoa">{c.tag}</span></span>
                 </div>
                 {isOpen && (
                   <ul className="grid grid-cols-2 gap-3 px-3 pb-5 sm:grid-cols-4">
                     {pics.map((p) => (
                       <li key={p.src}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full object-cover" />
+                        <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full rounded-xl object-cover" />
                       </li>
                     ))}
                   </ul>
