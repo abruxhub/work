@@ -32,7 +32,7 @@ export function IdCard({ name, role, location, photo }: { name: string; role: st
         <div className="grid gap-7 sm:grid-cols-[1.35fr_1fr] sm:gap-8">
           <div className="order-2 flex flex-col justify-between gap-8 sm:order-1">
             <h1>
-              <span className="display block text-[clamp(2.7rem,7.4vw,4.9rem)]">Esports<br />Portfolio</span>
+              <span className="display block text-[clamp(2.3rem,5.6vw,3.75rem)]">Esports<br />Portfolio</span>
               <span className="mt-4 block font-script text-[clamp(1.8rem,3.8vw,2.5rem)] font-semibold leading-tight text-cocoa sm:whitespace-nowrap">{name}</span>
             </h1>
             <div className="flex items-end justify-between gap-4">

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { Plus } from "lucide-react";
 import {
   about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories,
@@ -28,9 +27,8 @@ const btn = "inline-block rounded-full px-6 py-3 text-base font-semibold transit
 const btnCream = `${btn} bg-cream text-espresso hover:bg-tan`;
 const btnGhost = `${btn} border border-cream/50 text-cream hover:border-cream hover:bg-cream hover:text-espresso`;
 const btnSolid = `${btn} bg-espresso text-cream hover:bg-cocoa`;
-const statement = "Hi, I’m abruX. Ex-pro VALORANT player, now an esports coordinator, broadcast observer and translator in Ontario, Canada.".split(" ");
 const stackTone = ["bg-raised", "bg-tan", "bg-latte"];
-const h2 = "display text-[clamp(2.6rem,6.5vw,4.75rem)]";
+const h2 = "display text-[clamp(2rem,4vw,3rem)]";
 
 export default function Home() {
   const [handsPhoto, , headsetPhoto, jerseyPhoto, portraitPhoto] = photos;
@@ -47,7 +45,7 @@ export default function Home() {
 
   return (
     <>
-      <Intro />
+      <Intro music={Boolean(playlist)} />
       {/* Header: name left, links and CTA right, on cream */}
       <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-espresso backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
@@ -79,28 +77,14 @@ export default function Home() {
             <HangingCard>
               <IdCard name={site.name} role={site.role} location={site.location} photo={heroPhoto} />
             </HangingCard>
-            <div className="mt-14 grid items-end gap-8 md:grid-cols-[1.6fr_1fr]">
-              <p className="text-lg leading-relaxed text-cream/90">{site.intro}</p>
-              <div className="flex flex-wrap gap-3 md:justify-end">
-                <a href="#contact" className={btnCream}>Work with me</a>
-                <a href="#work" className={btnGhost}>See my work</a>
-              </div>
+            <div className="mt-12 flex flex-wrap justify-center gap-3">
+              <a href="#contact" className={btnCream}>Work with me</a>
+              <a href="#work" className={btnGhost}>See my work</a>
             </div>
           </div>
         </section>
 
-        {/* 2. One big sentence */}
-        <section aria-label="In short" className="mx-auto max-w-6xl px-5 pt-24 sm:px-6 sm:pt-32">
-          <p className="lit-text display max-w-5xl text-[clamp(1.9rem,4.6vw,3.5rem)] !leading-[1.08]">
-            {statement.map((w, i) => (
-              <Fragment key={i}>
-                <span className={`lit ${i < 3 ? "text-wine" : ""}`} style={{ "--at": i / statement.length } as React.CSSProperties}>{w}</span>{" "}
-              </Fragment>
-            ))}
-          </p>
-        </section>
-
-        {/* 3. About */}
+        {/* 2. About */}
         <section id="about" aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="grid grid-cols-2 items-start gap-4">
@@ -109,36 +93,33 @@ export default function Home() {
             </div>
             <div>
               <h2 id="about-h" className={h2}>About me</h2>
-              <p className="mt-4 text-lg font-semibold text-wine">Argentine-German, in Canada since 2025</p>
-              <div className="mt-6 grid gap-4 text-lg leading-relaxed text-fg-2">
-                {about.map((p) => <p key={p}>{p}</p>)}
-              </div>
+              <p className="mt-6 text-lg leading-relaxed text-fg-2">{about}</p>
               <a href="#contact" className={`${btnSolid} mt-8`}>Get in touch</a>
             </div>
           </div>
           <ul className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {stats.map((s) => (
               <li key={s.label} className="border-t-2 border-espresso pt-4">
-                <span className="display block text-6xl">{s.value}</span>
+                <span className="display block text-4xl sm:text-5xl">{s.value}</span>
                 <span className="mt-2 block leading-snug text-fg-2">{s.label}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* 4. Marquee: companies and brands */}
+        {/* 3. Marquee: companies and brands */}
         <section aria-labelledby="brands-h" className="overflow-hidden bg-espresso py-6 text-cream">
           <h2 id="brands-h" className="sr-only">Companies and brands I’ve worked with</h2>
           <ul className="marquee flex w-max items-center">
             {[0, 1].flatMap((r) => brands.map((b) => (
-              <li key={`${r}-${b}`} aria-hidden={r > 0 || undefined} className="display flex items-center gap-8 pr-8 text-2xl whitespace-nowrap">
+              <li key={`${r}-${b}`} aria-hidden={r > 0 || undefined} className="display flex items-center gap-8 pr-8 text-xl whitespace-nowrap">
                 {b}<Sparkle className="size-4 text-gold" />
               </li>
             )))}
           </ul>
         </section>
 
-        {/* 5. Photos you can move + accordion */}
+        {/* 4. Photos you can move + accordion */}
         <section id="offer" aria-labelledby="offer-h" className="grid lg:grid-cols-2">
           <div data-drag-area className="relative isolate grid min-h-[36rem] place-items-center overflow-hidden bg-latte p-8">
             {[
@@ -157,7 +138,7 @@ export default function Home() {
           <div className="bg-raised px-5 py-6 sm:px-10 lg:py-10">
             {accordion.map((a, i) => (
               <details key={a.title} className="group border-b border-line last:border-b-0" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-2xl font-semibold tracking-tight transition-colors hover:text-wine [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold tracking-tight transition-colors hover:text-wine [&::-webkit-details-marker]:hidden">
                   {a.title}
                   <Plus aria-hidden="true" className="size-6 shrink-0 transition-transform group-open:rotate-45" strokeWidth={1.75} />
                 </summary>
@@ -172,17 +153,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Highlights: wide cards that stack on top of each other as you scroll */}
+        {/* 5. Highlights: wide cards that stack on top of each other as you scroll */}
         <section aria-labelledby="highlights-h" className="overflow-x-clip bg-espresso">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
-            <h2 id="highlights-h" className="slide-in-x display text-center text-[clamp(3.4rem,14vw,11rem)] text-cream">Highlights</h2>
+            <h2 id="highlights-h" className="slide-in-x display text-center text-[clamp(2.4rem,6vw,4.5rem)] text-cream">Highlights</h2>
             <ul className="mt-12 grid gap-8 sm:mt-16">
               {highlights.map((h, i) => (
                 <li key={h.title} className={`sticky grid overflow-hidden rounded-[1.75rem] p-3 shadow-[0_-14px_30px_-18px_rgb(0_0_0/0.6)] md:grid-cols-[1.45fr_1fr] md:p-4 ${stackTone[i % 3]}`} style={{ top: `calc(5rem + ${i * 12}px)` }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={h.photo.src} alt={h.photo.alt} className={`aspect-video w-full rounded-2xl object-cover ${h.crop}`} />
                   <div className="flex min-h-44 flex-col justify-end p-3 pt-6 md:p-8">
-                    <h3 className="display text-[clamp(1.6rem,3vw,2.4rem)] !leading-[1.02]">{h.title}</h3>
+                    <h3 className="display text-[clamp(1.35rem,2.2vw,1.75rem)] !leading-[1.02]">{h.title}</h3>
                     <p className="mt-4 text-lg leading-relaxed text-fg-2">{h.text}</p>
                   </div>
                 </li>
@@ -191,18 +172,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 7. Work log */}
+        {/* 6. Work log */}
         <section id="work" aria-labelledby="work-h" className="bg-raised">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
             <h2 id="work-h" className={h2}>Work log</h2>
-            <p className="mt-4 text-lg text-fg-2">Every role, newest first. Tap Photos to see pictures from the job.</p>
+            <p className="mt-4 text-lg text-fg-2">Every role, newest first.</p>
             <div className="mt-10">
               <WorkLog credits={credits} categories={workCategories} />
             </div>
           </div>
         </section>
 
-        {/* 8. Education and skills */}
+        {/* 7. Education and skills */}
         <section id="skills" aria-labelledby="skills-h">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
             <div className="grid items-end gap-8 lg:grid-cols-2">
@@ -224,11 +205,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. CTA */}
+        {/* 8. CTA */}
         <section aria-labelledby="cta-h" className="bg-cocoa text-cream">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
             <p className="text-lg font-medium text-tan">Running a team, an event or a broadcast?</p>
-            <h2 id="cta-h" className="display mt-4 text-[clamp(3.2rem,10.5vw,8rem)]">Let’s work together.</h2>
+            <h2 id="cta-h" className="display mt-4 text-[clamp(2.4rem,6vw,4.5rem)]">Let’s work together.</h2>
             <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
               <p className="max-w-md text-lg leading-relaxed text-cream/90">Or need something translated into Spanish or Portuguese? Tell me what you have in mind.</p>
               <div className="flex flex-wrap gap-3">
@@ -241,7 +222,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 10. Social photo row */}
+        {/* 9. Social photo row */}
         <section aria-label="Photos" className="overflow-hidden">
           <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-6">
             <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="text-2xl font-bold tracking-tight hover:text-wine">@abruxmo</a>
@@ -255,7 +236,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 11. Contact */}
+        {/* 10. Contact */}
         <section id="contact" aria-labelledby="contact-h">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.3fr]">
             <div>
@@ -268,7 +249,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 12. FAQ (last) */}
+        {/* 11. FAQ (last) */}
         <section id="faq" aria-labelledby="faq-h" className="on-dark bg-brown">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
             <h2 id="faq-h" className={h2}>FAQ</h2>
