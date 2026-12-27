@@ -1,11 +1,14 @@
 import { Fragment } from "react";
 import { Plus } from "lucide-react";
 import {
-  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, workCategories,
+  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, track, workCategories,
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
 import { Intro } from "@/components/intro";
+import { LocalTime } from "@/components/local-time";
+import { MusicPlayer } from "@/components/music-player";
+import { PixelScene } from "@/components/pixel-scene";
 import { WorkLog } from "@/components/work-log";
 import { IdCard, Print, Sparkle } from "@/components/pieces";
 
@@ -286,16 +289,20 @@ export default function Home() {
       </main>
       <PhotoLanding />
 
-      <footer className="on-dark bg-espresso">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-8 text-sm text-fg-3">
-          <ul className="flex gap-4">
+      {/* Footer: carries on from the FAQ's brown into a pixel sunset */}
+      <footer className="on-dark bg-brown">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 pt-6 pb-4 sm:px-6">
+          <p className="font-medium">{site.location} · <LocalTime /></p>
+          <ul className="flex gap-6">
             {site.links.map((l) => (
-              <li key={l.href}><a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="font-bold text-cream hover:text-gold">{socialShort[l.label] ?? l.label}</a></li>
+              <li key={l.href}><a href={l.href} rel="me noopener" target="_blank" className="py-2 font-medium transition-colors hover:text-latte">{l.label}</a></li>
             ))}
           </ul>
-          <p>© {new Date().getFullYear()} {site.name} · <a href="/privacy" className="hover:text-cream">Privacy</a></p>
+          <p className="text-fg-2">© {new Date().getFullYear()} {site.name} · <a href="/privacy" className="py-2 hover:text-cream">Privacy</a></p>
         </div>
+        <PixelScene />
       </footer>
+      {track && <MusicPlayer track={track} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
