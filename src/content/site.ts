@@ -18,10 +18,8 @@ export const site = {
   ],
 } as const;
 
-// Song in the corner player. Put the file in /public/audio. Set to null to hide the player.
-// PLACEHOLDER: a short beat made for the preview, until Abril picks a song.
-export type Track = { src: string; title: string; artist: string };
-export const track: Track | null = { src: "/audio/placeholder-beat.mp3", title: "Placeholder beat", artist: "Your song goes here" };
+// Spotify playlist in the corner player: the id from its share link. Set to null to hide the player.
+export const playlist: string | null = "2upkmtsgMDRRjGrDcbBxDu";
 
 export const skillGroups = [
   { title: "esports ops", items: ["Team and roster management", "Scheduling and match days", "Scrims and bootcamps", "Player and staff communication"] },

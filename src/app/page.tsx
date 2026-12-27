@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 import { Plus } from "lucide-react";
 import {
-  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, services, site, skillGroups, stats, track, workCategories,
+  about, brands, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories,
 } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { Draggable, HangingCard, PhotoLanding } from "@/components/motion";
 import { Intro } from "@/components/intro";
 import { LocalTime } from "@/components/local-time";
-import { MusicPlayer } from "@/components/music-player";
+import { PlaylistPlayer } from "@/components/playlist-player";
 import { PixelScene } from "@/components/pixel-scene";
 import { WorkLog } from "@/components/work-log";
 import { IdCard, Print, Sparkle } from "@/components/pieces";
@@ -302,7 +302,7 @@ export default function Home() {
         </div>
         <PixelScene />
       </footer>
-      {track && <MusicPlayer track={track} />}
+      {playlist && <PlaylistPlayer playlist={playlist} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
