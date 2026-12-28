@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import {
-  about, aboutPhoto, brands, contactCutout, heroCutout, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories, workCutout,
+  about, aboutPhoto, brands, contactCutout, heroPhoto, credits, education, eventPhotos, faqs, highlights, photos, playlist, services, site, skillGroups, stats, workCategories, workCutout,
 } from "@/content/site";
 import { AboutCollage } from "@/components/about-collage";
 import { ContactForm } from "@/components/contact-form";
@@ -85,7 +85,7 @@ export default function Home() {
 
       <main id="main" className="overflow-x-clip">
         {/* 1. Opening screen */}
-        <Hero name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroCutout} highlights={highlights} latest={latest} icons={icons} playlist={playlist} />
+        <Hero handle={site.handle} name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroPhoto} highlights={highlights} latest={latest} icons={icons} playlist={playlist} />
 
         {/* 2. About */}
         <section id="about" aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">

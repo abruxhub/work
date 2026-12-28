@@ -1,15 +1,17 @@
 "use client";
 
 import { PALETTE, PixelCanvas, flip, hash, mix, rgb } from "@/components/pixel-canvas";
-import { CONDOR, GRAZING, GUANACO, YOUNG } from "@/lib/sprites";
+import { ABRIL, ABRIL_COLORS, CONDOR, GRAZING, GUANACO, YOUNG } from "@/lib/sprites";
 
 /* Behind the opening screen: a big red sun in the corner whose rings spread slowly over a cream sky, and a thin
-   strip of black ground from the north of Argentina at the foot, with cardones and guanacos. The strip runs into
-   the black band below it. The rings stay pale where the name and the icons are. */
+   strip of black ground from the north of Argentina at the foot, with cardones, guanacos and a little abril who
+   walks up and down. The rings stay pale where the name and the icons are. */
 
 const CLEAR = 255;
+const COLORS = [...PALETTE, ...Object.values(ABRIL_COLORS).map(rgb)];
+const PERSON = Object.keys(ABRIL_COLORS);
 /* Red to cream in small steps, so the rings stay soft behind the text. */
-const STOPS = ["#c92636", "#dd4a4b", "#ec8577", "#f3b29f", "#f6cdb8", "#f8dfcd", "#faebdb", "#fbf3e4"].map(rgb);
+const STOPS = ["#7d0f1c", "#9b2430", "#bf5450", "#d98d80", "#ebbaa8", "#f4d7c6", "#faebdb", "#fbf3e4"].map(rgb);
 const STEPS = 3;
 const SKY = Array.from({ length: (STOPS.length - 1) * STEPS + 1 }, (_, i) => {
   const a = STOPS[Math.floor(i / STEPS)], b = STOPS[Math.min(STOPS.length - 1, Math.floor(i / STEPS) + 1)];
@@ -66,8 +68,26 @@ function frame({ w, h, ground, far, base }: Scene, image: ImageData, t: number) 
     for (let i = 0; i < (w > 380 ? 2 : 0); i++) sprite(CONDOR[Math.sin(t * 0.7 + i * 3) > 0.93 ? 1 : 0], Math.round(w * (0.33 + i * 0.28) + Math.cos(t * 0.16 + i * 2.6) * w * 0.02), Math.round(h * (0.09 - i * 0.03) + Math.sin(t * 0.16 + i * 2.6) * 2));
   }
 
+  // abril: walks right, stops to wave, walks back, looks around
+  const WALK = 11, REST = 3;
+  const at = t % (2 * (WALK + REST));
+  const back = at >= WALK + REST;
+  const leg = back ? at - WALK - REST : at;
+  const along = Math.min(1, leg / WALK);
+  const from = w > 260 ? 0.44 : 0.46, to = w > 260 ? 0.67 : 0.78;
+  const px = Math.round(w * mix(from, to, back ? 1 - along : along)) - 7;
+  const walking = leg < WALK;
+  const stride = Math.floor(t * 5) % 2 === 0;
+  const pose = walking ? (stride ? ABRIL.step : ABRIL.stand) : Math.floor(t * 4) % 2 === 0 && !back ? ABRIL.wave : ABRIL.front;
+  const rows = walking && back ? flip(pose) : pose;
+  const py = ground(px + 7) - rows.length + 1 - (walking && !stride ? 1 : 0);
+  rows.forEach((row, j) => [...row].forEach((ch, i) => {
+    const x = px + i, y = py + j;
+    if (ch !== "." && x >= 0 && x < w && y >= 0 && y < h) g[y * w + x] = PALETTE.length + PERSON.indexOf(ch);
+  }));
+
   for (let i = 0; i < g.length; i++) {
-    let c = PALETTE[g[i]];
+    let c = COLORS[g[i]];
     if (!c) {
       const d = far[i];
       const ring = (((d * 7 - t * 0.05) % 1) + 1) % 1;
@@ -83,6 +103,6 @@ function frame({ w, h, ground, far, base }: Scene, image: ImageData, t: number) 
 export function LandingScene() {
   return (
     <PixelCanvas paint={paint} frame={frame} className="absolute inset-0 -z-10 size-full"
-      label="Pixel art of a big red sun with slow rings around it, over black ground with cardón cacti and guanacos" />
+      label="Pixel art of a big red sun with slow rings around it, over black ground with cardón cacti, guanacos and a small pixel Abril walking" />
   );
 }

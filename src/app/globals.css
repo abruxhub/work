@@ -10,13 +10,13 @@
 
   --color-ink: #141011;
   --color-coal: #1f1416;
-  --color-red: #b8182a;
-  --color-spark: #e5383b;
+  --color-red: #7d0f1c;
+  --color-spark: #b4202f;
   --color-cream: #f7efe0;
   --color-raised: #fdf8ee;
   --color-sand: #efe4d2;
-  --color-blush: #f4dccd;
-  --color-rose: #ecb5a5;
+  --color-blush: #f0d8cb;
+  --color-rose: #dba396;
 
   /* Text roles for light (cream) surfaces; .on-dark flips them. */
   --color-bg: #f7efe0;
@@ -24,7 +24,7 @@
   --color-fg-2: #4a3f40;
   --color-fg-3: #766667;
   --color-line: rgb(20 14 15 / 0.24);
-  --color-accent: #b8182a;
+  --color-accent: #7d0f1c;
 }
 
 .on-dark {
@@ -224,7 +224,6 @@ p { text-wrap: pretty; }
 }
 .pixel-window { filter: drop-shadow(5px 6px 0 rgb(20 14 15 / 0.2)); }
 @media (hover: hover) and (pointer: fine) { [data-grip] { cursor: grab; } .dragging [data-grip] { cursor: grabbing; } }
-.checker { background: repeating-conic-gradient(rgb(20 14 15 / 0.2) 0 25%, transparent 0 50%) 0 0 / 8px 8px var(--color-red); }
 
 /* Film strip (film-strip.tsx) */
 .film { scrollbar-width: none; cursor: grab; }
@@ -308,6 +307,6 @@ p { text-wrap: pretty; }
   height: 1.35rem;
   translate: -50% 0;
   rotate: var(--tape, -4deg);
-  background: repeating-linear-gradient(45deg, rgb(229 56 59 / 0.85) 0 6px, rgb(244 220 205 / 0.92) 6px 12px);
+  background: repeating-linear-gradient(45deg, rgb(140 20 33 / 0.85) 0 6px, rgb(240 216 203 / 0.92) 6px 12px);
   box-shadow: 0 1px 2px rgb(20 14 15 / 0.3);
 }

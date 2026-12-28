@@ -10,7 +10,7 @@ export default function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#141011", color: "#f7efe0", padding: 72, fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#e6dccd" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#e5383b" }} />
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#b4202f" }} />
           {site.handle}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

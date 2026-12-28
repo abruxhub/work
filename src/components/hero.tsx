@@ -74,7 +74,7 @@ const discPaths = (() => {
     const r = Math.hypot(x - mid, y - mid);
     if (r > mid + 0.3) continue;
     const light = Math.abs(Math.sin(Math.atan2(y - mid, x - mid) - 0.8)) < 0.26;
-    const fill = r < 1.2 ? "#fdf8ee" : r < 5 ? (x < mid && y < mid ? "#ec8577" : "#d42a38") : r < 5.8 ? "#141011" : light ? "#7a6c6c" : Math.round(r) % 3 === 0 ? "#3b2e30" : "#141011";
+    const fill = r < 1.2 ? "#fdf8ee" : r < 5 ? (x < mid && y < mid ? "#d0695f" : "#a01827") : r < 5.8 ? "#141011" : light ? "#7a6c6c" : Math.round(r) % 3 === 0 ? "#3b2e30" : "#141011";
     paths[fill] = `${paths[fill] ?? ""}M${x} ${y}h1v1h-1z`;
   }
   return Object.entries(paths);
@@ -90,7 +90,7 @@ function Record({ playlist }: { playlist: string }) {
     <>
       <span aria-hidden="true" className="relative block w-[min(78%,7rem)]">
         <svg viewBox={`0 0 ${DISC} ${DISC}`} shapeRendering="crispEdges" className="record-disc block w-full">{discPaths.map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}</svg>
-        <svg viewBox="0 0 8 14" shapeRendering="crispEdges" className={`absolute -top-1 -right-3 w-7 origin-top-right transition-transform ${playing ? "rotate-12" : ""}`}><path fill="#141011" d="M5 0h3v3h-3zM6 3h1v5h-1zM5 8h1v2h-1zM3 10h3v3h-3z" /><path fill="#d42a38" d="M4 11h1v1h-1z" /></svg>
+        <svg viewBox="0 0 8 14" shapeRendering="crispEdges" className={`absolute -top-1 -right-3 w-7 origin-top-right transition-transform ${playing ? "rotate-12" : ""}`}><path fill="#141011" d="M5 0h3v3h-3zM6 3h1v5h-1zM5 8h1v2h-1zM3 10h3v3h-3z" /><path fill="#a01827" d="M4 11h1v1h-1z" /></svg>
       </span>
       <span className="font-pixel text-2xl leading-none">{playing ? "Now playing" : "Play my playlist"}</span>
       <span aria-hidden="true" className="pixel-box hidden h-9 w-14 place-items-center bg-red text-cream transition-colors group-hover:bg-ink min-[72rem]:grid"><Icon className="size-4 fill-current" /></span>
@@ -106,10 +106,9 @@ function Record({ playlist }: { playlist: string }) {
 }
 
 /* The opening screen, like the desktop of a small pixel computer: the name in the middle, windows and icons around it. */
-export function Hero({ name, role, worked, photo, highlights, latest, icons, playlist }: {
-  name: string; role: string; worked: readonly string[]; photo: Photo; highlights: readonly Highlight[]; latest: Credit; icons: readonly Icon[]; playlist: string | null;
+export function Hero({ handle, name, role, worked, photo, highlights, latest, icons, playlist }: {
+  handle: string; name: string; role: string; worked: readonly string[]; photo: Photo; highlights: readonly Highlight[]; latest: Credit; icons: readonly Icon[]; playlist: string | null;
 }) {
-  const [first, ...rest] = name.split(" ");
   const button = "pixel-box inline-flex items-center gap-2 px-6 py-3 font-pixel text-2xl leading-none text-cream transition-colors";
 
   return (
@@ -117,8 +116,12 @@ export function Hero({ name, role, worked, photo, highlights, latest, icons, pla
       <LandingScene />
       <div className="desk mx-auto max-w-[86rem] px-4 pt-6 pb-24 sm:px-6 min-[72rem]:pt-12 min-[72rem]:pb-32">
         <div className="hero-in self-center text-center" style={{ gridArea: "name", ...delay(0) }}>
-          <h1 className="font-pixel text-[clamp(3.25rem,17vw,7rem)] leading-[0.76] min-[72rem]:text-[min((100vw-45rem)/5.35,7rem)]"><span className="block">{first}</span> <span className="block">{rest.join(" ")}</span></h1>
-          <p className="mt-6 text-lg font-semibold sm:text-xl">{role}</p>
+          <h1>
+            <span aria-hidden="true" className="block pr-[0.08em] font-serif text-[clamp(7rem,34vw,11rem)] leading-[0.8] tracking-[-0.045em] min-[72rem]:text-[min((100vw-45rem)/2.6,13.5rem)]"><span className="collage-cap">a</span>bru<span className="collage-cap text-red">x</span></span>
+            <span className="sr-only">{handle}, </span>
+            <span className="mt-7 block font-serif text-4xl leading-none">{name}</span>
+          </h1>
+          <p className="mt-2 text-lg font-semibold sm:text-xl">{role}</p>
           <p className="mx-auto mt-1 max-w-sm text-fg-2">Worked with {worked.join(", ")} and <a href="#work" className="font-semibold text-red underline underline-offset-4 hover:text-ink">more</a></p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <a href="#work" className={`${button} bg-red hover:bg-ink`}>See my work <ArrowDown aria-hidden="true" className="size-4" /></a>
@@ -127,9 +130,9 @@ export function Hero({ name, role, worked, photo, highlights, latest, icons, pla
         </div>
 
         <PixelWindow title="abrux.png" area="photo" order={1} bar="bg-red">
-          <a href="#about" className="checker group relative block h-full min-h-64 overflow-hidden min-[72rem]:h-[19rem]">
+          <a href="#about" className="group relative block bg-ink h-full min-h-64 overflow-hidden min-[72rem]:h-[19rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.src} alt={photo.alt} fetchPriority="high" className="absolute bottom-0 left-1/2 h-full max-w-none -translate-x-1/2 object-cover object-[60%_0] pt-3 transition-transform group-hover:scale-105 min-[72rem]:w-full min-[72rem]:object-contain min-[72rem]:object-bottom" />
+            <img src={photo.src} alt={photo.alt} fetchPriority="high" className="absolute inset-0 size-full object-cover object-[62%_22%] transition-transform duration-300 group-hover:scale-105" />
             <span className="absolute bottom-3 left-3 bg-ink px-3 pt-1 pb-1.5 text-cream"><span className="block font-pixel text-3xl leading-none">hola!</span><span className="flex items-center gap-1 text-sm font-semibold">About me <ArrowDown aria-hidden="true" className="size-3.5" /></span></span>
           </a>
         </PixelWindow>

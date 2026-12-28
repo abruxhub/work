@@ -171,8 +171,10 @@ export const credits: Credit[] = [
 export const about =
   "I'm Abril, Argentine and German, in Canada since 2025. I coordinate St. Clair College's varsity and academy teams, work on broadcasts and translate games. Before that, I played VALORANT professionally.";
 
+/** The photo on the opening screen. */
+export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
+
 /** Cut-outs with pixel edges, for the collages. */
-export const heroCutout: Photo = { src: "/cutouts/pixel-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
 export const workCutout: Photo = { src: "/cutouts/pixel-saints.webp", alt: "Abril in a St. Clair Saints jersey, hands framing the face" };
 export const contactCutout: Photo = { src: "/cutouts/pixel-portrait.webp", alt: "Abril with arms crossed, smiling" };
 export const aboutPhoto: Photo = { src: "/cutouts/pixel-headset.webp", alt: "Abril wearing a headset, blowing a kiss" };

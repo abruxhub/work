@@ -1,7 +1,7 @@
 import { STICKERS } from "@/lib/sprites";
 
 const COLORS: Record<string, string> = {
-  B: "#d42a38", C: "#8f1424", D: "#141011", E: "#2b1d20", G: "#ec8577", S: "#8fb9d6", W: "#fdf8ee", Y: "#ffc857", e: "#141011",
+  B: "#a01827", C: "#650c17", D: "#141011", E: "#2b1d20", G: "#d46a60", S: "#8fb9d6", W: "#fdf8ee", Y: "#ffc857", e: "#141011",
 };
 
 /* Pixel stickers with a paper edge, drawn like the sunset at the bottom of the page. */

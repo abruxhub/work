@@ -5,6 +5,15 @@ export const YOUNG = [".......#.#", ".......###", ".......##.", ".#####.#..", "#
 export const CONDOR = [["##.........##", ".####...####.", "...#######...", "......#......"], ["...#.....#...", "..###...###..", ".###########.", "......#......"]];
 export const FLAMINGO = [["...##.", "...#.#", "...#..", ".###..", "####..", ".##...", "..#...", "..#...", "..#..."], ["......", "......", ".####.", "####.#", ".##..#", "..#..#", "..#.##", "..#...", "..#..."]];
 
+/* A little abril, one letter per colour: hair, light strand, skin, glasses, eyes, mouth, jersey, trim, white, trousers. */
+export const ABRIL_COLORS = { H: "#4a2a1f", L: "#d9a95a", S: "#f0bf9f", G: "#5b2530", E: "#141011", M: "#a01827", J: "#2a2b26", T: "#e0a02f", W: "#fdf8ee", P: "#141011" } as const;
+export const ABRIL = {
+  front: ["....HHHHHH....", "...HHHLLHHH...", "..HHHLLHHHHH..", "..HHLSSSSHHH..", "..HHSSSSSSHH..", "..HSGGSSGGSH..", "..HGWEGGWEGH..", "..HSGGSSGGSH..", "..HHSSSSSSHH..", "..HHSSMMSSHH..", "..HHHSSSSHHH..", "..HHJTSSTJHH..", ".HHJJJTTJJJHH.", ".HHJWJWWJWJHH.", ".HTJJJWWJJJTH.", ".HSJJJJJJJJSH.", "..SJJJJJJJJS..", "..SJJJJJJJJS..", "...TTTTTTTT...", "...PPPPPPPP...", "...PPP..PPP...", "...PPP..PPP...", "...PPP..PPP...", "...WWW..WWW..."],
+  wave: ["....HHHHHH....", "...HHHLLHHH...", "..HHHLLHHHHH..", "..HHLSSSSHHH..", "..HHSSSSSSHH..", "..HSGGSSGGSH..", "..HGWEGGWEGH..", "..HSGGSSGGSHSS", "..HHSSSSSSHHSS", "..HHSSMMSSHHS.", "..HHHSSSSHHHS.", "..HHJTSSTJHTT.", ".HHJJJTTJJJJJ.", ".HHJWJWWJWJJ..", ".HTJJJWWJJJH..", ".HSJJJJJJJJH..", "..SJJJJJJJJ...", "..SJJJJJJJJ...", "...TTTTTTTT...", "...PPPPPPPP...", "...PPP..PPP...", "...PPP..PPP...", "...PPP..PPP...", "...WWW..WWW..."],
+  step: ["...HHHHHHH....", "..HHHHLLLHH...", ".HHHHHHLSSSH..", ".HHHHHSSSSSS..", ".HHHHSSGGSGG..", ".HHHHGGWEGWE..", ".HHHHSSGGSGG..", ".HHHHSSSSSSS..", ".HHHHSSSSMM...", ".HHHHHSSSS....", "HHHHJTSSS.....", "HHHJJJTTJ.....", "HHHJJJJJJJ....", "HHHJJTTJWJ....", ".HHJJSSJJJ....", "..HJJJSSJJ....", "...JJJJSJJ....", "...TTTTTTT....", "...PPPPPPP....", "...PPPPPPP....", "...PPP.PPP....", "..PPP...PPP...", "..PPP...PPP...", "..WWW...WWW..."], // facing right
+  stand: ["...HHHHHHH....", "..HHHHLLLHH...", ".HHHHHHLSSSH..", ".HHHHHSSSSSS..", ".HHHHSSGGSGG..", ".HHHHGGWEGWE..", ".HHHHSSGGSGG..", ".HHHHSSSSSSS..", ".HHHHSSSSMM...", ".HHHHHSSSS....", "HHHHJTSSS.....", "HHHJJJTTJ.....", "HHHJJJJJJJ....", "HHHJJTTJWJ....", ".HHJJSSJJJ....", "..HJJJSSJJ....", "...JJJJSJJ....", "...TTTTTTT....", "...PPPPPPP....", "....PPPPP.....", "....PPPP......", "....PPPP......", "....PPPP......", "....WWWW......"],
+};
+
 export const STICKERS = {
   guanaco: [
     "................", "............D.D.", "............DDD.", "............BeBB", "............BBBD", "............BC..", "............BC..", "...BBBBBBB..BC..",
