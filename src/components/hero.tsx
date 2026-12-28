@@ -92,7 +92,7 @@ function Record({ playlist }: { playlist: string }) {
         <svg viewBox={`0 0 ${DISC} ${DISC}`} shapeRendering="crispEdges" className="record-disc block w-full">{discPaths.map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}</svg>
         <svg viewBox="0 0 8 14" shapeRendering="crispEdges" className={`absolute -top-1 -right-3 w-7 origin-top-right transition-transform ${playing ? "rotate-12" : ""}`}><path fill="#141011" d="M5 0h3v3h-3zM6 3h1v5h-1zM5 8h1v2h-1zM3 10h3v3h-3z" /><path fill="#a01827" d="M4 11h1v1h-1z" /></svg>
       </span>
-      <span className="font-pixel text-2xl leading-none">{playing ? "Now playing" : "Play my playlist"}</span>
+      <span className="font-pixel text-2xl leading-none">{playing ? "Now playing" : state === "starting" ? "Starting…" : state === "stuck" ? "Press play in the corner" : "Play my playlist"}</span>
       <span aria-hidden="true" className="pixel-box hidden h-9 w-14 place-items-center bg-red text-cream transition-colors group-hover:bg-ink min-[72rem]:grid"><Icon className="size-4 fill-current" /></span>
     </>
   );

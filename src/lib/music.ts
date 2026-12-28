@@ -1,5 +1,5 @@
 /* Links the record in the opening screen to Spotify's player in the corner. */
-export type MusicState = "off" | "paused" | "playing" | "failed"; // off: loading or closed. failed: only Spotify's own button works
+export type MusicState = "off" | "starting" | "paused" | "playing" | "stuck" | "failed"; // off: loading or closed. stuck: asked to play, but nothing played. failed: only Spotify's own button works
 
 let state: MusicState = "off";
 const listeners = new Set<() => void>();

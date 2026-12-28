@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Music, X } from "lucide-react";
 import { MUSIC_TOGGLE, QUIET, music } from "@/lib/music";
 
 type Playback = { data: { isPaused: boolean; position: number } };
 type Controller = {
   play: () => void;
-  togglePlay: () => void;
+  pause: () => void;
+  resume: () => void;
   destroy: () => void;
-  addListener: (event: "ready" | "playback_update", cb: (e: Playback) => void) => void;
+  addListener: (event: "ready" | "playback_update" | "error", cb: (e: Playback) => void) => void;
 };
 type SpotifyApi = {
   createController: (el: HTMLElement, options: Record<string, string>, cb: (c: Controller) => void) => void;
@@ -19,6 +20,7 @@ declare global {
 }
 
 const API_TIMEOUT = 8000;
+const START_TIMEOUT = 7000;
 let api: Promise<SpotifyApi> | undefined;
 
 /* Spotify's own script. It can only be added once per page. */
@@ -38,21 +40,46 @@ function loadApi() {
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && t.matches("input, textarea, select");
 const silentKeys = ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"];
 
-/* Spotify's player in the corner. It tries to play as soon as it is ready. Browsers usually block sound
+/* Whether this browser lets the page make sound right now. Starting Spotify's player when it doesn't can leave it
+   stuck "playing" in silence, so ask first. A new AudioContext only runs when sound is allowed. */
+function soundCheck() {
+  const context = typeof AudioContext === "undefined" ? undefined : new AudioContext();
+  return {
+    allowed: () => navigator.userActivation?.hasBeenActive || context?.state === "running",
+    close: () => { if (context && context.state !== "closed") void context.close(); },
+  };
+}
+
+/* Spotify's player in the corner. It plays as soon as it is ready if the browser allows sound by then. Most wait
    until the visitor clicks, taps or presses a key, so the first of those starts it. Closing it stops the music. */
 export function PlaylistPlayer({ playlist }: { playlist: string }) {
   const [open, setOpen] = useState(true);
-  // Hidden at first: the bar in the opening screen starts the music. It shows once music plays, or Spotify fails.
+  // Hidden until Spotify is ready, or fails. After that its own play button is always within reach.
   const [shown, setShown] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<Controller>(undefined);
+  const started = useRef(false); // it has played, so it can be resumed
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const Icon = open ? X : Music;
+
+  /* Starts or resumes the music. If nothing plays after a while, the record says to use Spotify's own button. */
+  const start = useCallback(() => {
+    music.set("starting");
+    if (started.current) player.current?.resume();
+    else player.current?.play();
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      started.current = false;
+      music.set("stuck");
+      setShown(true);
+    }, START_TIMEOUT);
+  }, []);
 
   useEffect(() => {
     const box = host.current;
     if (!open || !box) return;
     let gone = false;
-    let ready = false;
+    const sound = soundCheck();
     let controller: Controller | undefined;
 
     const stopWaiting = () => {
@@ -62,8 +89,9 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
     const onGesture = (e: Event) => {
       if (e instanceof KeyboardEvent && (silentKeys.includes(e.key) || isTyping(e.target))) return;
       if (e.target instanceof Element && e.target.closest(`[${QUIET}]`)) return;
+      stopWaiting();
       // Before it is ready there is nothing to do: it plays by itself then, now that the visitor has clicked.
-      if (ready) controller?.play();
+      if (player.current) start();
     };
     document.addEventListener("click", onGesture);
     document.addEventListener("keydown", onGesture);
@@ -75,22 +103,28 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
         controller = c;
         if (gone) return c.destroy();
         c.addListener("ready", () => {
-          ready = true;
+          if (player.current) return;
           player.current = c;
-          music.set("paused");
-          c.play();
+          setShown(true);
+          if (sound.allowed()) start();
+          else music.set("paused");
+          sound.close();
         });
         c.addListener("playback_update", ({ data }) => {
           const playing = !data.isPaused && data.position > 0;
-          music.set(playing ? "playing" : "paused");
-          // It is really playing. From here on, pausing is up to the visitor.
-          if (!playing) return;
-          setShown(true);
+          // Updates without sound also come while it loads. Only one that follows music means it was paused.
+          if (!playing) return music.get() === "playing" ? music.set("paused") : undefined;
+          clearTimeout(timer.current);
+          started.current = true;
+          music.set("playing");
           stopWaiting();
         });
+        // Spotify skips to the next song by itself. If none of them plays, the timer in start() takes over.
+        c.addListener("error", () => { started.current = false; });
       });
     }).catch(() => {
       if (gone) return;
+      clearTimeout(timer.current);
       // Spotify's script is blocked or slow: show the plain player, which has its own play button.
       stopWaiting();
       music.set("failed");
@@ -104,19 +138,26 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
     return () => {
       gone = true;
       stopWaiting();
+      sound.close();
+      clearTimeout(timer.current);
+      started.current = false;
       controller?.destroy();
       player.current = undefined;
       music.set("off");
       box.replaceChildren();
     };
-  }, [open, playlist]);
+  }, [open, playlist, start]);
 
   // The record in the opening screen: play, pause, or bring the player back, which then plays by itself.
   useEffect(() => {
-    const onToggle = () => { setOpen(true); player.current?.togglePlay(); };
+    const onToggle = () => {
+      setOpen(true);
+      if (music.get() === "playing") player.current?.pause();
+      else if (music.get() !== "starting") start();
+    };
     window.addEventListener(MUSIC_TOGGLE, onToggle);
     return () => window.removeEventListener(MUSIC_TOGGLE, onToggle);
-  }, []);
+  }, [start]);
 
   return (
     <aside aria-label="Music" inert={!shown} className={`${shown ? "" : "opacity-0"} transition-opacity duration-500 fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5`}>
