@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="text-sm text-fg-3">404</p>
       <h1 className="mt-3 collage-title">This page doesn’t exist</h1>
       <p className="mt-3 text-fg-2">The link may be old or mistyped.</p>
-      <Link href="/" className="mt-8 justify-self-center rounded-full bg-espresso px-6 py-3 font-semibold text-cream">Back to the homepage</Link>
+      <Link href="/" className="mt-8 justify-self-center rounded-full bg-ink px-6 py-3 font-semibold text-cream">Back to the homepage</Link>
     </main>
   );
 }

@@ -122,15 +122,15 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
     <aside aria-label="Music" inert={!shown} className={`${shown ? "" : "opacity-0"} transition-opacity duration-500 fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5`}>
       {open && (
         <div id="playlist" role="group" aria-label="abruX’s playlist on Spotify" className="h-20 w-[min(calc(100vw-6rem),22rem)]">
-          <div ref={host} className="size-full overflow-hidden rounded-xl bg-espresso shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&_iframe]:block [&_iframe]:size-full" />
+          <div ref={host} className="size-full overflow-hidden rounded-xl bg-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&_iframe]:block [&_iframe]:size-full" />
         </div>
       )}
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={open ? "playlist" : undefined} {...{ [QUIET]: "" }}
-        className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-espresso p-2 pr-2 text-left text-cream shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-brown focus-visible:outline-gold sm:pr-5">
-        <span className="grid size-11 place-items-center rounded-xl bg-cream text-espresso"><Icon aria-hidden="true" className="size-5" strokeWidth={2.25} /></span>
+        className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-ink p-2 pr-2 text-left text-cream shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-coal focus-visible:outline-spark sm:pr-5">
+        <span className="grid size-11 place-items-center rounded-xl bg-cream text-ink"><Icon aria-hidden="true" className="size-5" strokeWidth={2.25} /></span>
         <span className="sr-only sm:not-sr-only">
           <span className="block font-semibold leading-tight">{open ? "Close" : "My playlist"}</span>
-          <span className="block text-sm leading-tight text-latte">{open ? "stops the music" : "on Spotify"}</span>
+          <span className="block text-sm leading-tight text-rose">{open ? "stops the music" : "on Spotify"}</span>
         </span>
       </button>
     </aside>

@@ -26,4 +26,20 @@ export const STICKERS = {
     "................", "................", "................", "DDDDDDDDDDDDDDDD", "DWWWWWWWWWWWWWWD", "DBWWWWWWWWWWWWBD", "DWBWWWWWWWWWWBWD", "DWWBWWWWWWWWBWWD",
     "DWWWBWWWWWWBWWWD", "DWWWWBWYYWBWWWWD", "DWWWWWYYYYWWWWWD", "DWWWWWWYYWWWWWWD", "DWWWWWWWWWWWWWWD", "DDDDDDDDDDDDDDDD", "................", "................",
   ],
+  folder: [
+    "................", "................", ".DDDDDD.........", "DBBBBBBD........", "DBBBBBBBDDDDDDD.", "DBBBBBBBBBBBBBBD", "DGGGGGGGGGGGGGGD", "DBBBBBBBBBBBBBBD",
+    "DBBBBBBBBBBBBBBD", "DBBBBBBBBBBBBBBD", "DBBBBBBBBBBBBBBD", "DBBBBBBBBBBBBBBD", "DCCCCCCCCCCCCCCD", ".DDDDDDDDDDDDDD.", "................", "................",
+  ],
+  camera: [
+    "................", "................", ".....DDDDDD.....", "....DEEEEEED....", ".DDDDDDDDDDDDDD.", "DBBBBBBBBBBBBYBD", "DEEEEDDDDDDEEEED", "DEEEDWWWWWWDEEED",
+    "DEEDWSSSSSSWDEED", "DEEDWSSWSSSWDEED", "DEEDWSSSSSSWDEED", "DEEEDWWWWWWDEEED", "DBBBBDDDDDDBBBBD", ".DDDDDDDDDDDDDD.", "................", "................",
+  ],
+  question: [
+    "...DDDDDDDDD....", "...DWWWWWWDDD...", "...DWWWWWWDWDD..", "...DWWWWWWDDDD..", "...DWWBBBBWWWD..", "...DWBBWWBBWWD..", "...DWWWWWBBWWD..", "...DWWWWBBWWWD..",
+    "...DWWWBBWWWWD..", "...DWWWBBWWWWD..", "...DWWWWWWWWWD..", "...DWWWBBWWWWD..", "...DWWWBBWWWWD..", "...DWWWWWWWWWD..", "...DDDDDDDDDDD..", "................",
+  ],
+  star: [
+    "................", ".......DD.......", "......DBBD......", "......DBBD......", ".....DBGBBD.....", "DDDDDDBGBBDDDDDD", "DBBBBBGGBBBBBBBD", ".DBGGGGBBBBBBBD.",
+    "..DBBBBBBBBBBD..", "...DBBBBBBBBD...", "...DBBBBBBBBD...", "..DBBBBCCBBBBD..", "..DBBCCDDCCBBD..", ".DBCCDD..DDCCBD.", ".DDDD......DDDD.", "................",
+  ],
 } as const;

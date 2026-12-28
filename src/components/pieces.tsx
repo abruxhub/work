@@ -13,7 +13,7 @@ export function Sparkle({ className = "" }: { className?: string }) {
 /* A rounded photo that lands when it is scrolled to. `framed` adds a pale edge, for photos that overlap. */
 export function Print({ photo, framed = false, className = "", imgClass = "aspect-[4/5]" }: { photo: Photo; framed?: boolean; className?: string; imgClass?: string }) {
   return (
-    <figure data-land className={`print-photo overflow-hidden rounded-2xl ${framed ? "bg-raised p-1.5 shadow-[0_18px_30px_-16px_rgb(58_36_24/0.55)]" : ""} ${className}`}>
+    <figure data-land className={`print-photo overflow-hidden rounded-2xl ${framed ? "bg-raised p-1.5 shadow-[0_18px_30px_-16px_rgb(20_14_15/0.55)]" : ""} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.src} alt={photo.alt} className={`w-full object-cover ${framed ? "rounded-[0.65rem]" : ""} ${imgClass}`} />
     </figure>
@@ -67,7 +67,7 @@ export function Beads({ word, className = "" }: { word: string; className?: stri
 /* Three little gold pixel stars. */
 export function Stars({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={`pointer-events-none block h-16 w-20 text-gold drop-shadow-[0_2px_1px_rgb(58_36_24/0.35)] ${className}`}>
+    <span aria-hidden="true" className={`pointer-events-none block h-16 w-20 text-spark drop-shadow-[0_2px_1px_rgb(20_14_15/0.35)] ${className}`}>
       <Sparkle className="twinkle absolute top-3 left-0 size-8" />
       <Sparkle className="twinkle absolute top-0 left-12 size-5 [animation-delay:1.1s]" />
       <Sparkle className="absolute top-12 left-9 size-4" />
@@ -78,7 +78,7 @@ export function Stars({ className = "" }: { className?: string }) {
 /* Rounded bubble with a few small facts. */
 export function Bubble({ facts, className = "" }: { facts: { label: string; value: React.ReactNode }[]; className?: string }) {
   return (
-    <ul className={`flex w-max gap-6 rounded-full bg-raised px-6 py-2 text-espresso whitespace-nowrap shadow-[0_12px_22px_-14px_rgb(58_36_24/0.6)] ${className}`}>
+    <ul className={`flex w-max gap-6 rounded-full bg-raised px-6 py-2 text-ink whitespace-nowrap shadow-[0_12px_22px_-14px_rgb(20_14_15/0.6)] ${className}`}>
       {facts.map((f) => (
         <li key={f.label} className="text-center">
           <span className="block text-xs font-medium text-fg-2">{f.label}</span>

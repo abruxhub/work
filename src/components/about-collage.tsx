@@ -13,9 +13,9 @@ export function AboutCollage({ text, photo, stats, links }: { text: string; phot
   const pills = [stats.slice(0, 2), stats.slice(2)];
 
   return (
-    <div data-drag-area className="relative isolate overflow-hidden rounded-[2rem] bg-tan px-5 pt-6 sm:px-10 sm:pt-7 lg:grid lg:grid-cols-[1fr_18rem_1fr] lg:gap-x-6">
+    <div data-drag-area className="relative isolate overflow-hidden rounded-[2rem] bg-blush px-5 pt-6 sm:px-10 sm:pt-7 lg:grid lg:grid-cols-[1fr_18rem_1fr] lg:gap-x-6">
       <Stars className="absolute! top-4 left-4 lg:top-6 lg:left-8" />
-      <Sparkle className="absolute right-6 bottom-9 size-6 text-gold drop-shadow-[0_2px_1px_rgb(58_36_24/0.35)]" />
+      <Sparkle className="absolute right-6 bottom-9 size-6 text-spark drop-shadow-[0_2px_1px_rgb(20_14_15/0.35)]" />
 
       <h2 id="about-h" className="collage-title text-[clamp(3.75rem,7.5vw,6.25rem)] text-center lg:col-[1/4] lg:row-start-1 lg:grid lg:grid-cols-[1fr_16rem_1fr]">
         <span className="lg:text-right"><span className="collage-cap">A</span>bout</span>{" "}
@@ -38,7 +38,7 @@ export function AboutCollage({ text, photo, stats, links }: { text: string; phot
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} rel="me noopener" target="_blank" className="group inline-flex items-center gap-2 font-medium">
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg border-2 border-espresso text-sm font-bold transition-colors group-hover:bg-espresso group-hover:text-cream">{l.label === "Instagram" ? "IG" : l.label === "LinkedIn" ? "in" : l.label}</span>
+                <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg border-2 border-ink text-sm font-bold transition-colors group-hover:bg-ink group-hover:text-cream">{l.label === "Instagram" ? "IG" : l.label === "LinkedIn" ? "in" : l.label}</span>
                 <span className="underline-offset-4 group-hover:underline">{l.label === "LinkedIn" ? l.label : <><span className="sr-only">{l.label}: </span>{handle(l.href)}</>}</span>
               </a>
             </li>
@@ -48,7 +48,7 @@ export function AboutCollage({ text, photo, stats, links }: { text: string; phot
 
       <div className="relative z-10 grid content-end justify-items-start gap-4 py-6 lg:col-start-3 lg:row-start-2 lg:pt-3 lg:pb-7">
         <p className="text-lg leading-snug text-fg-2">{text}</p>
-        <a href="#contact" className="rounded-full bg-espresso px-5 py-2.5 font-semibold text-cream transition-colors hover:bg-cocoa">Get in touch</a>
+        <a href="#contact" className="rounded-full bg-ink px-5 py-2.5 font-semibold text-cream transition-colors hover:bg-red">Get in touch</a>
       </div>
 
       <div aria-hidden="true" className="hidden lg:contents">

@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 export type Rgb = number[];
 export const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-/* Browns from dark to pale, shared by both landscapes. */
-export const PALETTE = ["#3a2418", "#4a2c1d", "#6b4430", "#8a5a3c", "#b8895a", "#c9a882", "#e4d3b4", "#faf4e8"].map(rgb);
+/* Black through red to cream, shared by both scenes. The first is --color-ink and the second --color-coal. */
+export const PALETTE = ["#141011", "#1f1416", "#5c0f1b", "#9c1526", "#d42a38", "#ec8577", "#f5cdb8", "#fbf3e4"].map(rgb);
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /** Rounds a shade up or down by a fixed pattern, so shades in between show as a mix of pixels. */

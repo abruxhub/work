@@ -46,7 +46,7 @@ export function Intro() {
         {"abru".split("").map((l) => <span key={l} className="intro-letter">{l}</span>)}
         <span className="intro-aim">{[0, 1, 2, 3].map((i) => <i key={i} style={{ "--turn": `${i * 90}deg` } as React.CSSProperties} />)}</span>
       </div>
-      <button type="button" className="absolute right-5 bottom-5 rounded-full px-5 py-3 font-semibold text-fg-2 hover:text-espresso">Skip</button>
+      <button type="button" className="absolute right-5 bottom-5 rounded-full px-5 py-3 font-semibold text-fg-2 hover:text-ink">Skip</button>
     </div>
   );
 }

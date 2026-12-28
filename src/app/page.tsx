@@ -28,8 +28,8 @@ const jsonLd = {
 const socialShort: Record<string, string> = { X: "X", Instagram: "IG", LinkedIn: "in" };
 
 const btn = "inline-block rounded-full px-6 py-3 text-base font-semibold transition-colors";
-const btnGhost = `${btn} border border-cream/50 text-cream hover:border-cream hover:bg-cream hover:text-espresso`;
-const stackTone = ["bg-raised", "bg-tan", "bg-latte"];
+const btnGhost = `${btn} border border-cream/50 text-cream hover:border-cream hover:bg-cream hover:text-ink`;
+const stackTone = ["bg-raised", "bg-blush", "bg-rose"];
 const cardTitle = "font-serif text-[1.7rem] leading-none tracking-[-0.02em]";
 
 export default function Home() {
@@ -44,42 +44,48 @@ export default function Home() {
   const filmPhotos = [handsPhoto, eventPhotos[3], headsetPhoto, eventPhotos[5], portraitPhoto, eventPhotos[2], jerseyPhoto, eventPhotos[0], eventPhotos[6]].filter(Boolean);
   const ig = site.links.find((l) => l.label === "Instagram");
   const edu = education[0];
-  const landingCards = [
-    { icon: "gamepad", title: "What I do", text: "Teams, events, broadcasts and localization.", link: "See how I can help", href: "#offer" },
-    { icon: "mouse", title: "Work log", text: `${credits.length} jobs, from pro VALORANT to running events.`, link: "See my work", href: "#work" },
-    { icon: "letter", title: "Work with me", text: "Planning an event or a broadcast?", link: "Write to me", href: "#contact" },
+  const latest = credits.filter((c) => c.photos).sort((a, b) => b.sort - a.sort)[0];
+  const icons = [
+    { icon: "gamepad", label: "What I do", href: "#offer" },
+    { icon: "folder", label: "Work log", href: "#work" },
+    { icon: "star", label: "Skills", href: "#skills" },
+    { icon: "camera", label: "Photos", href: "#photos" },
+    { icon: "question", label: "FAQ", href: "#faq" },
+    { icon: "letter", label: "Contact", href: "#contact" },
+    { icon: "flag", label: "About", href: "#about" },
+    { icon: "guanaco", label: "Guanaco", href: "#sunset" },
   ] as const;
 
   return (
     <>
       <Intro />
       {/* Header: name left, links and CTA right, on cream */}
-      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-espresso backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 text-ink backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
-          <a href="#top" className="display text-2xl">abru<span className="text-wine">X</span></a>
+          <a href="#top" className="display text-2xl">abru<span className="text-red">X</span></a>
           <div className="flex items-center gap-7">
             <ul className="hidden items-center gap-7 text-[0.95rem] font-medium md:flex">
               {[["About", "#about"], ["Work", "#work"], ["Services", "#offer"], ["FAQ", "#faq"]].map(([t, h]) => (
-                <li key={h}><a className="py-2 transition-colors hover:text-wine" href={h}>{t}</a></li>
+                <li key={h}><a className="py-2 transition-colors hover:text-red" href={h}>{t}</a></li>
               ))}
             </ul>
             <ul className="hidden items-center gap-4 sm:flex">
               {site.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="py-2 text-[0.95rem] font-medium text-fg-2 transition-colors hover:text-wine">
+                  <a href={l.href} rel="me noopener" target="_blank" aria-label={l.label} className="py-2 text-[0.95rem] font-medium text-fg-2 transition-colors hover:text-red">
                     {socialShort[l.label] ?? l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="rounded-full bg-espresso px-4 py-2 text-sm font-semibold whitespace-nowrap text-cream transition-colors hover:bg-cocoa">Work with me</a>
+            <a href="#contact" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold whitespace-nowrap text-cream transition-colors hover:bg-red">Work with me</a>
           </div>
         </nav>
       </header>
 
       <main id="main" className="overflow-x-clip">
         {/* 1. Opening screen */}
-        <Hero name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroCutout} cards={landingCards} playlist={playlist} />
+        <Hero name={site.name} role={site.role} worked={["NACE", "Bungie", "Fragadelphia", "ShindeN"]} photo={heroCutout} highlights={highlights} latest={latest} icons={icons} playlist={playlist} />
 
         {/* 2. About */}
         <section id="about" aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
@@ -87,12 +93,12 @@ export default function Home() {
         </section>
 
         {/* 3. Marquee: companies and brands */}
-        <section aria-labelledby="brands-h" className="overflow-hidden bg-espresso py-4 text-cream">
+        <section aria-labelledby="brands-h" className="overflow-hidden bg-ink py-4 text-cream">
           <h2 id="brands-h" className="sr-only">Companies and brands I’ve worked with</h2>
           <ul className="marquee flex w-max items-center">
             {[0, 1].flatMap((r) => brands.map((b) => (
               <li key={`${r}-${b}`} aria-hidden={r > 0 || undefined} className="flex items-center gap-8 pr-8 font-serif text-2xl whitespace-nowrap">
-                {b}<Sparkle className="size-4 text-gold" />
+                {b}<Sparkle className="size-4 text-spark" />
               </li>
             )))}
           </ul>
@@ -100,7 +106,7 @@ export default function Home() {
 
         {/* 4. Photos you can move + accordion */}
         <section id="offer" aria-labelledby="offer-h" className="grid lg:grid-cols-2">
-          <div data-drag-area className="relative isolate grid min-h-[24rem] place-items-center overflow-hidden bg-latte p-8">
+          <div data-drag-area className="relative isolate grid min-h-[24rem] place-items-center overflow-hidden bg-red p-8 text-cream">
             {[
               [eventPhotos[4], "top-8 left-[6%] -rotate-6"],
               [eventPhotos[6], "top-10 right-[6%] rotate-3"],
@@ -117,14 +123,14 @@ export default function Home() {
           <div className="bg-raised px-5 py-4 sm:px-10 lg:py-6">
             {accordion.map((a, i) => (
               <details key={a.title} className="group border-b border-line last:border-b-0" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-2.5 transition-colors hover:text-wine [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-baseline gap-4"><span aria-hidden="true" className="w-9 font-serif text-3xl leading-none text-wine">0{i + 1}.</span><span className={cardTitle}>{a.title}</span></span>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-2.5 transition-colors hover:text-red [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-baseline gap-4"><span aria-hidden="true" className="w-9 font-serif text-3xl leading-none text-red">0{i + 1}.</span><span className={cardTitle}>{a.title}</span></span>
                   <Plus aria-hidden="true" className="size-6 shrink-0 transition-transform group-open:rotate-45" strokeWidth={1.75} />
                 </summary>
                 <div className="pb-5">
                   {a.body && <p className="mb-3 max-w-prose text-base leading-relaxed text-fg-2">{a.body}</p>}
                   <ul className="flex flex-wrap gap-2">
-                    {a.items.map((it) => <li key={it} className="rounded-full bg-parchment px-3.5 py-1.5 text-sm font-medium">{it}</li>)}
+                    {a.items.map((it) => <li key={it} className="rounded-full bg-sand px-3.5 py-1.5 text-sm font-medium">{it}</li>)}
                   </ul>
                 </div>
               </details>
@@ -133,7 +139,7 @@ export default function Home() {
         </section>
 
         {/* 5. Highlights: a grid, or a row to swipe on phones */}
-        <section id="highlights" aria-labelledby="highlights-h" className="overflow-x-clip bg-espresso">
+        <section id="highlights" aria-labelledby="highlights-h" className="overflow-x-clip bg-ink">
           <div className="mx-auto max-w-6xl py-12 sm:px-6 sm:py-16">
             <div className="relative px-5 text-cream sm:px-0">
               <Title id="highlights-h">Highlights</Title>
@@ -189,7 +195,7 @@ export default function Home() {
                 <li key={group.title} className="grid grid-cols-[7rem_1fr] gap-4 sm:block">
                   {photo && <Print photo={photo} imgClass="aspect-square sm:aspect-[2/1]" />}
                   <div>
-                    <h3 className={`flex items-center gap-3 sm:mt-3 ${cardTitle}`}><span aria-hidden="true" className="grid size-10 place-items-center rounded-lg bg-latte pr-1 font-pinyon text-3xl">{i + 1}</span><span className="block first-letter:uppercase">{group.title}</span></h3>
+                    <h3 className={`flex items-center gap-3 sm:mt-3 ${cardTitle}`}><span aria-hidden="true" className="grid size-10 place-items-center rounded-lg bg-rose pr-1 font-pinyon text-3xl">{i + 1}</span><span className="block first-letter:uppercase">{group.title}</span></h3>
                     <ul className="mt-1 text-[0.95rem] leading-snug text-fg-2">{group.items.map((it) => <li key={it}>{it}</li>)}</ul>
                   </div>
                 </li>
@@ -199,15 +205,15 @@ export default function Home() {
         </section>
 
         {/* 8. Film strip */}
-        <section aria-label="Photos" className="overflow-hidden">
+        <section id="photos" aria-label="Photos" className="overflow-hidden">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
-            <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="inline-flex items-center gap-3 font-serif text-3xl hover:text-wine">@abruxmo<Sparkle className="size-5 text-gold" /></a>
+            <a href={ig?.href ?? "#"} rel="me noopener" target="_blank" className="inline-flex items-center gap-3 font-serif text-3xl hover:text-red">@abruxmo<Sparkle className="size-5 text-spark" /></a>
           </div>
           <FilmStrip photos={filmPhotos} />
         </section>
 
         {/* 9. Contact */}
-        <section id="contact" aria-labelledby="contact-h" className="bg-cocoa text-cream">
+        <section id="contact" aria-labelledby="contact-h" className="bg-red text-cream">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
             <div className="relative">
               <Title id="contact-h" script={[0, 1]}>Let’s work together.</Title>
@@ -221,14 +227,14 @@ export default function Home() {
               <div aria-hidden="true" className="absolute bottom-0 left-4 hidden w-24 -rotate-6 lg:block"><Gear id="gamepad" /></div>
               <div className="absolute right-4 -bottom-16 hidden h-60 overflow-hidden lg:block"><Cutout photo={contactCutout} className="w-52" /></div>
             </div>
-            <div className="relative rounded-3xl bg-raised p-5 text-espresso sm:p-7">
+            <div className="relative rounded-3xl bg-raised p-5 text-ink sm:p-7">
               <ContactForm />
             </div>
           </div>
         </section>
 
         {/* 10. FAQ (last) */}
-        <section id="faq" aria-labelledby="faq-h" className="on-dark bg-brown">
+        <section id="faq" aria-labelledby="faq-h" className="on-dark bg-coal">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.6fr]">
             <div className="relative">
               <Title id="faq-h" script={[]}>FAQ</Title>
@@ -250,13 +256,13 @@ export default function Home() {
       </main>
       <Entrances />
 
-      {/* Footer: carries on from the FAQ's brown into a pixel sunset */}
-      <footer className="on-dark bg-brown">
+      {/* Footer: carries on from the FAQ's black into a pixel sunset */}
+      <footer className="on-dark bg-coal">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 pt-6 pb-4 sm:px-6">
           <p className="font-medium">{site.location}</p>
           <ul className="flex gap-6">
             {site.links.map((l) => (
-              <li key={l.href}><a href={l.href} rel="me noopener" target="_blank" className="py-2 font-medium transition-colors hover:text-latte">{l.label}</a></li>
+              <li key={l.href}><a href={l.href} rel="me noopener" target="_blank" className="py-2 font-medium transition-colors hover:text-rose">{l.label}</a></li>
             ))}
           </ul>
           <p className="text-fg-2">© {new Date().getFullYear()} {site.name} · <a href="/privacy" className="py-2 hover:text-cream">Privacy</a></p>

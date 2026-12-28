@@ -24,7 +24,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
     .sort((a, b) => b.sort - a.sort);
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${active ? "border-espresso bg-espresso text-cream" : "border-line hover:border-espresso"}`;
+    `rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${active ? "border-ink bg-ink text-cream" : "border-line hover:border-ink"}`;
 
   return (
     <div>
@@ -45,7 +45,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
           {rows.map((c) => (
             <li key={`${c.title}-${c.role}`} className={`grid grid-cols-[1fr_auto] gap-y-1 border-b border-line py-2.5 md:items-center ${cols}`}>
               <span className="text-sm text-fg-3">{c.date}</span>
-              <span className="md:order-last"><span className="inline-block rounded-full bg-parchment px-3 py-0.5 text-xs font-bold text-cocoa">{c.tag}</span></span>
+              <span className="md:order-last"><span className="inline-block rounded-full bg-sand px-3 py-0.5 text-xs font-bold text-red">{c.tag}</span></span>
               <div className="col-span-2 md:col-span-1">
                 <p className="leading-snug font-semibold">{c.title}</p>
                 <p className="text-sm leading-snug text-fg-2">{c.role}</p>
@@ -57,7 +57,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
                     <button type="button" aria-label={`See bigger: ${p.alt}`} className="block w-full cursor-pointer overflow-hidden rounded-lg"
                       onClick={() => { setPhoto(p); box.current?.showModal(); }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.src} alt="" loading="lazy" className={`aspect-[4/3] w-full ${p.whole ? "bg-espresso object-contain" : "object-cover"} transition-transform hover:scale-110`} />
+                      <img src={p.src} alt="" loading="lazy" className={`aspect-[4/3] w-full ${p.whole ? "bg-ink object-contain" : "object-cover"} transition-transform hover:scale-110`} />
                     </button>
                   </li>
                 ))}
@@ -71,7 +71,7 @@ export function WorkLog({ credits, categories }: { credits: Credit[]; categories
       <dialog ref={box} aria-label="Photo" className="photo-box" onClick={() => box.current?.close()}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {photo && <img src={photo.src} alt={photo.alt} />}
-        <button type="button" className="mx-auto mt-3 block rounded-full bg-cream px-5 py-2 font-semibold text-espresso">Close</button>
+        <button type="button" className="mx-auto mt-3 block rounded-full bg-cream px-5 py-2 font-semibold text-ink">Close</button>
       </dialog>
     </div>
   );

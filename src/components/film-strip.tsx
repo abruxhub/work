@@ -68,7 +68,7 @@ export function FilmStrip({ photos }: { photos: Photo[] }) {
   }, []);
 
   return (
-    <div ref={ref} tabIndex={0} role="group" aria-label="Film strip of photos" className="film mt-3 overflow-x-auto bg-espresso select-none">
+    <div ref={ref} tabIndex={0} role="group" aria-label="Film strip of photos" className="film mt-3 overflow-x-auto bg-ink select-none">
       <div className="w-max py-2">
         <div aria-hidden="true" className="film-holes" />
         <ul className="flex py-2">

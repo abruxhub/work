@@ -41,8 +41,9 @@ export function Entrances() {
 let topZ = 20;
 
 /* Lets a mouse pick the child up and move it inside the nearest [data-drag-area].
-   Touch is left alone, so a finger on a photo still scrolls the page. */
-export function Draggable({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+   Touch is left alone, so a finger on a photo still scrolls the page.
+   With a [data-grip] inside, only that part picks it up, so links and buttons in the rest keep working. */
+export function Draggable({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -56,6 +57,7 @@ export function Draggable({ children, className = "" }: { children: React.ReactN
 
     const down = (e: PointerEvent) => {
       if (e.pointerType === "touch" || e.button !== 0) return;
+      if (el.querySelector("[data-grip]") && !(e.target as Element).closest("[data-grip]")) return;
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       from = { px: e.clientX, py: e.clientY, x, y, box: el.getBoundingClientRect(), area: area.getBoundingClientRect() };
@@ -95,7 +97,7 @@ export function Draggable({ children, className = "" }: { children: React.ReactN
     };
   }, []);
 
-  return <div ref={ref} className={`draggable ${className}`}>{children}</div>;
+  return <div ref={ref} style={style} className={`draggable ${className}`}>{children}</div>;
 }
 
 /* Counts up to the number in `value` ("1.6K") the first time it is seen. The final text is what's in the HTML. */

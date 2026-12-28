@@ -34,7 +34,7 @@ function paint(w: number, h: number): Scene {
   const set = (x: number, y: number, c: number) => { if (x >= 0 && x < w && y >= 0 && y < h) base[y * w + x] = c; };
   const tone = (x: number, y: number, v: number) => set(x, y, dither(x, y, v));
 
-  // Sky, from the brown of the section above down to a pale horizon, and the water under it.
+  // Sky, from the black of the section above down to a pale horizon, and the water under it.
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     if (y < horizon) {
       const d = Math.hypot(x - sun.x, y - sun.y);
