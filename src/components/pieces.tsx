@@ -64,7 +64,7 @@ export function Beads({ word, className = "" }: { word: string; className?: stri
   );
 }
 
-/* Three little gold pixel stars. */
+/* Three little red pixel stars. */
 export function Stars({ className = "" }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`pointer-events-none block h-16 w-20 text-spark drop-shadow-[0_2px_1px_rgb(20_14_15/0.35)] ${className}`}>
