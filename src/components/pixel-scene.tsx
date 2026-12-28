@@ -1,14 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { PALETTE, PixelCanvas, dither, flip, hash, mix } from "@/components/pixel-canvas";
+import { CONDOR, FLAMINGO, GRAZING, GUANACO, YOUNG } from "@/lib/sprites";
 
 /* Pixel landscape at the foot of the page, all Argentina and mostly the north: the striped hills of
    Jujuy, cardón cacti, an adobe chapel, guanacos, condors and flamingos on a salt lagoon, with the
    snowy Andes far off on the left. Drawn in code on a small canvas, scaled up. */
-
-const PALETTE = ["#3a2418", "#4a2c1d", "#6b4430", "#8a5a3c", "#b8895a", "#c9a882", "#e4d3b4", "#faf4e8"]
-  .map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 // Snowy Andes: distance from the left, height above the horizon.
 const ANDES = [[-40, 18], [0, 24], [14, 30], [24, 26], [33, 37], [39, 34], [47, 50], [52, 55], [57, 52], [62, 40], [68, 44], [73, 34], [82, 38], [92, 27], [108, 20], [126, 13], [150, 6], [175, 0]];
@@ -18,13 +15,6 @@ const STRIPES = [6, 4, 7, 3, 5, 2, 6, 3];
 // Cardones on the right bank: distance from the right edge, height.
 const CARDONES = [[10, 30], [27, 40], [47, 25], [66, 33], [88, 19]];
 
-const GUANACO = ["...........#.#.", "...........###.", "...........####", "...........##..", "...........##..", "...........##..", "..########.##..", ".############..", ".############..", ".###########...", ".##.......##...", ".#.#.....#.#...", ".#.#.....#.#...", ".#.#.....#.#...", ".#.#.....#.#..."];
-const GRAZING = ["..########......", ".###########....", ".############...", ".###########.#..", ".##.......##.#..", ".#.#.....#.#..#.", ".#.#.....#.#.###", ".#.#.....#.#.##.", ".#.#.....#.#...."];
-const YOUNG = [".......#.#", ".......###", ".......##.", ".#####.#..", "########..", ".######...", ".#...#....", ".#...#....", ".#...#...."];
-const CONDOR = [["##.........##", ".####...####.", "...#######...", "......#......"], ["...#.....#...", "..###...###..", ".###########.", "......#......"]];
-const FLAMINGO = [["...##.", "...#.#", "...#..", ".###..", "####..", ".##...", "..#...", "..#...", "..#..."], ["......", "......", ".####.", "####.#", ".##..#", "..#..#", "..#.##", "..#...", "..#..."]];
-
-const flip = (rows: readonly string[]) => rows.map((r) => [...r].reverse().join(""));
 /* Height of an outline at u, straight lines between its points. */
 const outline = (points: number[][], u: number) => {
   const i = points.findIndex(([px]) => px > u);
@@ -32,8 +22,6 @@ const outline = (points: number[][], u: number) => {
   const [x0, y0] = points[i - 1], [x1, y1] = points[i];
   return y0 + (y1 - y0) * ((u - x0) / (x1 - x0));
 };
-const hash = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
-const mix = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t));
 
 type Scene = { w: number; h: number; ground: (x: number) => number; horizon: number; sun: { x: number; y: number; r: number }; base: Uint8Array };
 
@@ -41,12 +29,12 @@ function paint(w: number, h: number): Scene {
   const base = new Uint8Array(w * h);
   const horizon = Math.round(h * 0.68);
   const s = Math.max(0.5, Math.min(1.5, w / 320));
-  const sv = Math.max(0.75, Math.min(1.15, s));
+  const sv = Math.max(0.7, Math.min(0.85, s));
   const sun = { x: Math.round(w * 0.56), y: horizon - 20, r: Math.round(12 * sv) };
   const set = (x: number, y: number, c: number) => { if (x >= 0 && x < w && y >= 0 && y < h) base[y * w + x] = c; };
-  const tone = (x: number, y: number, v: number) => set(x, y, Math.max(0, Math.min(7, Math.floor(v + (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16))));
+  const tone = (x: number, y: number, v: number) => set(x, y, dither(x, y, v));
 
-  // Sky, from the brown of the section above down to a pale horizon, and the water under it.
+  // Sky, from the black of the section above down to a pale horizon, and the water under it.
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     if (y < horizon) {
       const d = Math.hypot(x - sun.x, y - sun.y);
@@ -147,7 +135,7 @@ function paint(w: number, h: number): Scene {
   return { w, h, ground: top, horizon, sun, base };
 }
 
-function frame(ctx: CanvasRenderingContext2D, scene: Scene, image: ImageData, t: number) {
+function frame(scene: Scene, image: ImageData, t: number) {
   const { w, h, ground, horizon, sun, base } = scene;
   const g = base.slice();
   const set = (x: number, y: number, c: number) => { if (x >= 0 && x < w && y >= 0 && y < h) g[y * w + x] = c; };
@@ -166,8 +154,8 @@ function frame(ctx: CanvasRenderingContext2D, scene: Scene, image: ImageData, t:
     }
   }
   // Flamingos wading, dipping their heads now and then
-  for (let i = 0; i < (w > 200 ? 6 : 3); i++) {
-    const x = Math.round(w * (w > 200 ? 0.36 : 0.3) + (i * 8 + hash(i + 40) * 5) * Math.max(1, Math.min(1.4, w / 320)));
+  for (let i = 0; i < (w > 260 ? 6 : 3); i++) {
+    const x = Math.round(w * (w > 260 ? 0.36 : 0.3) + (i * 8 + hash(i + 40) * 5) * Math.max(1, Math.min(1.4, w / 320)));
     const y = horizon + 3 + Math.round(hash(i + 50) * 9);
     const pose = FLAMINGO[Math.sin(t * 0.5 + i * 2.1) > 0.35 ? 1 : 0];
     sprite(i % 3 ? pose : flip(pose), x, y, 7);
@@ -177,7 +165,7 @@ function frame(ctx: CanvasRenderingContext2D, scene: Scene, image: ImageData, t:
   const herd = (x: number, rows: readonly string[]) => sprite(rows, x, ground(x + 6) - rows.length + 3, 0);
   herd(Math.round(w * 0.17), Math.sin(t * 0.35) > 0.2 ? GRAZING : GUANACO);
   herd(Math.round(w * 0.17) - 14, YOUNG);
-  if (w > 200) {
+  if (w > 260) {
     herd(Math.round(w * 0.055), flip(GUANACO));
     herd(Math.round(w * 0.255), Math.sin(t * 0.28 + 2.5) > 0.5 ? GRAZING : GUANACO);
   }
@@ -191,49 +179,11 @@ function frame(ctx: CanvasRenderingContext2D, scene: Scene, image: ImageData, t:
     const c = PALETTE[g[i]];
     image.data[i * 4] = c[0]; image.data[i * 4 + 1] = c[1]; image.data[i * 4 + 2] = c[2]; image.data[i * 4 + 3] = 255;
   }
-  ctx.putImageData(image, 0, 0);
 }
 
 export function PixelScene() {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let scene: Scene | null = null, image: ImageData | null = null, raf = 0, last = 0, seen = false;
-
-    const draw = (ms: number) => { if (scene && image) frame(ctx, scene, image, ms / 1000 + 14); };
-    const build = () => {
-      const cell = canvas.clientWidth < 640 ? 3 : 4;
-      const w = Math.ceil(canvas.clientWidth / cell), h = Math.round(canvas.clientHeight / cell);
-      if (!w || !h || (scene && scene.w === w && scene.h === h)) return;
-      canvas.width = w;
-      canvas.height = h;
-      scene = paint(w, h);
-      image = ctx.createImageData(w, h);
-      draw(last);
-    };
-    // 12 frames a second is plenty for pixels this big.
-    const tick = (ms: number) => {
-      if (ms - last > 82) { last = ms; draw(ms); }
-      raf = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (seen && !still) raf = requestAnimationFrame(tick);
-    });
-    const ro = new ResizeObserver(build);
-    build();
-    ro.observe(canvas);
-    io.observe(canvas);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
-  }, []);
-
   return (
-    <canvas ref={ref} role="img" aria-label="Pixel art sunset in northern Argentina: guanacos on the bank, flamingos in a lagoon, an adobe chapel, cardón cacti and the striped hills of Jujuy, with condors above and the snowy Andes behind"
-      className="block h-[21rem] w-full sm:h-[33rem] [image-rendering:pixelated]" />
+    <PixelCanvas paint={paint} frame={frame} className="h-52 w-full sm:h-80"
+      label="Pixel art sunset in northern Argentina: guanacos on the bank, flamingos in a lagoon, an adobe chapel, cardón cacti and the striped hills of Jujuy, with condors above and the snowy Andes behind" />
   );
 }

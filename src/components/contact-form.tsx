@@ -7,12 +7,12 @@ import type { ContactState } from "@/lib/contact";
 const initial: ContactState = { status: "idle" };
 
 const field =
-  "w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-lg text-fg placeholder:text-fg-3 transition-colors hover:border-fg-3 focus:border-accent focus:outline-none aria-[invalid=true]:border-cocoa";
+  "w-full rounded-xl border border-line bg-cream/60 px-4 py-2.5 text-base text-fg placeholder:text-fg-3 transition-colors hover:border-fg-3 focus:border-accent focus:outline-none aria-[invalid=true]:border-red";
 
 function Err({ id, msgs }: { id: string; msgs?: string[] }) {
   if (!msgs?.length) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm text-cocoa">
+    <p id={id} className="mt-1.5 text-sm text-red">
       {msgs[0]}
     </p>
   );
@@ -31,8 +31,8 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="grid gap-7">
-      <div className="grid gap-7 sm:grid-cols-2">
+    <form action={action} noValidate className="grid gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block font-semibold leading-none">Name</label>
           <input id="name" name="name" autoComplete="name" required className={field}
@@ -58,7 +58,7 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="message" className="mb-2 block font-semibold leading-none">Message</label>
-        <textarea id="message" name="message" rows={5} required className={field}
+        <textarea id="message" name="message" rows={3} required className={field}
           aria-invalid={!!fe.message} aria-describedby={fe.message ? "message-err" : undefined} />
         <Err id="message-err" msgs={fe.message} />
       </div>
@@ -69,10 +69,10 @@ export function ContactForm() {
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending}
-          className="rounded-full bg-espresso px-7 py-3 text-base font-semibold text-cream transition-[background-color,transform] hover:bg-cocoa active:scale-[0.98] disabled:opacity-60">
+          className="rounded-full bg-ink px-7 py-3 text-base font-semibold text-cream transition-[background-color,transform] hover:bg-red active:scale-[0.98] disabled:opacity-60">
           {pending ? "Sending…" : "Send message"}
         </button>
-        <p role="status" className="text-sm text-cocoa">
+        <p role="status" className="text-sm text-red">
           {state.status === "error" ? state.message : ""}
         </p>
       </div>

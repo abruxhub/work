@@ -8,14 +8,14 @@ export const contentType = "image/png";
 export default function OG() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#6b4430", color: "#f4ead6", padding: 72, fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#eadcc6" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#b8895a" }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#141011", color: "#f7efe0", padding: 72, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#e6dccd" }}>
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#b4202f" }} />
           {site.handle}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 36, color: "#eadcc6" }}>{`${site.role} · ES · EN · PT`}</div>
+          <div style={{ fontSize: 36, color: "#e6dccd" }}>{`${site.role} · ES · EN · PT`}</div>
         </div>
       </div>
     ),

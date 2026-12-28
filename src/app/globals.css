@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
-/* Cream and brown. */
+/* Cream, black and red. */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-script: "Dancing Script", "Brush Script MT", cursive;
 
-  --color-cocoa: #6b4430;
-  --color-wine: #8a5a3c;
-  --color-brown: #4a2c1d;
-  --color-espresso: #3a2418;
-  --color-cream: #f4ead6;
-  --color-parchment: #ebdcc0;
-  --color-gold: #b8895a;
-  --color-tan: #e4d3b4;
-  --color-latte: #c9a882;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-pixel: "Jersey 10", var(--font-sans);
+  --font-pinyon: "Pinyon Script", cursive;
+
+  --color-ink: #141011;
+  --color-coal: #1f1416;
+  --color-red: #7d0f1c;
+  --color-spark: #b4202f;
+  --color-cream: #f7efe0;
+  --color-raised: #fdf8ee;
+  --color-sand: #efe4d2;
+  --color-blush: #f0d8cb;
+  --color-rose: #dba396;
 
   /* Text roles for light (cream) surfaces; .on-dark flips them. */
-  --color-bg: #f4ead6;
-  --color-fg: #3a2418;
-  --color-fg-2: #5a4030;
-  --color-fg-3: #8a6e58;
-  --color-line: rgb(58 36 24 / 0.28);
-  --color-raised: #faf4e8;
-  --color-ink: #3a2418;
-  --color-accent: #6b4430;
+  --color-bg: #f7efe0;
+  --color-fg: #141011;
+  --color-fg-2: #4a3f40;
+  --color-fg-3: #766667;
+  --color-line: rgb(20 14 15 / 0.24);
+  --color-accent: #7d0f1c;
 }
 
 .on-dark {
-  --color-fg: #f4ead6;
-  --color-fg-2: #eadcc6;
-  --color-fg-3: #cbb398;
-  --color-line: rgb(244 234 214 / 0.35);
-  --color-accent: #f4ead6;
+  --color-fg: #f7efe0;
+  --color-fg-2: #e6dccd;
+  --color-fg-3: #b9ada2;
+  --color-line: rgb(247 239 224 / 0.3);
+  --color-accent: #f7efe0;
   color: var(--color-fg);
 }
 
@@ -54,12 +55,17 @@ body {
   line-height: 0.96;
 }
 
-/* Warm light falling across the dark hero. */
-.hero-glow {
-  background-image:
-    radial-gradient(90% 75% at 0% 0%, rgb(201 168 130 / 0.75), rgb(138 90 60 / 0.55) 38%, transparent 75%),
-    radial-gradient(60% 50% at 100% 100%, rgb(107 68 48 / 0.7), transparent 80%);
+/* Corners cut in pixel steps. */
+.pixel-box {
+  --s: 4px;
+  clip-path: polygon(
+    0 calc(2 * var(--s)), var(--s) calc(2 * var(--s)), var(--s) var(--s), calc(2 * var(--s)) var(--s), calc(2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) 0, calc(100% - 2 * var(--s)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)),
+    100% calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) 100%,
+    calc(2 * var(--s)) 100%, calc(2 * var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - 2 * var(--s)), 0 calc(100% - 2 * var(--s))
+  );
 }
+.pixel-box:focus-visible { outline: 3px solid var(--color-red); outline-offset: -9px; }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -77,7 +83,7 @@ p { text-wrap: pretty; }
 .marquee { animation: marquee 60s linear infinite; }
 
 /* Opening. Positions are in em and match the widths of the letters in Archivo at .display settings. */
-:root { --intro: 2.5s; } /* when the curtain lifts and the ID card drops; LIFT_AT in intro.tsx */
+:root { --intro: 2.5s; } /* when the curtain lifts and the opening screen pops in; LIFT_AT in intro.tsx */
 .intro { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -91,18 +97,6 @@ p { text-wrap: pretty; }
     background: var(--color-cream);
     animation: intro-lift 0.75s var(--intro) cubic-bezier(0.7, 0, 0.2, 1) both;
   }
-  /* Waiting for a click, so the music may start. Set by intro.tsx. */
-  [data-gate] .intro, [data-gate] .card-hang { animation-play-state: paused; }
-  .intro-enter {
-    position: absolute;
-    inset: auto 1.25rem 12vh;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    animation: intro-letter 0.4s 1.9s both;
-  }
-  [data-gate] .intro-enter { display: flex; }
   .intro-word {
     position: relative;
     width: 3.16em;
@@ -119,7 +113,7 @@ p { text-wrap: pretty; }
     position: absolute;
     top: 0;
     left: 0;
-    color: var(--color-wine);
+    color: var(--color-red);
     animation: intro-aim 2s both;
   }
   .intro-aim i {
@@ -171,53 +165,28 @@ p { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ID card: drops from above and swings from its lanyard until it settles. */
-  .card-hang {
-    perspective: 1100px;
-    transform-origin: 50% -7rem;
-    animation: card-hang 2.6s var(--intro) both;
-  }
-  .card-tilt { transition: transform 0.35s ease-out; }
-
+  /* Opening screen: the name and the cards pop in one after the other. */
+  .hero-in { animation: hero-in 0.7s calc(var(--intro) + 0.25s + var(--order) * 90ms) cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+  
   .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
   .land-wait { opacity: 0; }
-  .landing { animation: photo-land 0.6s var(--land-delay, 0ms) both; }
+  [data-stamp].landing { animation: none; }
+  .landing .stamp-letter { animation: intro-letter 0.3s calc(var(--land-delay, 0ms) + var(--n) * 45ms) cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .landing:not([data-stamp]) { animation: photo-land 0.6s var(--land-delay, 0ms) both; }
 
   .print-photo, .draggable { transition: rotate 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
   @media (hover: hover) and (pointer: fine) {
     .print-photo:hover {
       rotate: 0deg;
       transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 26px 36px -16px rgb(58 36 24 / 0.6);
+      box-shadow: 0 26px 36px -16px rgb(20 14 15 / 0.6);
     }
     .draggable:hover { rotate: 0deg; }
   }
 }
 
-/* Scroll-linked movement. Browsers without scroll timelines show the finished state. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 50%) {
-    .slide-in-x {
-      animation: slide-in-x linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 45%;
-    }
-  }
-}
-
-@keyframes slide-in-x { from { transform: translateX(45%); } to { transform: none; } }
-
-@keyframes card-hang {
-  0% { transform: translateY(-130%) rotate(5deg); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
-  20% { transform: translateY(0) rotate(5deg); animation-timing-function: ease-in-out; }
-  36% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  52% { transform: rotate(2.6deg); animation-timing-function: ease-in-out; }
-  68% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  84% { transform: rotate(0.6deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
-}
-
+@keyframes hero-in { from { opacity: 0; transform: translateY(40px) scale(0.9); } }
 @keyframes twinkle {
   0%, 60%, 100% { scale: 1; filter: none; }
   75% { scale: 1.22; filter: brightness(1.35); }
@@ -234,4 +203,110 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee { animation: none; }
+}
+
+.stamp-letter { display: inline-block; }
+
+/* Opening screen (hero.tsx): windows and icons around the name. One column of blocks on phones. */
+.desk {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "name name" "photo show" "photo music" "icons icons" "note latest";
+}
+@media (min-width: 72rem) {
+  .desk {
+    gap: 1.25rem 1rem;
+    grid-template-columns: 9.5rem 9.5rem 1fr 9.5rem 9.5rem;
+    grid-template-rows: auto auto;
+    grid-template-areas: "photo photo name show music" "note latest name icons icons";
+  }
+}
+.pixel-window { filter: drop-shadow(5px 6px 0 rgb(20 14 15 / 0.2)); }
+@media (hover: hover) and (pointer: fine) { [data-grip] { cursor: grab; } .dragging [data-grip] { cursor: grabbing; } }
+
+/* Film strip (film-strip.tsx) */
+.film { scrollbar-width: none; cursor: grab; }
+.film::-webkit-scrollbar { display: none; }
+.film.dragging { cursor: grabbing; }
+.film-holes { height: 0.75rem; background: repeating-linear-gradient(90deg, transparent 0 0.75rem, var(--color-cream) 0.75rem 1.75rem) 0 0 / 1.75rem 100%; border-radius: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .record-disc { animation: record-spin 4.8s steps(24) infinite paused; }
+  .record[data-state="playing"] .record-disc { animation-play-state: running; }
+}
+@keyframes record-spin { to { transform: rotate(360deg); } }
+
+/* VALORANT-style crosshair as the mouse cursor: pale with a dark edge so it shows on every colour.
+   Over things that can be clicked it opens up, turns red and gets a dot. Text fields keep the text cursor. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --aim: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 fill=%22none%22%3E%3Cpath d=%22M16 13V3M16 19V29M13 16H3M19 16H29%22 stroke=%22%23141011%22 stroke-width=%224%22/%3E%3Cpath d=%22M16 12V4M16 20V28M12 16H4M20 16H28%22 stroke=%22%23fff6e2%22 stroke-width=%222%22/%3E%3C/svg%3E") 16 16;
+    --aim-hit: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 fill=%22none%22%3E%3Cpath d=%22M16 11V1M16 21V31M11 16H1M21 16H31%22 stroke=%22%23141011%22 stroke-width=%224%22/%3E%3Cpath d=%22M16 10V2M16 22V30M10 16H2M22 16H30%22 stroke=%22%23ff4655%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.6%22 fill=%22%23141011%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%221.6%22 fill=%22%23ff4655%22/%3E%3C/svg%3E") 16 16;
+    cursor: var(--aim), crosshair;
+  }
+  a, button, summary, label, .cursor-pointer { cursor: var(--aim-hit), pointer; }
+}
+.kick { position: fixed; z-index: 100; width: 0; height: 0; pointer-events: none; animation: kick-out 0.28s ease-out both; }
+.kick i {
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: 3px;
+  height: 9px;
+  background: var(--color-spark);
+  box-shadow: 0 0 0 1px rgb(20 14 15 / 0.7);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--turn)) translateY(-7px);
+}
+@keyframes kick-out { from { transform: scale(0.8); } to { transform: scale(2.1); opacity: 0; } }
+
+/* Collage pieces (pieces.tsx) */
+@layer components {
+  .collage-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.9rem, 5.5vw, 4.25rem);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    color: inherit;
+  }
+}
+.collage-cap { font-family: var(--font-pinyon); font-size: 1.3em; line-height: 0.6; letter-spacing: 0; margin-right: 0.02em; }
+.cutout { filter: drop-shadow(0 14px 14px rgb(20 14 15 / 0.35)); }
+.bead {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(145deg, #fffaf0, #e2d6c6);
+  box-shadow: 0 2px 3px rgb(20 14 15 / 0.4), inset 0 -1px 2px rgb(20 14 15 / 0.2);
+  color: var(--color-ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* Highlight cards: the photo leans in under the mouse */
+.highlight img { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.highlight:hover img { scale: 1.06; }
+
+/* Work log photo, opened */
+.photo-box { margin: auto; max-width: min(92vw, 60rem); border-radius: 1rem; background: none; }
+.photo-box::backdrop { background: rgb(20 14 15 / 0.85); }
+.photo-box img { display: block; max-width: 100%; max-height: 86vh; border-radius: 1rem; }
+@media (prefers-reduced-motion: reduce) { .highlight img { transition: none; } }
+
+/* A strip of washi tape holding a photo */
+.tape::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.55rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.35rem;
+  translate: -50% 0;
+  rotate: var(--tape, -4deg);
+  background: repeating-linear-gradient(45deg, rgb(140 20 33 / 0.85) 0 6px, rgb(240 216 203 / 0.92) 6px 12px);
+  box-shadow: 0 1px 2px rgb(20 14 15 / 0.3);
 }

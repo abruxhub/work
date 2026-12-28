@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Music, X } from "lucide-react";
-import { MUSIC_PLAYING, QUIET } from "@/lib/music";
+import { MUSIC_TOGGLE, QUIET, music } from "@/lib/music";
 
 type Playback = { data: { isPaused: boolean; position: number } };
 type Controller = {
   play: () => void;
+  togglePlay: () => void;
   destroy: () => void;
   addListener: (event: "ready" | "playback_update", cb: (e: Playback) => void) => void;
 };
@@ -41,7 +42,10 @@ const silentKeys = ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"];
    until the visitor clicks, taps or presses a key, so the first of those starts it. Closing it stops the music. */
 export function PlaylistPlayer({ playlist }: { playlist: string }) {
   const [open, setOpen] = useState(true);
+  // Hidden at first: the bar in the opening screen starts the music. It shows once music plays, or Spotify fails.
+  const [shown, setShown] = useState(false);
   const host = useRef<HTMLDivElement>(null);
+  const player = useRef<Controller>(undefined);
   const Icon = open ? X : Music;
 
   useEffect(() => {
@@ -72,19 +76,25 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
         if (gone) return c.destroy();
         c.addListener("ready", () => {
           ready = true;
+          player.current = c;
+          music.set("paused");
           c.play();
         });
         c.addListener("playback_update", ({ data }) => {
-          if (data.isPaused || !data.position) return;
+          const playing = !data.isPaused && data.position > 0;
+          music.set(playing ? "playing" : "paused");
           // It is really playing. From here on, pausing is up to the visitor.
+          if (!playing) return;
+          setShown(true);
           stopWaiting();
-          window.dispatchEvent(new Event(MUSIC_PLAYING));
         });
       });
     }).catch(() => {
       if (gone) return;
       // Spotify's script is blocked or slow: show the plain player, which has its own play button.
       stopWaiting();
+      music.set("failed");
+      setShown(true);
       const frame = document.createElement("iframe");
       frame.src = `https://open.spotify.com/embed/playlist/${playlist}?theme=0`;
       frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
@@ -95,31 +105,32 @@ export function PlaylistPlayer({ playlist }: { playlist: string }) {
       gone = true;
       stopWaiting();
       controller?.destroy();
+      player.current = undefined;
+      music.set("off");
       box.replaceChildren();
     };
   }, [open, playlist]);
 
-  // "Enter without music" on the opening screen closes the player.
+  // The record in the opening screen: play, pause, or bring the player back, which then plays by itself.
   useEffect(() => {
-    const onQuiet = (e: Event) => {
-      if (e.target instanceof Element && e.target.closest(`[${QUIET}="close"]`)) setOpen(false);
-    };
-    document.addEventListener("click", onQuiet);
-    return () => document.removeEventListener("click", onQuiet);
+    const onToggle = () => { setOpen(true); player.current?.togglePlay(); };
+    window.addEventListener(MUSIC_TOGGLE, onToggle);
+    return () => window.removeEventListener(MUSIC_TOGGLE, onToggle);
   }, []);
 
   return (
-    <aside aria-label="Music" className="fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:flex-col sm:items-end sm:bottom-5">
+    <aside aria-label="Music" inert={!shown} className={`${shown ? "" : "opacity-0"} transition-opacity duration-500 fixed right-3 bottom-3 z-30 flex items-center gap-2 sm:right-5 sm:bottom-5`}>
       {open && (
-        <div id="playlist" ref={host} role="group" aria-label="abruX’s playlist on Spotify"
-          className="h-20 w-[min(calc(100vw-6rem),22rem)] overflow-hidden rounded-xl bg-espresso shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] sm:h-[152px] sm:w-[22rem] [&_iframe]:block [&_iframe]:size-full" />
+        <div id="playlist" role="group" aria-label="abruX’s playlist on Spotify" className="h-20 w-[min(calc(100vw-6rem),22rem)]">
+          <div ref={host} className="size-full overflow-hidden rounded-xl bg-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&_iframe]:block [&_iframe]:size-full" />
+        </div>
       )}
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={open ? "playlist" : undefined} {...{ [QUIET]: "" }}
-        className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-espresso p-2 pr-2 text-left text-cream shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-brown focus-visible:outline-gold sm:pr-5">
-        <span className="grid size-11 place-items-center rounded-xl bg-cream text-espresso"><Icon aria-hidden="true" className="size-5" strokeWidth={2.25} /></span>
+        className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-ink p-2 pr-2 text-left text-cream shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] transition-colors hover:bg-coal focus-visible:outline-spark sm:pr-5">
+        <span className="grid size-11 place-items-center rounded-xl bg-cream text-ink"><Icon aria-hidden="true" className="size-5" strokeWidth={2.25} /></span>
         <span className="sr-only sm:not-sr-only">
           <span className="block font-semibold leading-tight">{open ? "Close" : "My playlist"}</span>
-          <span className="block text-sm leading-tight text-latte">{open ? "stops the music" : "on Spotify"}</span>
+          <span className="block text-sm leading-tight text-rose">{open ? "stops the music" : "on Spotify"}</span>
         </span>
       </button>
     </aside>

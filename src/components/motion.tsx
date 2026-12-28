@@ -1,48 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Hangs its child from the top: it drops in, swings and settles (CSS), then leans toward the mouse. */
-export function HangingCard({ children }: { children: React.ReactNode }) {
-  const area = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const a = area.current, c = card.current;
-    if (!a || !c || reducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const move = (e: PointerEvent) => {
-      const r = a.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-      const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      c.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-    };
-    const leave = () => { c.style.transform = ""; };
-    a.addEventListener("pointermove", move);
-    a.addEventListener("pointerleave", leave);
-    return () => {
-      a.removeEventListener("pointermove", move);
-      a.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
-  return (
-    <div ref={area} className="card-hang">
-      <div ref={card} className="card-tilt">{children}</div>
-    </div>
-  );
-}
-
-/* Makes every [data-land] photo below the fold drop onto the page the first time it is scrolled to.
-   Photos are only hidden from here, so without JavaScript they simply show. */
-export function PhotoLanding() {
+/* Plays the entrance of every [data-land] photo and [data-stamp] heading below the fold, the first time it is
+   scrolled to. They are only hidden from here, so without JavaScript they simply show. */
+export function Entrances() {
   useEffect(() => {
     if (reducedMotion()) return;
-    const waiting = [...document.querySelectorAll<HTMLElement>("[data-land]")]
+    const waiting = [...document.querySelectorAll<HTMLElement>("[data-land], [data-stamp]")]
       .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     const done = (e: AnimationEvent) => {
-      if (e.animationName === "photo-land") (e.currentTarget as HTMLElement).classList.remove("landing");
+      if (e.target === e.currentTarget && e.animationName === "photo-land") (e.currentTarget as HTMLElement).classList.remove("landing");
     };
     const io = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -71,8 +41,9 @@ export function PhotoLanding() {
 let topZ = 20;
 
 /* Lets a mouse pick the child up and move it inside the nearest [data-drag-area].
-   Touch is left alone, so a finger on a photo still scrolls the page. */
-export function Draggable({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+   Touch is left alone, so a finger on a photo still scrolls the page.
+   With a [data-grip] inside, only that part picks it up, so links and buttons in the rest keep working. */
+export function Draggable({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,6 +57,7 @@ export function Draggable({ children, className = "" }: { children: React.ReactN
 
     const down = (e: PointerEvent) => {
       if (e.pointerType === "touch" || e.button !== 0) return;
+      if (el.querySelector("[data-grip]") && !(e.target as Element).closest("[data-grip]")) return;
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       from = { px: e.clientX, py: e.clientY, x, y, box: el.getBoundingClientRect(), area: area.getBoundingClientRect() };
@@ -125,5 +97,44 @@ export function Draggable({ children, className = "" }: { children: React.ReactN
     };
   }, []);
 
-  return <div ref={ref} className={`draggable ${className}`}>{children}</div>;
+  return <div ref={ref} style={style} className={`draggable ${className}`}>{children}</div>;
+}
+
+/* Counts up to the number in `value` ("1.6K") the first time it is seen. The final text is what's in the HTML. */
+export function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(value);
+
+  useEffect(() => {
+    const el = ref.current;
+    const [, digits, suffix] = value.match(/^([\d.]+)(.*)$/) ?? [];
+    if (!el || !digits || reducedMotion() || el.getBoundingClientRect().top < window.innerHeight) return;
+    const decimals = digits.split(".")[1]?.length ?? 0;
+    const at = (n: number) => n.toFixed(decimals) + suffix;
+    let frame = 0;
+    setShown(at(0));
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, now - start) / 1400);
+        setShown(t < 1 ? at(Number(digits) * (1 - (1 - t) ** 3)) : value);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true" className="tabular-nums">{shown}</span>
+    </span>
+  );
 }

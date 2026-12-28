@@ -1,7 +1,23 @@
-/* Shared by the opening screen and the playlist player. */
+/* Links the record in the opening screen to Spotify's player in the corner. */
+export type MusicState = "off" | "paused" | "playing" | "failed"; // off: loading or closed. failed: only Spotify's own button works
 
-/** Sent on window once the playlist is really playing. */
-export const MUSIC_PLAYING = "music:playing";
+let state: MusicState = "off";
+const listeners = new Set<() => void>();
 
-/** Attribute for buttons whose click must not start the music. The value "close" also closes the player. */
+export const music = {
+  get: () => state,
+  set(next: MusicState) {
+    state = next;
+    listeners.forEach((l) => l());
+  },
+  subscribe(l: () => void) {
+    listeners.add(l);
+    return () => { listeners.delete(l); };
+  },
+};
+
+/** Sent on window to play, pause, or open the player again after it was closed. */
+export const MUSIC_TOGGLE = "music:toggle";
+
+/** Attribute for buttons whose click must not start the music. */
 export const QUIET = "data-quiet";

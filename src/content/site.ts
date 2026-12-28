@@ -36,7 +36,7 @@ export const education = [
     place: "Windsor, Ontario",
     program: "Esports Administration and Entrepreneurship",
     credential: "Diploma",
-    years: "2025 – now",
+    years: "2025 – 2027",
     note: "in progress",
     detail: "Running teams, events and esports businesses. Joined the college events team in my first term and became esports coordinator in my second year.",
   },
@@ -85,7 +85,8 @@ export type Credit = {
   role: string;
   category: WorkCategory;
   points?: string[];
-  photos?: { src: string; alt: string }[];
+  /** `whole` shows all of the picture in the small version too, for graphics that must not be cropped. */
+  photos?: { src: string; alt: string; whole?: boolean }[];
 };
 
 // Categories with no credits are hidden. "marketing" is empty until marketing work is added.
@@ -121,7 +122,20 @@ export const credits: Credit[] = [
   },
   { category: "event organizer", year: "2026", title: "LAN Of The Dead", role: "Project and marketing lead: pitched it for budget, ran marketing and led 28 staff and volunteers", date: "Oct 2026", sort: 202610, org: "St. Clair Esports Nexus", game: "Halloween LAN", tag: "Project lead",
     photos: [{ src: "/work/lotd-1.webp", alt: "Staff and volunteers in costume at LAN Of The Dead" }] },
-  { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
+  { category: "broadcast", year: "2026", title: "Canadian Esports Nationals", role: "Production assistant", date: "Nov 2026", sort: 202611, org: "St. Clair College Esports", game: "Collegiate nationals", tag: "Production",
+    points: ["Main contact between the teams and the broadcast crew", "Coordinated match start times and production requests", "96 teams from 39 colleges and universities"],
+    photos: [
+      { src: "/work/nationals-2.webp", alt: "Canadian Esports Nationals thank-you graphic with the logos of the competing schools", whole: true },
+      { src: "/work/nationals-1.webp", alt: "St. Clair Saints teams, 2026 national champions" },
+    ] },
+  { category: "event organizer", year: "2026", title: "LKDSB Esports Championship", role: "Tournament admin", date: "Dec 2026", sort: 202612, org: "Lambton Kent District School Board", game: "Smash Ultimate, Mario Kart & Rocket League", tag: "Tournament admin",
+    points: ["School championship hosted at St. Clair College", "61 teams and over 115 students from 16 schools"],
+    // lkdsb-1 shows school students: keep it in the work log only.
+    photos: [
+      { src: "/work/lkdsb-2.webp", alt: "Event staff on the competition stage at the LKDSB championship" },
+      { src: "/work/lkdsb-1.webp", alt: "Students and staff outside the St. Clair Esports Nexus at the LKDSB championship" },
+    ] },
+  { category: "event organizer", year: "2026", title: "Impact Series Grand Finals", role: "Referee, replay operator, event assistance, team management, setup and teardown", date: "Fall 2026", sort: 202609, org: "St. Clair College Esports", game: "LAN finals", tag: "Referee" },
   { category: "broadcast", year: "2026", title: "Blue Otter Esports", role: "Production assistant, broadcast team", date: "Jul 2026", sort: 202607, org: "Blue Otter Esports", game: "Broadcast", tag: "Production" },
   { category: "broadcast", year: "2026", title: "Rapson Production Group", role: "Production assistant", date: "Mar 2026", sort: 202603, org: "Rapson Production Group", game: "Broadcast", tag: "Production" },
   { category: "event organizer", year: "2024", title: "BA Gaming", role: "Referee and assistant, League of Legends and CS2", date: "Dec 2024", sort: 202412, org: "FiReSPORTS", game: "LoL & CS2", tag: "Referee" },
@@ -155,12 +169,21 @@ export const credits: Credit[] = [
 
 // The only introduction on the page. site.intro is for search results and link previews.
 export const about =
-  "I'm Abril. I'm Argentine and German, and I moved to Canada in 2025 to study Esports Administration and Entrepreneurship at St. Clair College. I now coordinate its varsity and academy teams, work on event production and broadcasts, and translate games into Spanish and Portuguese. Before that I played VALORANT professionally, which taught me what teams actually need from the people around them.";
+  "I'm Abril, Argentine and German, in Canada since 2025. I coordinate St. Clair College's varsity and academy teams, work on broadcasts and translate games. Before that, I played VALORANT professionally.";
+
+/** The photo on the opening screen. */
+export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag open behind them" };
+
+/** Cut-outs with pixel edges, for the collages. */
+export const workCutout: Photo = { src: "/cutouts/pixel-saints.webp", alt: "Abril in a St. Clair Saints jersey, hands framing the face" };
+export const contactCutout: Photo = { src: "/cutouts/pixel-portrait.webp", alt: "Abril with arms crossed, smiling" };
+export const aboutPhoto: Photo = { src: "/cutouts/pixel-headset.webp", alt: "Abril wearing a headset, blowing a kiss" };
 
 // Names from Abril's real work. Logos can replace the text later (add `logo: "/brands/x.png"`).
 export const brands = [
   "St. Clair Saints",
   "NACE",
+  "Canadian Esports Nationals",
   "Last Chance",
   "Fragadelphia",
   "The Summoning",
@@ -191,17 +214,15 @@ export const eventPhotos: Photo[] = [
 // Public numbers as of Nov 2026. Update when they change.
 export const stats = [
   { icon: "users", value: "1.6K", label: "followers on X" },
-  { icon: "languages", value: "3", label: "languages, ES · EN · PT" },
-  { icon: "clipboard", value: `${credits.length}`, label: "credits on this page" },
-  { icon: "gamepad", value: "2", label: "games, played and broadcast" },
+  { icon: "languages", value: "3", label: "languages" },
+  { icon: "clipboard", value: `${credits.length}`, label: "jobs in the work log" },
+  { icon: "gamepad", value: "2", label: "games" },
 ] as const;
 
 // Drop photos into /public/photos and list them here. They show in the film strips
 // and in frames around the page.
 export type Photo = { src: string; alt: string };
 
-// Main photo on the ID card at the top of the page.
-export const heroPhoto: Photo = { src: "/photos/hero-flag.webp", alt: "Abril in a St. Clair Saints jersey holding the Argentina flag" };
 export const photos: Photo[] = [
   { src: "/photos/badge-saints.webp", alt: "Abril in a green St. Clair Saints jersey, hands framing the face" },
   { src: "/photos/flag.webp", alt: "Abril in a Saints jersey holding the Argentina flag" },
@@ -235,7 +256,7 @@ export const highlights = [
 export const faqs = [
   { q: "What kind of work do you do?", a: "Esports team coordination, event production, in-game observing and replays, and Spanish and Portuguese localization." },
   { q: "Which games do you know best?", a: "VALORANT, which I played professionally, and League of Legends, where I work as a replay operator." },
-  { q: "Which languages do you work in?", a: "Spanish, English and Portuguese, all fluently." },
+  { q: "Which languages do you work in?", a: "Spanish and English fluently, and Portuguese at a competent level." },
   { q: "Where are you based?", a: "Ontario, Canada. I also work on online events and projects for Latin America." },
   { q: "Do you translate games?", a: "Yes. I translated Relic Arena into Spanish and Portuguese, and I can do esports and game copy too." },
   { q: "How do I get in touch?", a: "Use the form at the bottom of this page, or message me on X, Instagram or LinkedIn." },
