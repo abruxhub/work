@@ -1,11 +1,12 @@
 "use client";
 
 import { PALETTE, PixelCanvas, flip, hash, mix, rgb } from "@/components/pixel-canvas";
-import { ABRIL, ABRIL_COLORS, CONDOR, GRAZING, GUANACO, YOUNG } from "@/lib/sprites";
+import { ABRIL, ABRIL_COLORS, CONDOR, GRAZING, GUANACO, NOTES, YOUNG } from "@/lib/sprites";
+import { music } from "@/lib/music";
 
 /* Behind the opening screen: a big red sun in the corner whose rings spread slowly over a cream sky, and a thin
    strip of black ground from the north of Argentina at the foot, with cardones, guanacos and a little abril who
-   walks up and down. The rings stay pale where the name and the icons are. */
+   walks up and down, and dances while the music plays. The rings stay pale where the name and the icons are. */
 
 const CLEAR = 255;
 const COLORS = [...PALETTE, ...Object.values(ABRIL_COLORS).map(rgb)];
@@ -18,7 +19,11 @@ const SKY = Array.from({ length: (STOPS.length - 1) * STEPS + 1 }, (_, i) => {
   return a.map((v, k) => Math.round(mix(v, b[k], (i % STEPS) / STEPS)));
 });
 
-type Scene = { w: number; h: number; ground: (x: number) => number; far: Float32Array; base: Uint8Array };
+/* One dance step each half second. Spotify does not share the beat, so she keeps her own. */
+const BEAT = 0.5;
+const DANCE = [ABRIL.kick, ABRIL.dip, flip(ABRIL.kick), ABRIL.dip, ABRIL.kick, flip(ABRIL.kick), ABRIL.up, ABRIL.dip];
+
+type Scene = { w: number; h: number; ground: (x: number) => number; far: Float32Array; base: Uint8Array; stroll: { time: number; last: number } };
 
 function paint(w: number, h: number): Scene {
   const base = new Uint8Array(w * h).fill(CLEAR);
@@ -51,10 +56,10 @@ function paint(w: number, h: number): Scene {
   cardon(w * 0.035, 20);
   if (w > 260) { cardon(w * 0.075, 13); cardon(w * 0.72, 13); }
   cardon(w * 0.93, 22);
-  return { w, h, ground, far, base };
+  return { w, h, ground, far, base, stroll: { time: 0, last: 0 } };
 }
 
-function frame({ w, h, ground, far, base }: Scene, image: ImageData, t: number) {
+function frame({ w, h, ground, far, base, stroll }: Scene, image: ImageData, t: number) {
   const g = base.slice();
   const sprite = (rows: readonly string[], x: number, y: number) =>
     rows.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#" && x + i >= 0 && x + i < w && y + j >= 0 && y + j < h) g[(y + j) * w + x + i] = 0; }));
@@ -68,23 +73,32 @@ function frame({ w, h, ground, far, base }: Scene, image: ImageData, t: number) 
     for (let i = 0; i < (w > 380 ? 2 : 0); i++) sprite(CONDOR[Math.sin(t * 0.7 + i * 3) > 0.93 ? 1 : 0], Math.round(w * (0.33 + i * 0.28) + Math.cos(t * 0.16 + i * 2.6) * w * 0.02), Math.round(h * (0.09 - i * 0.03) + Math.sin(t * 0.16 + i * 2.6) * 2));
   }
 
-  // abril: walks right, stops to wave, walks back, looks around
+  // abril: walks right, stops to wave, walks back, looks around. Dancing holds the walk where it is.
+  const dancing = music.get() === "playing";
+  if (!dancing) stroll.time += Math.max(0, Math.min(0.2, t - stroll.last));
+  stroll.last = t;
   const WALK = 11, REST = 3;
-  const at = t % (2 * (WALK + REST));
+  const at = stroll.time % (2 * (WALK + REST));
   const back = at >= WALK + REST;
   const leg = back ? at - WALK - REST : at;
   const along = Math.min(1, leg / WALK);
   const from = w > 260 ? 0.44 : 0.46, to = w > 260 ? 0.67 : 0.78;
   const px = Math.round(w * mix(from, to, back ? 1 - along : along)) - 7;
-  const walking = leg < WALK;
+  const walking = !dancing && leg < WALK;
   const stride = Math.floor(t * 5) % 2 === 0;
-  const pose = walking ? (stride ? ABRIL.step : ABRIL.stand) : Math.floor(t * 4) % 2 === 0 && !back ? ABRIL.wave : ABRIL.front;
+  const pose = dancing ? DANCE[Math.floor(t / BEAT) % DANCE.length] : walking ? (stride ? ABRIL.step : ABRIL.stand) : Math.floor(t * 4) % 2 === 0 && !back ? ABRIL.wave : ABRIL.front;
   const rows = walking && back ? flip(pose) : pose;
-  const py = ground(px + 7) - rows.length + 1 - (walking && !stride ? 1 : 0);
+  const py = ground(px + 7) - rows.length + 1 - (walking && !stride ? 1 : 0) - (pose === ABRIL.up ? 2 : 0);
   rows.forEach((row, j) => [...row].forEach((ch, i) => {
     const x = px + i, y = py + j;
     if (ch !== "." && x >= 0 && x < w && y >= 0 && y < h) g[y * w + x] = PALETTE.length + PERSON.indexOf(ch);
   }));
+
+  // Notes float up on both sides of her
+  for (let i = 0; i < (dancing ? 3 : 0); i++) {
+    const rise = (t * 0.45 + i / 3) % 1;
+    sprite(NOTES[i % 2], px + (i % 2 ? 17 : -8) + Math.round(Math.sin(t * 2 + i) * 2), Math.round(py + 12 - rise * 22));
+  }
 
   for (let i = 0; i < g.length; i++) {
     let c = COLORS[g[i]];
